@@ -11,10 +11,41 @@ exclude:
   - vendor
   - _preview
   - _preview_build.py
+  - _scripts
 defaults:
   - scope:
       path: "torglink"
     values:
       layout: landing
+  - scope:
+      path: "torglink/protocol"
+    values:
+      layout: docs
+      section: protocol
+  - scope:
+      path: "torglink/ru/protocol"
+    values:
+      layout: docs
+      section: protocol
+  - scope:
+      path: "torglink/de/protocol"
+    values:
+      layout: docs
+      section: protocol
+  - scope:
+      path: "torglink/fr/protocol"
+    values:
+      layout: docs
+      section: protocol
+  - scope:
+      path: "torglink/es/protocol"
+    values:
+      layout: docs
+      section: protocol
+  - scope:
+      path: "torglink/zh/protocol"
+    values:
+      layout: docs
+      section: protocol
 github_repo: https://github.com/IskraMessenger/Iskra.MAUI
 github_branch: dev/0.1

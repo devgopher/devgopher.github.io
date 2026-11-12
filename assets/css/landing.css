@@ -147,6 +147,33 @@ video {
   color: var(--navy);
 }
 
+.site-primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+  flex: 1 1 auto;
+}
+
+.site-primary a {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--navy);
+  padding: 8px 10px;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.site-primary a[aria-current="page"] {
+  border-bottom-color: var(--coral);
+  color: var(--coral);
+}
+
+.site-primary a:hover {
+  color: var(--coral);
+}
+
 .langs {
   display: flex;
   flex-wrap: wrap;
@@ -1296,6 +1323,16 @@ a.plat:focus-visible {
   .brand img.logo {
     height: 48px;
     width: auto;
+  }
+
+  .site-header-inner {
+    flex-wrap: wrap;
+  }
+
+  .site-primary {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
   }
 
   h1 {

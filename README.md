@@ -19,6 +19,20 @@ Known issues live in `_data/known_issues.yml` (add new entries at the top).
 
 The Simplified Chinese page shows a bilingual warning about possible translation inaccuracies.
 
+Protocol documentation (hierarchical sidebar):
+
+| Section | Path |
+|---------|------|
+| Protocol overview | `/torglink/protocol/` (and `/torglink/{lang}/protocol/`) |
+| Messages | `/torglink/protocol/messages/` |
+| Encryption | `/torglink/protocol/encryption/` |
+
+Content is imported from ShortP2P `docs` (protocol / messages / encryption). Re-import:
+
+```bash
+python _scripts/import_shortp2p_docs.py
+```
+
 Pages are marked `noindex`.
 
 ## Local preview

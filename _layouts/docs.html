@@ -1,0 +1,35 @@
+{% assign t = site.data.i18n[page.lang] %}
+{% assign nav = site.data.docs_nav[page.lang] %}
+<!DOCTYPE html>
+<html lang="{{ t.html_lang }}">
+<head>
+  {% include site-head.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/docs.css' | relative_url }}">
+</head>
+<body class="docs-page">
+  {% include site-header.html %}
+
+  <div class="wrap docs-shell">
+    <details class="docs-nav-mobile">
+      <summary>{{ t.docs_contents }}</summary>
+      <nav class="docs-nav" aria-label="{{ t.docs_contents }}">
+        <a class="docs-nav-root" href="{{ nav.url | relative_url }}">{{ nav.title }}</a>
+        {% include docs_nav_tree.html nodes=nav.children %}
+      </nav>
+    </details>
+
+    <aside class="docs-nav docs-nav-desktop" aria-label="{{ t.docs_contents }}">
+      <a class="docs-nav-root" href="{{ nav.url | relative_url }}">{{ nav.title }}</a>
+      {% include docs_nav_tree.html nodes=nav.children %}
+    </aside>
+
+    <main id="main" class="docs-main">
+      <article class="docs-body">
+        {{ content }}
+      </article>
+    </main>
+  </div>
+
+  {% include site-footer.html %}
+</body>
+</html>

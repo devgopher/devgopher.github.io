@@ -10,6 +10,8 @@ en:
   nav_quickstart: Quick Start
   nav_known_issues: Known Issues
   nav_source: Source
+  nav_protocol: Protocol description
+  docs_contents: Contents
   server_meta_title: TorgLink — server (draft 0.1)
   server_meta_description: "A store-and-forward server for finding clients and delivering encrypted messages reliably. Messages are stored exclusively in encrypted form and are permanently deleted after they are received."
   releases_meta_title: TorgLink — releases (draft 0.1)
@@ -225,6 +227,8 @@ ru:
   nav_quickstart: Быстрый старт
   nav_known_issues: Известные проблемы
   nav_source: Исходный код
+  nav_protocol: Описание протокола
+  docs_contents: Содержание
   server_meta_title: TorgLink — сервер (черновик 0.1)
   server_meta_description: "Store-and-forward сервер для поиска клиентов и надёжной передачи зашифрованных сообщений. Сообщения хранятся исключительно в зашифрованном виде и удаляются после получения безвозвратно."
   releases_meta_title: TorgLink — релизы (черновик 0.1)
@@ -440,6 +444,8 @@ es:
   nav_quickstart: Inicio rápido
   nav_known_issues: Problemas conocidos
   nav_source: Código
+  nav_protocol: Descripción del protocolo
+  docs_contents: Contenido
   server_meta_title: TorgLink — servidor (borrador 0.1)
   server_meta_description: "Un servidor store-and-forward para encontrar clientes y entregar mensajes cifrados de forma fiable. Los mensajes se guardan exclusivamente cifrados y se borran de forma permanente e irreversible tras su recepción."
   releases_meta_title: TorgLink — lanzamientos (borrador 0.1)
@@ -655,6 +661,8 @@ zh:
   nav_quickstart: 快速开始
   nav_known_issues: 已知问题
   nav_source: 源代码
+  nav_protocol: 协议说明
+  docs_contents: 目录
   server_meta_title: TorgLink — 服务器（草案 0.1）
   server_meta_description: "Store-and-forward 服务器，用于查找客户端并可靠投递加密消息。消息仅以密文形式存储，对方收到后即被永久、不可恢复地删除。"
   releases_meta_title: TorgLink — 发布说明（草案 0.1）
@@ -872,6 +880,8 @@ de:
   nav_quickstart: Schnellstart
   nav_known_issues: Bekannte Probleme
   nav_source: Quellcode
+  nav_protocol: Protokollbeschreibung
+  docs_contents: Inhalt
   server_meta_title: TorgLink — Server (Entwurf 0.1)
   server_meta_description: "Ein Store-and-Forward-Server zum Finden von Clients und zur zuverlässigen Zustellung verschlüsselter Nachrichten. Nachrichten werden ausschließlich verschlüsselt gespeichert und nach dem Empfang unwiderruflich gelöscht."
   releases_meta_title: TorgLink — Releases (Entwurf 0.1)
@@ -1087,6 +1097,8 @@ fr:
   nav_quickstart: Démarrage rapide
   nav_known_issues: Problèmes connus
   nav_source: Code source
+  nav_protocol: Description du protocole
+  docs_contents: Sommaire
   server_meta_title: TorgLink — serveur (brouillon 0.1)
   server_meta_description: "Un serveur store-and-forward pour trouver les clients et transmettre des messages chiffrés de façon fiable. Les messages sont stockés exclusivement sous forme chiffrée et sont définitivement, irréversiblement, supprimés après réception."
   releases_meta_title: TorgLink — versions (brouillon 0.1)

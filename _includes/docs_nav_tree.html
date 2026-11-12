@@ -1,0 +1,32 @@
+{% comment %}
+  Recursive docs tree. Expects: nodes (array)
+{% endcomment %}
+<ul class="docs-tree">
+  {% for node in include.nodes %}
+    {% assign node_path = node.url | split: '#' | first %}
+    {% assign is_hash = false %}
+    {% if node.url contains '#' %}
+      {% assign is_hash = true %}
+    {% endif %}
+    {% assign is_current = false %}
+    {% if is_hash %}
+      {% if page.url == node_path %}
+        {% comment %}On overview: do not mark every section current; only exact hash match unavailable server-side.{% endcomment %}
+      {% endif %}
+    {% elsif page.url == node.url or page.url == node_path %}
+      {% assign is_current = true %}
+    {% endif %}
+    {% assign is_section = false %}
+    {% if node.children and node.children.size > 0 %}
+      {% if page.url == node_path or page.url contains node_path %}
+        {% assign is_section = true %}
+      {% endif %}
+    {% endif %}
+    <li class="docs-tree-item{% if is_current or is_section %} is-active{% endif %}">
+      <a href="{{ node.url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ node.title }}</a>
+      {% if node.children and node.children.size > 0 %}
+        {% include docs_nav_tree.html nodes=node.children %}
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
