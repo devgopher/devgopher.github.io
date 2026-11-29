@@ -27,22 +27,7 @@
           <li>{{ step }}</li>
         {% endfor %}
       </ol>
-      <ul class="download-list">
-        {% for build in dl.builds %}
-          <li class="download-item">
-            {% if build.url %}
-              <a class="download-link" href="{{ build.url }}">{{ build.label }}</a>
-              <span class="download-artifact">{{ t.downloads_artifact }}: <code>{{ build.artifact }}</code></span>
-            {% elsif use_releases %}
-              <a class="download-link" href="{{ dl.release_download_base }}/{{ build.asset }}">{{ build.label }}</a>
-              <span class="download-artifact">{{ t.downloads_file }}: <code>{{ build.asset }}</code></span>
-            {% else %}
-              <a class="download-link" href="{{ dl.release_url }}">{{ build.label }}</a>
-              <span class="download-artifact">{{ t.downloads_artifact }}: <code>{{ build.artifact }}</code></span>
-            {% endif %}
-          </li>
-        {% endfor %}
-      </ul>
+      {% include download-build-groups.html %}
       <p class="downloads-cta-wrap">
         <a class="btn" href="{{ dl.release_url }}">{{ t.quickstart_client_open }}</a>
       </p>
