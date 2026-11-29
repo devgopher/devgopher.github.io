@@ -7,17 +7,24 @@
 #              prerelease (softprops in TorgLink ci.yml). Links 404 until the
 #              first green CI push publishes that prerelease.
 source: releases
-ci_workflow_url: https://github.com/IskraMessenger/TorgLink/actions/workflows/ci.yml
-ci_success_url: https://github.com/IskraMessenger/TorgLink/actions/workflows/ci.yml?query=is%3Asuccess
-ci_runs_api: https://api.github.com/repos/IskraMessenger/TorgLink/actions/workflows/ci.yml/runs?status=success&per_page=1
+ci_workflow_url: https://github.com/TorgLink/TorgLink/actions/workflows/ci.yml
+ci_success_url: https://github.com/TorgLink/TorgLink/actions/workflows/ci.yml?query=is%3Asuccess
+ci_runs_api: https://api.github.com/repos/TorgLink/TorgLink/actions/workflows/ci.yml/runs?status=success&per_page=1
+# Latest noted green CI run for community/dev testing (TRL-52); bump when promoting a new pin.
+ci_pinned_run_url: https://github.com/TorgLink/TorgLink/actions/runs/46136273757
 release_tag: ci-builds
-release_url: https://github.com/IskraMessenger/TorgLink/releases/tag/ci-builds
-release_download_base: https://github.com/IskraMessenger/TorgLink/releases/download/ci-builds
-# Server: ShortP2P 0.1 download buttons open the Actions run artifacts section.
+release_url: https://github.com/TorgLink/TorgLink/releases/tag/ci-builds
+release_download_base: https://github.com/TorgLink/TorgLink/releases/download/ci-builds
+# Server: ShortP2P download buttons open the Actions run artifacts section.
 # Unstable CI stays on the workflow list (server_actions_url).
 server_release_tag: "0.1"
-server_release_url: https://github.com/IskraMessenger/ShortP2P/actions/runs/36399809396#artifacts
-server_actions_url: https://github.com/IskraMessenger/ShortP2P/actions
+server_release_url: https://github.com/TorgLink/ShortP2P/actions/runs/36399809396#artifacts
+server_dev_pinned_run_url: https://github.com/TorgLink/ShortP2P/actions/runs/45881658501
+server_actions_url: https://github.com/TorgLink/ShortP2P/actions
+test_server_promote_workflow_url: https://github.com/TorgLink/TorgLink/actions/workflows/test-server-promote.yml
+test_server_a_base_url: https://103.195.5.190:51111
+test_server_b_base_url: https://103.195.6.73:51111
+
 # Homepage Platforms cards: which artifact drop to open (no Linux/iOS client builds).
 platform_artifacts:
   windows: client
@@ -31,12 +38,13 @@ builds:
     label: WinForms x86
     artifact: winforms-Release
     asset: TorgLink-0.1-winforms-x86-setup.exe
-    url: https://github.com/IskraMessenger/TorgLink/actions/runs/36701754190#artifacts
+    url: https://github.com/TorgLink/TorgLink/actions/runs/36701754190#artifacts
   - id: winforms-x64
     label: WinForms x64
     artifact: winforms-Release
     asset: TorgLink-0.1-winforms-x64-setup.exe
-    url: https://github.com/IskraMessenger/TorgLink/actions/runs/36701754190#artifacts
+    url: https://github.com/TorgLink/TorgLink/actions/runs/36701754190#artifacts
+
   - id: maui-windows-x64
     label: MAUI Windows x64
     artifact: maui-windows-x64-Release
