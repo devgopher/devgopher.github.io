@@ -2,7 +2,7 @@
 
 Jekyll landing for [Iskra.MAUI](https://github.com/IskraMessenger/Iskra.MAUI/tree/dev/0.1) (product name: **TorgLink**).
 
-| Language | Overview | Quick Start | Known Issues | Releases |
+| Language | Overview | Quick Start | Known Issues | Builds |
 |----------|----------|-------------|--------------|----------|
 | English | `/torglink/` | `/torglink/quickstart/` | `/torglink/known-issues/` | `/torglink/releases/` |
 | Russian | `/torglink/ru/` | `/torglink/ru/quickstart/` | `/torglink/ru/known-issues/` | `/torglink/ru/releases/` |

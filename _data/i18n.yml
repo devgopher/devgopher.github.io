@@ -6,7 +6,7 @@ en:
   nav_aria: Site
   nav_overview: Overview
   nav_server: Server
-  nav_releases: Releases
+  nav_releases: Builds
   nav_quickstart: Quick Start
   nav_known_issues: Known Issues
   nav_source: Source
@@ -15,12 +15,12 @@ en:
   docs_contents: Contents
   server_meta_title: TorgLink — server (draft 0.1)
   server_meta_description: "A store-and-forward server for finding clients and delivering encrypted messages reliably. Messages are stored exclusively in encrypted form and are permanently deleted after they are received."
-  releases_meta_title: TorgLink — releases (draft 0.1)
+  releases_meta_title: TorgLink — builds (draft 0.1)
   releases_meta_description: "Release notes for TorgLink draft builds. Branch 0.1 is research and demonstration code, not a shipping announcement."
   releases_kicker: Changelog
-  releases_title: Releases
+  releases_title: Builds
   releases_lead: Development builds and draft notes for branch 0.1. Nothing here is a production release.
-  releases_empty: No published releases yet. Track the source branch for ongoing work.
+  releases_empty: No published builds yet. Track the source branch for ongoing work.
   releases_view: View on GitHub
   quickstart_meta_title: TorgLink — quick start (draft 0.1)
   quickstart_meta_description: "Install the TorgLink client and, optionally, a ShortP2P server from draft 0.1 artifacts. Not a production release."
@@ -224,7 +224,7 @@ ru:
   nav_aria: Сайт
   nav_overview: Обзор
   nav_server: Сервер
-  nav_releases: Релизы
+  nav_releases: Сборки
   nav_quickstart: Быстрый старт
   nav_known_issues: Известные проблемы
   nav_source: Исходный код
@@ -233,12 +233,12 @@ ru:
   docs_contents: Содержание
   server_meta_title: TorgLink — сервер (черновик 0.1)
   server_meta_description: "Store-and-forward сервер для поиска клиентов и надёжной передачи зашифрованных сообщений. Сообщения хранятся исключительно в зашифрованном виде и удаляются после получения безвозвратно."
-  releases_meta_title: TorgLink — релизы (черновик 0.1)
+  releases_meta_title: TorgLink — сборки (черновик 0.1)
   releases_meta_description: "Заметки о выпусках черновых сборок TorgLink. Ветка 0.1 — исследовательский и демонстрационный код, не анонс релиза."
   releases_kicker: Журнал изменений
-  releases_title: Релизы
+  releases_title: Сборки
   releases_lead: Черновые сборки и заметки для ветки 0.1. Здесь нет продакшен-релизов.
-  releases_empty: Опубликованных релизов пока нет. Следите за исходной веткой.
+  releases_empty: Опубликованных сборок пока нет. Следите за исходной веткой.
   releases_view: Смотреть на GitHub
   quickstart_meta_title: TorgLink — быстрый старт (черновик 0.1)
   quickstart_meta_description: "Установка клиента TorgLink и, при необходимости, сервера ShortP2P из артефактов черновика 0.1. Не продакшен-релиз."
@@ -442,7 +442,7 @@ es:
   nav_aria: Sitio
   nav_overview: Resumen
   nav_server: Servidor
-  nav_releases: Lanzamientos
+  nav_releases: Compilaciones
   nav_quickstart: Inicio rápido
   nav_known_issues: Problemas conocidos
   nav_source: Código
@@ -451,12 +451,12 @@ es:
   docs_contents: Contenido
   server_meta_title: TorgLink — servidor (borrador 0.1)
   server_meta_description: "Un servidor store-and-forward para encontrar clientes y entregar mensajes cifrados de forma fiable. Los mensajes se guardan exclusivamente cifrados y se borran de forma permanente e irreversible tras su recepción."
-  releases_meta_title: TorgLink — lanzamientos (borrador 0.1)
+  releases_meta_title: TorgLink — compilaciones (borrador 0.1)
   releases_meta_description: "Notas de versiones de los borradores de TorgLink. La rama 0.1 es código de investigación y demostración, no un anuncio de lanzamiento."
   releases_kicker: Registro de cambios
-  releases_title: Lanzamientos
+  releases_title: Compilaciones
   releases_lead: Compilaciones de desarrollo y notas borrador para la rama 0.1. Nada de esto es un lanzamiento de producción.
-  releases_empty: Aún no hay lanzamientos publicados. Sigue la rama de código fuente.
+  releases_empty: Aún no hay compilaciones publicadas. Sigue la rama de código fuente.
   releases_view: Ver en GitHub
   quickstart_meta_title: TorgLink — inicio rápido (borrador 0.1)
   quickstart_meta_description: "Instala el cliente TorgLink y, si quieres, un servidor ShortP2P desde los artefactos del borrador 0.1. No es un lanzamiento de producción."
@@ -660,7 +660,7 @@ zh:
   nav_aria: 站点
   nav_overview: 概览
   nav_server: 服务器
-  nav_releases: 发布
+  nav_releases: 构建
   nav_quickstart: 快速开始
   nav_known_issues: 已知问题
   nav_source: 源代码
@@ -669,12 +669,12 @@ zh:
   docs_contents: 目录
   server_meta_title: TorgLink — 服务器（草案 0.1）
   server_meta_description: "Store-and-forward 服务器，用于查找客户端并可靠投递加密消息。消息仅以密文形式存储，对方收到后即被永久、不可恢复地删除。"
-  releases_meta_title: TorgLink — 发布说明（草案 0.1）
+  releases_meta_title: TorgLink — 构建（草案 0.1）
   releases_meta_description: "TorgLink 草案构建的发布说明。0.1 分支为研究与演示代码，不是正式发版公告。"
   releases_kicker: 更新日志
-  releases_title: 发布
+  releases_title: 构建
   releases_lead: 面向 0.1 分支的开发构建与草案说明。此处没有生产环境发布。
-  releases_empty: 尚无已发布版本。请关注源码分支的进展。
+  releases_empty: 尚无已发布构建。请关注源码分支的进展。
   releases_view: 在 GitHub 上查看
   quickstart_meta_title: TorgLink — 快速开始（草案 0.1）
   quickstart_meta_description: "从草案 0.1 产物安装 TorgLink 客户端，以及可选的 ShortP2P 服务器。非正式发布。"
@@ -880,7 +880,7 @@ de:
   nav_aria: Website
   nav_overview: Überblick
   nav_server: Server
-  nav_releases: Releases
+  nav_releases: Builds
   nav_quickstart: Schnellstart
   nav_known_issues: Bekannte Probleme
   nav_source: Quellcode
@@ -889,12 +889,12 @@ de:
   docs_contents: Inhalt
   server_meta_title: TorgLink — Server (Entwurf 0.1)
   server_meta_description: "Ein Store-and-Forward-Server zum Finden von Clients und zur zuverlässigen Zustellung verschlüsselter Nachrichten. Nachrichten werden ausschließlich verschlüsselt gespeichert und nach dem Empfang unwiderruflich gelöscht."
-  releases_meta_title: TorgLink — Releases (Entwurf 0.1)
+  releases_meta_title: TorgLink — Builds (Entwurf 0.1)
   releases_meta_description: "Release Notes zu TorgLink-Entwurfsbuilds. Branch 0.1 ist Forschungs- und Demo-Code, keine Versandankündigung."
   releases_kicker: Changelog
-  releases_title: Releases
+  releases_title: Builds
   releases_lead: Entwicklungsbuilds und Entwurfsnotizen für Branch 0.1. Hier gibt es keine Produktionsveröffentlichung.
-  releases_empty: Noch keine veröffentlichten Releases. Folgen Sie dem Quellcode-Branch.
+  releases_empty: Noch keine veröffentlichten Builds. Folgen Sie dem Quellcode-Branch.
   releases_view: Auf GitHub ansehen
   quickstart_meta_title: TorgLink — Schnellstart (Entwurf 0.1)
   quickstart_meta_description: "Installieren Sie den TorgLink-Client und optional einen ShortP2P-Server aus den Entwurf-0.1-Artefakten. Keine Produktionsversion."
@@ -1098,7 +1098,7 @@ fr:
   nav_aria: Site
   nav_overview: Aperçu
   nav_server: Serveur
-  nav_releases: Versions
+  nav_releases: Builds
   nav_quickstart: Démarrage rapide
   nav_known_issues: Problèmes connus
   nav_source: Code source
@@ -1107,12 +1107,12 @@ fr:
   docs_contents: Sommaire
   server_meta_title: TorgLink — serveur (brouillon 0.1)
   server_meta_description: "Un serveur store-and-forward pour trouver les clients et transmettre des messages chiffrés de façon fiable. Les messages sont stockés exclusivement sous forme chiffrée et sont définitivement, irréversiblement, supprimés après réception."
-  releases_meta_title: TorgLink — versions (brouillon 0.1)
+  releases_meta_title: TorgLink — builds (brouillon 0.1)
   releases_meta_description: "Notes de version des builds brouillon de TorgLink. La branche 0.1 est du code de recherche et de démonstration, pas une annonce de sortie."
   releases_kicker: Journal des changements
-  releases_title: Versions
+  releases_title: Builds
   releases_lead: Builds de développement et notes brouillon pour la branche 0.1. Rien ici n’est une version de production.
-  releases_empty: Aucune version publiée pour l’instant. Suivez la branche source.
+  releases_empty: Aucun build publié pour l’instant. Suivez la branche source.
   releases_view: Voir sur GitHub
   quickstart_meta_title: TorgLink — démarrage rapide (brouillon 0.1)
   quickstart_meta_description: "Installez le client TorgLink et, éventuellement, un serveur ShortP2P à partir des artefacts du brouillon 0.1. Pas une version de production."
