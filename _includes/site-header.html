@@ -11,6 +11,7 @@
       <a href="{{ server_url | relative_url }}" {% if page.section == 'server' %}aria-current="page"{% endif %}>{{ t.nav_server }}</a>
       <a href="{{ protocol_url | relative_url }}" {% if page.section == 'protocol' %}aria-current="page"{% endif %}>{{ t.nav_protocol }}</a>
       <a href="{{ quickstart_url | relative_url }}" {% if page.section == 'quickstart' %}aria-current="page"{% endif %}>{{ t.nav_quickstart }}</a>
+      <a href="{{ community_url | relative_url }}" {% if page.section == 'community' %}aria-current="page"{% endif %}>{{ t.nav_community }}</a>
       <a href="{{ known_issues_url | relative_url }}" {% if page.section == 'known-issues' %}aria-current="page"{% endif %}>{{ t.nav_known_issues }}</a>
       <a href="{{ releases_url | relative_url }}" {% if page.section == 'releases' %}aria-current="page"{% endif %}>{{ t.nav_releases }}</a>
     </nav>
