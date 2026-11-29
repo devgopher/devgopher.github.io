@@ -1,0 +1,36 @@
+{% comment %}
+  Expects: t, dl, use_releases (boolean).
+  Renders build_groups as OS → architecture → download links.
+{% endcomment %}
+<div class="download-groups">
+  {% for group in dl.build_groups %}
+    {% assign group_key = 'download_group_' | append: group.id %}
+    {% assign group_title = t[group_key] | default: group.id %}
+    <section class="download-os-group" aria-labelledby="download-os-{{ group.id }}">
+      <h3 id="download-os-{{ group.id }}" class="download-os-title">{{ group_title }}</h3>
+      {% for arch in group.arches %}
+        {% assign arch_key = 'download_arch_' | append: arch.id %}
+        {% assign arch_title = t[arch_key] | default: arch.id %}
+        <section class="download-arch-group" aria-labelledby="download-arch-{{ group.id }}-{{ arch.id }}">
+          <h4 id="download-arch-{{ group.id }}-{{ arch.id }}" class="download-arch-title">{{ arch_title }}</h4>
+          <ul class="download-list">
+            {% for build in arch.builds %}
+              <li class="download-item">
+                {% if build.url %}
+                  <a class="download-link" href="{{ build.url }}">{{ build.label }}</a>
+                  <span class="download-artifact">{{ t.downloads_artifact }}: <code>{{ build.artifact }}</code></span>
+                {% elsif use_releases %}
+                  <a class="download-link" href="{{ dl.release_download_base }}/{{ build.asset }}">{{ build.label }}</a>
+                  <span class="download-artifact">{{ t.downloads_file }}: <code>{{ build.asset }}</code></span>
+                {% else %}
+                  <a class="download-link download-run-link" href="{{ dl.ci_success_url }}">{{ build.label }}</a>
+                  <span class="download-artifact">{{ t.downloads_artifact }}: <code>{{ build.artifact }}</code></span>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    </section>
+  {% endfor %}
+</div>

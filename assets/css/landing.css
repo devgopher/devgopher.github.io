@@ -867,6 +867,39 @@ a.plat:focus-visible {
   margin: 0 0 22px;
 }
 
+.download-groups {
+  display: grid;
+  gap: 28px;
+  max-width: 40rem;
+}
+
+.download-os-group {
+  display: grid;
+  gap: 16px;
+}
+
+.download-os-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.download-arch-group {
+  display: grid;
+  gap: 8px;
+  padding-left: 2px;
+}
+
+.download-arch-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
+}
+
 .download-list {
   list-style: none;
   margin: 0;

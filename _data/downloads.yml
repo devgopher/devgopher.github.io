@@ -29,27 +29,42 @@ test_server_b_base_url: https://103.195.6.73:51111
 platform_artifacts:
   windows: client
   android: client
-# A build may carry `url` to pin it to one Actions run instead of the rolling
-# release asset; that link wins over both source modes and is left alone by
-# assets/js/ci-downloads.js. WinForms x86/x64 ship in one `winforms-Release`
-# artifact, so both entries point at the same run.
-builds:
-  - id: winforms-x86
-    label: WinForms x86
-    artifact: winforms-Release
-    asset: TorgLink-0.1-winforms-x86-setup.exe
-    url: https://github.com/TorgLink/TorgLink/actions/runs/36701754190#artifacts
-  - id: winforms-x64
-    label: WinForms x64
-    artifact: winforms-Release
-    asset: TorgLink-0.1-winforms-x64-setup.exe
-    url: https://github.com/TorgLink/TorgLink/actions/runs/36701754190#artifacts
 
-  - id: maui-windows-x64
-    label: MAUI Windows x64
-    artifact: maui-windows-x64-Release
-    asset: TorgLink-0.1-win10-x64-setup.exe
-  - id: android-arm64
-    label: Android arm64
-    artifact: apk-android-arm64-Release
-    asset: apk-android-arm64-Release.zip
+# Client CI builds: OS group → architecture → builds.
+# Group title keys: t.download_group_<id>; arch keys: t.download_arch_<id>.
+# A build may carry `url` to pin it to one Actions run; that link wins over both
+# source modes and is left alone by assets/js/ci-downloads.js.
+# MAUI stays under windows10; WinForms stays under windows7 (Win 7/8).
+build_groups:
+  - id: windows10
+    arches:
+      - id: x64
+        builds:
+          - id: maui-windows-x64
+            label: MAUI
+            artifact: maui-windows-x64-Release
+            asset: TorgLink-0.1-win10-x64-setup.exe
+  - id: windows7
+    arches:
+      - id: x86
+        builds:
+          - id: winforms-x86
+            label: WinForms
+            artifact: winforms-Release
+            asset: TorgLink-0.1-winforms-x86-setup.exe
+            url: https://github.com/TorgLink/TorgLink/actions/runs/36701754190#artifacts
+      - id: x64
+        builds:
+          - id: winforms-x64
+            label: WinForms
+            artifact: winforms-Release
+            asset: TorgLink-0.1-winforms-x64-setup.exe
+            url: https://github.com/TorgLink/TorgLink/actions/runs/36701754190#artifacts
+  - id: android
+    arches:
+      - id: arm64
+        builds:
+          - id: android-arm64
+            label: Android
+            artifact: apk-android-arm64-Release
+            asset: apk-android-arm64-Release.zip
