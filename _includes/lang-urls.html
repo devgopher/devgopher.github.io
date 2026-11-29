@@ -4,6 +4,7 @@
     {% assign server_url = '/torglink/ru/server/' %}
     {% assign protocol_url = '/torglink/ru/protocol/' %}
     {% assign quickstart_url = '/torglink/ru/quickstart/' %}
+    {% assign community_url = '/torglink/ru/community/' %}
     {% assign known_issues_url = '/torglink/ru/known-issues/' %}
     {% assign releases_url = '/torglink/ru/releases/' %}
     {% assign promo_url = '/torglink/ru/promo/' %}
@@ -12,6 +13,7 @@
     {% assign server_url = '/torglink/de/server/' %}
     {% assign protocol_url = '/torglink/de/protocol/' %}
     {% assign quickstart_url = '/torglink/de/quickstart/' %}
+    {% assign community_url = '/torglink/de/community/' %}
     {% assign known_issues_url = '/torglink/de/known-issues/' %}
     {% assign releases_url = '/torglink/de/releases/' %}
     {% assign promo_url = '/torglink/de/promo/' %}
@@ -20,6 +22,7 @@
     {% assign server_url = '/torglink/fr/server/' %}
     {% assign protocol_url = '/torglink/fr/protocol/' %}
     {% assign quickstart_url = '/torglink/fr/quickstart/' %}
+    {% assign community_url = '/torglink/fr/community/' %}
     {% assign known_issues_url = '/torglink/fr/known-issues/' %}
     {% assign releases_url = '/torglink/fr/releases/' %}
     {% assign promo_url = '/torglink/fr/promo/' %}
@@ -28,6 +31,7 @@
     {% assign server_url = '/torglink/es/server/' %}
     {% assign protocol_url = '/torglink/es/protocol/' %}
     {% assign quickstart_url = '/torglink/es/quickstart/' %}
+    {% assign community_url = '/torglink/es/community/' %}
     {% assign known_issues_url = '/torglink/es/known-issues/' %}
     {% assign releases_url = '/torglink/es/releases/' %}
     {% assign promo_url = '/torglink/es/promo/' %}
@@ -36,6 +40,7 @@
     {% assign server_url = '/torglink/zh/server/' %}
     {% assign protocol_url = '/torglink/zh/protocol/' %}
     {% assign quickstart_url = '/torglink/zh/quickstart/' %}
+    {% assign community_url = '/torglink/zh/community/' %}
     {% assign known_issues_url = '/torglink/zh/known-issues/' %}
     {% assign releases_url = '/torglink/zh/releases/' %}
     {% assign promo_url = '/torglink/zh/promo/' %}
@@ -44,6 +49,7 @@
     {% assign server_url = '/torglink/server/' %}
     {% assign protocol_url = '/torglink/protocol/' %}
     {% assign quickstart_url = '/torglink/quickstart/' %}
+    {% assign community_url = '/torglink/community/' %}
     {% assign known_issues_url = '/torglink/known-issues/' %}
     {% assign releases_url = '/torglink/releases/' %}
     {% assign promo_url = '/torglink/promo/' %}
@@ -69,6 +75,13 @@
   {% assign fr_alt = '/torglink/fr/quickstart/' %}
   {% assign es_alt = '/torglink/es/quickstart/' %}
   {% assign zh_alt = '/torglink/zh/quickstart/' %}
+{% elsif page.section == 'community' %}
+  {% assign en_alt = '/torglink/community/' %}
+  {% assign ru_alt = '/torglink/ru/community/' %}
+  {% assign de_alt = '/torglink/de/community/' %}
+  {% assign fr_alt = '/torglink/fr/community/' %}
+  {% assign es_alt = '/torglink/es/community/' %}
+  {% assign zh_alt = '/torglink/zh/community/' %}
 {% elsif page.section == 'server' %}
   {% assign en_alt = '/torglink/server/' %}
   {% assign ru_alt = '/torglink/ru/server/' %}

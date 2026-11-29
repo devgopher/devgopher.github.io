@@ -1,0 +1,66 @@
+{% assign t = site.data.i18n[page.lang] %}
+<!DOCTYPE html>
+<html lang="{{ t.html_lang }}">
+<head>
+  {% include site-head.html %}
+</head>
+<body>
+  {% include site-header.html %}
+  <main id="main">
+    <section class="wrap section server-hero">
+      <p class="kicker">{{ page.kicker }}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="lead">{{ page.lead }}</p>
+    </section>
+
+    <section class="wrap section">
+      <div class="cards">
+        {% for item in page.points %}
+          <article class="card">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.body }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <p class="kicker">{{ page.servers_kicker }}</p>
+      <h2>{{ page.servers_title }}</h2>
+      <div class="cards">
+        {% for item in page.servers %}
+          <article class="card">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.body }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <p class="kicker">{{ page.builds_kicker }}</p>
+      <h2>{{ page.builds_title }}</h2>
+      <p>{{ page.builds_lead }}</p>
+      <div class="cta-row">
+        <a class="btn" href="{{ '/community/build-catalog.md' | relative_url }}">{{ page.builds_cta }}</a>
+        <a class="btn-ghost" href="{{ '/community/test-environments.md' | relative_url }}">{{ page.environments_cta }}</a>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="source-block">
+        <div class="prose">
+          <p class="kicker">{{ page.join_kicker }}</p>
+          <h2>{{ page.join_title }}</h2>
+          <p>{{ page.join_body }}</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="{{ '/torglink/quickstart/' | relative_url }}">{{ page.join_quickstart }}</a>
+          <a class="btn-ghost" href="{{ '/community/onboarding-checklist.md' | relative_url }}">{{ page.join_checklist }}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  {% include site-footer.html %}
+</body>
+</html>

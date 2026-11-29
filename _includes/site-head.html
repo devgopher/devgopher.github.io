@@ -12,6 +12,9 @@
 {% elsif page.section == 'server' %}
   {% assign page_title = t.server_meta_title %}
   {% assign page_description = t.server_meta_description %}
+{% elsif page.section == 'community' %}
+  {% assign page_title = page.meta_title | default: t.meta_title %}
+  {% assign page_description = page.meta_description | default: t.meta_description %}
 {% elsif page.section == 'promo' %}
   {% assign page_title = t.promo_archive_meta_title %}
   {% assign page_description = t.promo_archive_meta_description %}
