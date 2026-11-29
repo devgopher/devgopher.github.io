@@ -1,0 +1,3 @@
+[submodule ".cursor/TorgLink.Rules"]
+	path = .cursor/TorgLink.Rules
+	url = https://github.com/TorgLink/TorgLink.Rules.git
