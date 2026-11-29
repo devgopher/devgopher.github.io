@@ -11,8 +11,6 @@ lead: "Rejoignez la communaute de test TorgLink, choisissez le bon serveur de te
 points:
   - title: "Deux environnements de test"
     body: "Les developpeurs et la communaute au sens large utilisent des serveurs de test separes, toujours disponibles, afin que les tests et les retours ne se bloquent pas."
-  - title: "Promote manuel par un Maintainer"
-    body: "Les mises a jour serveur sont lancees manuellement par les Maintainers via GitHub Actions, avec selection d'une branche ShortP2P pour l'hote cible."
   - title: "Catalogue des builds"
     body: "Les builds de test client et serveur sont suivis avec des liens GitHub Actions pour savoir quoi installer."
 servers_kicker: "Serveurs"

@@ -11,8 +11,6 @@ lead: "Unete a la comunidad de pruebas de TorgLink, elige el servidor de prueba 
 points:
   - title: "Dos entornos de prueba"
     body: "Los desarrolladores y la comunidad general usan servidores de prueba separados y siempre activos para que las pruebas y la retroalimentacion no se bloqueen entre si."
-  - title: "Promote manual por Maintainer"
-    body: "Las actualizaciones del servidor se inician manualmente por los Maintainers mediante GitHub Actions, eligiendo la rama de ShortP2P para el host objetivo."
   - title: "Catalogo de builds"
     body: "Los builds de prueba de cliente y servidor se registran con enlaces de GitHub Actions para que todos sepan que instalar."
 servers_kicker: "Servidores"
