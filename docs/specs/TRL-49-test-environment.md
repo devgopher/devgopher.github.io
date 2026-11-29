@@ -83,7 +83,7 @@ Provide:
 ### Technical approach
 
 1. **Provisioning:** Base URLs are fixed (see Infrastructure). SSL/domain polish and catalog/onboarding text use these endpoints.
-2. **Deploy path:** GitHub Actions workflow(s) on `TorgLink/TorgLink` (and server repo if separate) with a **manual** trigger (`workflow_dispatch` or equivalent); restrict who can run via Maintainer permissions on that repo.
+2. **Deploy path:** GitHub Actions `Test servers: promote` on `TorgLink/TorgLink` (`workflow_dispatch`, Maintainer-only). Inputs: `target` + ShortP2P `branch`. Remote: checkout into `/shortp2p_server`, then `nohup dotnet run -c Release` in `src/Server/ShortP2P.MessengerServer.Api`.
 3. **Build catalog:** extend or rationalize `_data/downloads.yml` / related site data (and optional `community/` or ops note) so each listed build has a stable Actions run (or prerelease) link; refresh cadence defined in implementation.
 4. **Child tickets:** epic `TRL-49` may spawn TRL tasks for server/runbook and TS tasks for site catalog pages.
 
@@ -102,7 +102,7 @@ Provide:
 | prod | Not in scope for this epic | — | — |
 | Build catalog (site) | Public list + Actions links | Partial (`downloads.yml`, news) | Site repo / TS child tasks as needed |
 
-Secrets: server credentials, deploy tokens — store outside git; only Maintainers operate promote.
+Secrets: SSH host/user/password for servers A and B live in GitHub Actions secrets on `TorgLink/TorgLink` (`SSH_HOST_A` / `SSH_USER_A` / `SSH_PASS_A`, `SSH_HOST_B` / `SSH_USER_B` / `SSH_PASS_B`; optional `SHORTP2P_GIT_TOKEN`). Values never in git. Promote clones https://github.com/TorgLink/ShortP2P, checks out the selected **branch** into `/shortp2p_server`, and runs `nohup dotnet run -c Release` in `src/Server/ShortP2P.MessengerServer.Api`. Only Maintainers operate promote.
 
 Rollout: promote intentionally per environment. Rollback: redeploy previous known-good artifact via the same manual pipeline.
 

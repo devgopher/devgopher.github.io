@@ -9,9 +9,12 @@ Operational plan for growing a closed test community around **blocking / connect
 | Product | TorgLink |
 | Core pain | Blocks (stay reachable when usual channels fail) |
 | Primary chat | Group chat on **TorgLink test servers** (dogfooding) |
-| GitHub Issues | Bugs and feature requests only |
+| Server A (dev community) | `https://103.195.5.190:51111` |
+| Server B (others / community) | `https://103.195.6.73:51111` |
+| GitHub Issues | Bugs and feature requests only (engineering) |
 | Invite channel | Personal invites + short join landing (not a second chat) |
 | Targets | **10** active members in month 1; **100** in 5 months |
+| Epic | [TRL-49](https://botticelli.youtrack.cloud/issue/TRL-49) |
 
 ## Member metric (do not change casually)
 
@@ -26,6 +29,8 @@ Registrations without chat activity do **not** count.
 
 ## Documents
 
+- [Test environments](test-environments.md)
+- [Build catalog](build-catalog.md)
 - [Onboarding checklist](onboarding-checklist.md)
 - [Activity tracking](activity-tracking.md)
 - [Weekly ritual](weekly-ritual.md)
