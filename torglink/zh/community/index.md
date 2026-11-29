@@ -11,8 +11,6 @@ lead: "加入 TorgLink 测试社区，选择合适的测试服务器，并使用
 points:
   - title: "两个测试环境"
     body: "开发者与普通社区使用分离且持续在线的测试服务器，避免测试与反馈互相阻塞。"
-  - title: "Maintainer 手动 Promote"
-    body: "服务器更新由 Maintainer 通过 GitHub Actions 手动触发，并选择要部署到目标主机的 ShortP2P 分支。"
   - title: "构建目录"
     body: "客户端和服务器测试构建通过 GitHub Actions 链接统一追踪，方便确定安装版本。"
 servers_kicker: "服务器"

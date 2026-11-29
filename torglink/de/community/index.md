@@ -11,8 +11,6 @@ lead: "Treten Sie der TorgLink-Test-Community bei, waehlen Sie den passenden Tes
 points:
   - title: "Zwei Testumgebungen"
     body: "Entwickler und die breite Community nutzen getrennte, dauerhaft verfuegbare Testserver, damit Tests und Feedback einander nicht blockieren."
-  - title: "Manueller Promote durch Maintainer"
-    body: "Server-Updates werden von Maintainers manuell ueber GitHub Actions gestartet; dabei wird ein ShortP2P-Branch fuer den Zielhost ausgewaehlt."
   - title: "Build-Katalog"
     body: "Client- und Server-Test-Builds sind mit GitHub-Actions-Links dokumentiert, damit klar ist, was installiert werden soll."
 servers_kicker: "Server"

@@ -11,8 +11,6 @@ lead: "Join the TorgLink test community, choose the right test server, and use t
 points:
   - title: "Two test environments"
     body: "Developers and the wider community use separate always-on test servers so testing and feedback do not block each other."
-  - title: "Manual Maintainer promote"
-    body: "Server updates are started manually by Maintainers through GitHub Actions, with a selected ShortP2P branch deployed to the target host."
   - title: "Build catalog"
     body: "Client and server test builds are tracked with GitHub Actions links so people know what to install."
 servers_kicker: "Servers"
