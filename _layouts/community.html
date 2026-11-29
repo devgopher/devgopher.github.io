@@ -25,19 +25,6 @@
     </section>
 
     <section class="wrap section">
-      <p class="kicker">{{ page.servers_kicker }}</p>
-      <h2>{{ page.servers_title }}</h2>
-      <div class="cards">
-        {% for item in page.servers %}
-          <article class="card">
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.body }}</p>
-          </article>
-        {% endfor %}
-      </div>
-    </section>
-
-    <section class="wrap section">
       <p class="kicker">{{ page.builds_kicker }}</p>
       <h2>{{ page.builds_title }}</h2>
       <p>{{ page.builds_lead }}</p>
