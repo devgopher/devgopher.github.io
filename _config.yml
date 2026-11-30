@@ -4,6 +4,8 @@ url: https://devgopher.github.io
 baseurl: ""
 markdown: kramdown
 highlighter: rouge
+plugins:
+  - jekyll-sitemap
 exclude:
   - README.md
   - Gemfile
@@ -47,5 +49,9 @@ defaults:
     values:
       layout: docs
       section: protocol
+  - scope:
+      path: "iskra"
+    values:
+      sitemap: false
 github_repo: https://github.com/IskraMessenger/Iskra.MAUI
 github_branch: dev/0.1
