@@ -25,21 +25,21 @@
     </section>
 
     <section class="wrap section">
+      <p class="kicker">{{ page.forum_kicker }}</p>
+      <h2>{{ page.forum_title }}</h2>
+      <p>{{ page.forum_body }}</p>
+      <div class="cta-row">
+        <a class="btn" href="https://torglink.xyz/">{{ page.forum_cta }}</a>
+      </div>
+    </section>
+
+    <section class="wrap section">
       <p class="kicker">{{ page.builds_kicker }}</p>
       <h2>{{ page.builds_title }}</h2>
       <p>{{ page.builds_lead }}</p>
       <div class="cta-row">
         <a class="btn" href="{{ '/community/build-catalog.md' | relative_url }}">{{ page.builds_cta }}</a>
         <a class="btn-ghost" href="{{ '/community/test-environments.md' | relative_url }}">{{ page.environments_cta }}</a>
-      </div>
-    </section>
-
-    <section class="wrap section">
-      <p class="kicker">{{ page.forum_kicker }}</p>
-      <h2>{{ page.forum_title }}</h2>
-      <p>{{ page.forum_body }}</p>
-      <div class="cta-row">
-        <a class="btn" href="https://torglink.xyz/">{{ page.forum_cta }}</a>
       </div>
     </section>
 
