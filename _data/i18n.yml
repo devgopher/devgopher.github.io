@@ -188,7 +188,7 @@ en:
       detail: Not available yet
   source_kicker: Source
   source_title: TorgLink is the product. ShortP2P is the protocol.
-  source_body: The MAUI app lives in Iskra.MAUI. Mesh, crypto, discovery, and the optional messenger server live in the ShortP2P tree.
+  source_body: The MAUI app lives in TorgLink. Mesh, crypto, discovery, and the optional messenger server live in the ShortP2P tree.
   disclaimer_title: Early stage
   disclaimer_body: The project is in an early stage of development.
   legal_title: Disclaimer (Limitation of Liability)
@@ -406,7 +406,7 @@ ru:
       detail: Пока недоступен
   source_kicker: Исходники
   source_title: TorgLink — продукт. ShortP2P — протокол.
-  source_body: Клиент MAUI — в Iskra.MAUI. Ячеистая сеть, шифрование, обнаружение узлов и необязательный сервер — в дереве ShortP2P.
+  source_body: Клиент MAUI — в TorgLink. Ячеистая сеть, шифрование, обнаружение узлов и необязательный сервер — в дереве ShortP2P.
   disclaimer_title: Ранняя стадия
   disclaimer_body: Проект находится в ранней стадии своего развития.
   legal_title: Disclaimer (Ограничение ответственности)
@@ -624,7 +624,7 @@ es:
       detail: Aún no disponible
   source_kicker: Código
   source_title: TorgLink es el producto. ShortP2P es el protocolo.
-  source_body: La app MAUI está en Iskra.MAUI. La malla, la criptografía, el discovery y el servidor opcional viven en el árbol ShortP2P.
+  source_body: La app MAUI está en TorgLink. La malla, la criptografía, el discovery y el servidor opcional viven en el árbol ShortP2P.
   disclaimer_title: Etapa temprana
   disclaimer_body: El proyecto se encuentra en una etapa temprana de su desarrollo.
   legal_title: Descargo de responsabilidad (Limitación de responsabilidad)
@@ -844,7 +844,7 @@ zh:
       detail: 暂不可用
   source_kicker: 源码
   source_title: TorgLink 是产品。ShortP2P 是协议。
-  source_body: MAUI 应用位于 Iskra.MAUI。网状网络、加密、发现以及可选的消息服务器位于 ShortP2P 目录。
+  source_body: MAUI 应用位于 TorgLink。网状网络、加密、发现以及可选的消息服务器位于 ShortP2P 目录。
   disclaimer_title: 早期阶段
   disclaimer_body: 项目仍处于早期发展阶段。
   legal_title: 免责声明（责任限制）
@@ -1062,7 +1062,7 @@ de:
       detail: Noch nicht verfügbar
   source_kicker: Quellcode
   source_title: TorgLink ist das Produkt. ShortP2P ist das Protokoll.
-  source_body: Die MAUI-App liegt in Iskra.MAUI. Mesh, Krypto, Discovery und der optionale Messenger-Server liegen im ShortP2P-Baum.
+  source_body: Die MAUI-App liegt in TorgLink. Mesh, Krypto, Discovery und der optionale Messenger-Server liegen im ShortP2P-Baum.
   disclaimer_title: Frühe Phase
   disclaimer_body: Das Projekt befindet sich in einer frühen Entwicklungsphase.
   legal_title: Disclaimer (Haftungsausschluss)
@@ -1280,7 +1280,7 @@ fr:
       detail: Pas encore disponible
   source_kicker: Code source
   source_title: TorgLink est le produit. ShortP2P est le protocole.
-  source_body: L’app MAUI vit dans Iskra.MAUI. Le mesh, la crypto, la découverte et le serveur de messagerie optionnel vivent dans l’arbre ShortP2P.
+  source_body: L’app MAUI vit dans TorgLink. Le mesh, la crypto, la découverte et le serveur de messagerie optionnel vivent dans l’arbre ShortP2P.
   disclaimer_title: Stade précoce
   disclaimer_body: Le projet est à un stade précoce de son développement.
   legal_title: Avertissement (Limitation de responsabilité)
