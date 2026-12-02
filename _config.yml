@@ -49,9 +49,5 @@ defaults:
     values:
       layout: docs
       section: protocol
-  - scope:
-      path: "iskra"
-    values:
-      sitemap: false
-github_repo: https://github.com/IskraMessenger/Iskra.MAUI
+github_repo: https://github.com/TorgLink/TorgLink
 github_branch: dev/0.1
