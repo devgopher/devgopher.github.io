@@ -148,7 +148,9 @@
       <div class="plats">
         {% for item in t.social %}
           <a class="plat" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
-            <div class="os-mark social-mark" aria-hidden="true">{{ item.mark }}</div>
+            <div class="os-mark">
+              <img src="{{ item.icon | relative_url }}" alt="" width="28" height="28">
+            </div>
             <div>
               <h3>{{ item.name }}</h3>
               <p>{{ item.detail }}</p>

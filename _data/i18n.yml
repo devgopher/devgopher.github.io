@@ -189,7 +189,7 @@ en:
   social_kicker: Social
   social_title: Social Media
   social:
-    - mark: DEV
+    - icon: /assets/img/social/devto.png
       name: DEV Community
       detail: On the Importance of Decentralized Communications
       url: https://dev.to/botticellibots/on-the-importance-of-decentralized-communications-2kho
@@ -414,7 +414,7 @@ ru:
   social_kicker: Соцсети
   social_title: Социальные сети
   social:
-    - mark: DEV
+    - icon: /assets/img/social/devto.png
       name: DEV Community
       detail: О важности децентрализованных коммуникаций
       url: https://dev.to/botticellibots/on-the-importance-of-decentralized-communications-2kho
@@ -639,7 +639,7 @@ es:
   social_kicker: Social
   social_title: Redes sociales
   social:
-    - mark: DEV
+    - icon: /assets/img/social/devto.png
       name: DEV Community
       detail: Sobre la importancia de las comunicaciones descentralizadas
       url: https://dev.to/botticellibots/on-the-importance-of-decentralized-communications-2kho
@@ -866,7 +866,7 @@ zh:
   social_kicker: 社交
   social_title: 社交媒体
   social:
-    - mark: DEV
+    - icon: /assets/img/social/devto.png
       name: DEV Community
       detail: 论去中心化通信的重要性
       url: https://dev.to/botticellibots/on-the-importance-of-decentralized-communications-2kho
@@ -1091,7 +1091,7 @@ de:
   social_kicker: Social
   social_title: Soziale Medien
   social:
-    - mark: DEV
+    - icon: /assets/img/social/devto.png
       name: DEV Community
       detail: Zur Bedeutung dezentraler Kommunikation
       url: https://dev.to/botticellibots/on-the-importance-of-decentralized-communications-2kho
@@ -1316,7 +1316,7 @@ fr:
   social_kicker: Social
   social_title: Médias sociaux
   social:
-    - mark: DEV
+    - icon: /assets/img/social/devto.png
       name: DEV Community
       detail: Sur l’importance des communications décentralisées
       url: https://dev.to/botticellibots/on-the-importance-of-decentralized-communications-2kho
