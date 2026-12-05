@@ -186,6 +186,15 @@ en:
       detail: Client.
     - name: iOS
       detail: Not available yet
+  demo_kicker: Demo
+  demo_title: Screenshots
+  demo_lead: Choose a platform above. Drag a screenshot sideways with the mouse, or use the arrows.
+  demo_platforms: Platforms
+  demo_region: Screenshot strip
+  demo_prev: Previous screenshot
+  demo_next: Next screenshot
+  demo_status: "Screenshot #current# of #total#"
+  demo_empty: Screenshots for this platform will appear here.
   social_kicker: Social
   social_title: Social Media
   social:
@@ -411,6 +420,15 @@ ru:
       detail: Клиент.
     - name: iOS
       detail: Пока недоступен
+  demo_kicker: Демо
+  demo_title: Скриншоты
+  demo_lead: Выберите платформу сверху. Снимок можно потянуть мышью в сторону или переключить стрелками.
+  demo_platforms: Платформы
+  demo_region: Лента снимков
+  demo_prev: Предыдущий снимок
+  demo_next: Следующий снимок
+  demo_status: "Снимок #current# из #total#"
+  demo_empty: Снимки для этой платформы появятся здесь.
   social_kicker: Соцсети
   social_title: Социальные сети
   social:
@@ -636,6 +654,15 @@ es:
       detail: Cliente.
     - name: iOS
       detail: Aún no disponible
+  demo_kicker: Demo
+  demo_title: Capturas de pantalla
+  demo_lead: Elija la plataforma arriba. Arrastre una captura hacia un lado con el ratón o use las flechas.
+  demo_platforms: Plataformas
+  demo_region: Tira de capturas
+  demo_prev: Captura anterior
+  demo_next: Captura siguiente
+  demo_status: "Captura #current# de #total#"
+  demo_empty: Las capturas de esta plataforma aparecerán aquí.
   social_kicker: Social
   social_title: Redes sociales
   social:
@@ -863,6 +890,15 @@ zh:
       detail: 客户端。
     - name: iOS
       detail: 暂不可用
+  demo_kicker: 演示
+  demo_title: 截图
+  demo_lead: 先在上方选择平台。用鼠标横向拖动截图，或使用两侧箭头。
+  demo_platforms: 平台
+  demo_region: 截图条
+  demo_prev: 上一张截图
+  demo_next: 下一张截图
+  demo_status: "截图 #current# / #total#"
+  demo_empty: 此平台的截图将显示在这里。
   social_kicker: 社交
   social_title: 社交媒体
   social:
@@ -1088,6 +1124,15 @@ de:
       detail: Client.
     - name: iOS
       detail: Noch nicht verfügbar
+  demo_kicker: Demo
+  demo_title: Bildschirmfotos
+  demo_lead: Wählen Sie oben die Plattform. Ziehen Sie ein Bild mit der Maus zur Seite oder nutzen Sie die Pfeile.
+  demo_platforms: Plattformen
+  demo_region: Bilderleiste
+  demo_prev: Vorheriges Bild
+  demo_next: Nächstes Bild
+  demo_status: "Bild #current# von #total#"
+  demo_empty: Bilder für diese Plattform erscheinen hier.
   social_kicker: Social
   social_title: Soziale Medien
   social:
@@ -1313,6 +1358,15 @@ fr:
       detail: Client.
     - name: iOS
       detail: Pas encore disponible
+  demo_kicker: Démo
+  demo_title: Captures d'écran
+  demo_lead: Choisissez la plateforme en haut. Faites glisser une capture sur le côté avec la souris, ou utilisez les flèches.
+  demo_platforms: Plateformes
+  demo_region: Bande de captures
+  demo_prev: Capture précédente
+  demo_next: Capture suivante
+  demo_status: "Capture #current# sur #total#"
+  demo_empty: Les captures de cette plateforme apparaîtront ici.
   social_kicker: Social
   social_title: Médias sociaux
   social:

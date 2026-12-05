@@ -70,6 +70,8 @@
       </div>
     </section>
 
+    {% include demo-gallery.html %}
+
     <section class="wrap section">
       <p class="kicker">{{ t.how_kicker }}</p>
       <h2>{{ t.how_title }}</h2>
@@ -194,5 +196,6 @@
   </main>
   {% include site-footer.html %}
   <script src="{{ '/assets/js/promo-player.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/demo-gallery.js' | relative_url }}" defer></script>
 </body>
 </html>

@@ -1,0 +1,69 @@
+# One block per platform. A slide is a file plus a caption in each site language.
+# Drop the file under assets/img/demo/ and append a slide. No template change.
+platforms:
+  - id: windows
+    name:
+      en: Windows
+      ru: Windows
+      es: Windows
+      zh: Windows
+      de: Windows
+      fr: Windows
+    slides:
+      - src: /assets/img/demo/windows/chat-list.png
+        caption:
+          en: Chat list
+          ru: Список чатов
+          es: Lista de chats
+          zh: 聊天列表
+          de: Chatliste
+          fr: Liste des discussions
+      - src: /assets/img/demo/windows/contacts.png
+        caption:
+          en: Contacts
+          ru: Контакты
+          es: Contactos
+          zh: 联系人
+          de: Kontakte
+          fr: Contacts
+      - src: /assets/img/demo/windows/network.png
+        caption:
+          en: Network
+          ru: Сеть
+          es: Red
+          zh: 网络
+          de: Netzwerk
+          fr: Réseau
+  - id: android
+    name:
+      en: Android
+      ru: Android
+      es: Android
+      zh: Android
+      de: Android
+      fr: Android
+    slides:
+      - src: /assets/img/demo/android/contacts.png
+        caption:
+          en: Contacts
+          ru: Контакты
+          es: Contactos
+          zh: 联系人
+          de: Kontakte
+          fr: Contacts
+      - src: /assets/img/demo/android/network.png
+        caption:
+          en: Network
+          ru: Сеть
+          es: Red
+          zh: 网络
+          de: Netzwerk
+          fr: Réseau
+      - src: /assets/img/demo/android/servers.png
+        caption:
+          en: Servers
+          ru: Серверы
+          es: Servidores
+          zh: 服务器
+          de: Server
+          fr: Serveurs
