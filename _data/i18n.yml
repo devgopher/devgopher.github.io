@@ -186,6 +186,13 @@ en:
       detail: Client.
     - name: iOS
       detail: Not available yet
+  social_kicker: Social
+  social_title: Social Media
+  social:
+    - mark: DEV
+      name: DEV Community
+      detail: On the Importance of Decentralized Communications
+      url: https://dev.to/botticellibots/on-the-importance-of-decentralized-communications-2kho
   source_kicker: Source
   source_title: TorgLink is the product. ShortP2P is the protocol.
   source_body: The MAUI app lives in TorgLink. Mesh, crypto, discovery, and the optional messenger server live in the ShortP2P tree.
@@ -404,6 +411,13 @@ ru:
       detail: Клиент.
     - name: iOS
       detail: Пока недоступен
+  social_kicker: Соцсети
+  social_title: Социальные сети
+  social:
+    - mark: DEV
+      name: DEV Community
+      detail: О важности децентрализованных коммуникаций
+      url: https://dev.to/botticellibots/on-the-importance-of-decentralized-communications-2kho
   source_kicker: Исходники
   source_title: TorgLink — продукт. ShortP2P — протокол.
   source_body: Клиент MAUI — в TorgLink. Ячеистая сеть, шифрование, обнаружение узлов и необязательный сервер — в дереве ShortP2P.
@@ -622,6 +636,13 @@ es:
       detail: Cliente.
     - name: iOS
       detail: Aún no disponible
+  social_kicker: Social
+  social_title: Redes sociales
+  social:
+    - mark: DEV
+      name: DEV Community
+      detail: Sobre la importancia de las comunicaciones descentralizadas
+      url: https://dev.to/botticellibots/on-the-importance-of-decentralized-communications-2kho
   source_kicker: Código
   source_title: TorgLink es el producto. ShortP2P es el protocolo.
   source_body: La app MAUI está en TorgLink. La malla, la criptografía, el discovery y el servidor opcional viven en el árbol ShortP2P.
@@ -842,6 +863,13 @@ zh:
       detail: 客户端。
     - name: iOS
       detail: 暂不可用
+  social_kicker: 社交
+  social_title: 社交媒体
+  social:
+    - mark: DEV
+      name: DEV Community
+      detail: 论去中心化通信的重要性
+      url: https://dev.to/botticellibots/on-the-importance-of-decentralized-communications-2kho
   source_kicker: 源码
   source_title: TorgLink 是产品。ShortP2P 是协议。
   source_body: MAUI 应用位于 TorgLink。网状网络、加密、发现以及可选的消息服务器位于 ShortP2P 目录。
@@ -1060,6 +1088,13 @@ de:
       detail: Client.
     - name: iOS
       detail: Noch nicht verfügbar
+  social_kicker: Social
+  social_title: Soziale Medien
+  social:
+    - mark: DEV
+      name: DEV Community
+      detail: Zur Bedeutung dezentraler Kommunikation
+      url: https://dev.to/botticellibots/on-the-importance-of-decentralized-communications-2kho
   source_kicker: Quellcode
   source_title: TorgLink ist das Produkt. ShortP2P ist das Protokoll.
   source_body: Die MAUI-App liegt in TorgLink. Mesh, Krypto, Discovery und der optionale Messenger-Server liegen im ShortP2P-Baum.
@@ -1278,6 +1313,13 @@ fr:
       detail: Client.
     - name: iOS
       detail: Pas encore disponible
+  social_kicker: Social
+  social_title: Médias sociaux
+  social:
+    - mark: DEV
+      name: DEV Community
+      detail: Sur l’importance des communications décentralisées
+      url: https://dev.to/botticellibots/on-the-importance-of-decentralized-communications-2kho
   source_kicker: Code source
   source_title: TorgLink est le produit. ShortP2P est le protocole.
   source_body: L’app MAUI vit dans TorgLink. Le mesh, la crypto, la découverte et le serveur de messagerie optionnel vivent dans l’arbre ShortP2P.

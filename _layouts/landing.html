@@ -142,6 +142,22 @@
       </div>
     </section>
 
+    <section class="wrap section" aria-labelledby="social-heading">
+      <p class="kicker">{{ t.social_kicker }}</p>
+      <h2 id="social-heading">{{ t.social_title }}</h2>
+      <div class="plats">
+        {% for item in t.social %}
+          <a class="plat" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+            <div class="os-mark social-mark" aria-hidden="true">{{ item.mark }}</div>
+            <div>
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.detail }}</p>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+
     <section class="wrap section">
       <div class="source-block">
         <div class="prose">
