@@ -1240,6 +1240,17 @@ a.plat:focus-visible {
   margin-top: 8px;
 }
 
+.release-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.release-links .release-link {
+  margin-top: 0;
+}
+
 .release-link {
   display: inline-block;
   margin-top: 18px;

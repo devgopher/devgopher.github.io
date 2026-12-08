@@ -1,20 +1,21 @@
-# Intermediate CI builds from TorgLink (workflow: CI / _ci_targets.yml).
+# Published releases and intermediate CI builds from TorgLink (workflow: CI / _ci_targets.yml).
 #
 # source:
 #   actions  — link to successful CI runs; ZIP download needs any GitHub login
 #              (even on public repos). Run pages are publicly viewable.
-#   releases — anonymous browser_download_url from the rolling `ci-builds`
-#              prerelease (softprops in TorgLink ci.yml). Links 404 until the
-#              first green CI push publishes that prerelease.
+#   releases — anonymous browser_download_url from the assets attached to the
+#              published release named by release_tag.
 source: releases
 ci_workflow_url: https://github.com/TorgLink/TorgLink/actions/workflows/ci.yml
 ci_success_url: https://github.com/TorgLink/TorgLink/actions/workflows/ci.yml?query=is%3Asuccess
 ci_runs_api: https://api.github.com/repos/TorgLink/TorgLink/actions/workflows/ci.yml/runs?status=success&per_page=1
 # Latest noted green CI run for community/dev testing (TRL-52); bump when promoting a new pin.
 ci_pinned_run_url: https://github.com/TorgLink/TorgLink/actions/runs/46136273757
-release_tag: ci-builds
-release_url: https://github.com/TorgLink/TorgLink/releases/tag/ci-builds
-release_download_base: https://github.com/TorgLink/TorgLink/releases/download/ci-builds
+# Current published client release: v0.2. Binaries built by the release
+# workflow run; assets are attached to the tag page (anonymous direct links).
+release_tag: v0.2
+release_url: https://github.com/TorgLink/TorgLink/releases/tag/v0.2
+release_download_base: https://github.com/TorgLink/TorgLink/releases/download/v0.2
 # Server: ShortP2P download buttons open the Actions run artifacts section.
 # Unstable CI stays on the workflow list (server_actions_url).
 server_release_tag: "0.1"
@@ -30,7 +31,7 @@ platform_artifacts:
   windows: client
   android: client
 
-# Client CI builds: OS group → architecture → builds.
+# Client builds: OS group → architecture → builds.
 # Group title keys: t.download_group_<id>; arch keys: t.download_arch_<id>.
 # A build may carry `url` to pin it to one Actions run; that link wins over both
 # source modes and is left alone by assets/js/ci-downloads.js.
@@ -43,7 +44,7 @@ build_groups:
           - id: maui-windows-x64
             label: MAUI
             artifact: maui-windows-x64-Release
-            asset: TorgLink-0.1-win10-x64-setup.exe
+            asset: TorgLink-0.2.0-win10-x64-setup.exe
   - id: windows7
     arches:
       - id: x86
@@ -51,15 +52,13 @@ build_groups:
           - id: winforms-x86
             label: WinForms
             artifact: winforms-Release
-            asset: TorgLink-0.1-winforms-x86-setup.exe
-            url: https://github.com/TorgLink/TorgLink/actions/runs/36701754190#artifacts
+            asset: TorgLink-0.2.0-winforms-x86-setup.exe
       - id: x64
         builds:
           - id: winforms-x64
             label: WinForms
             artifact: winforms-Release
-            asset: TorgLink-0.1-winforms-x64-setup.exe
-            url: https://github.com/TorgLink/TorgLink/actions/runs/36701754190#artifacts
+            asset: TorgLink-0.2.0-winforms-x64-setup.exe
   - id: android
     arches:
       - id: arm64
@@ -67,4 +66,4 @@ build_groups:
           - id: android-arm64
             label: Android
             artifact: apk-android-arm64-Release
-            asset: apk-android-arm64-Release.zip
+            asset: TorgLink-android-arm64.apk

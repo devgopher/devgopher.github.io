@@ -1,5 +1,6 @@
 {% assign t = site.data.i18n[page.lang] %}
 {% assign dl = site.data.downloads %}
+{% include lang-urls.html %}
 <!DOCTYPE html>
 <html lang="{{ t.html_lang }}">
 <head>
@@ -15,6 +16,7 @@
         <p class="lead">{{ t.hero_lead }}</p>
         <div class="cta-row">
           <a class="btn" href="{{ dl.release_url }}">{{ t.cta_release }}</a>
+          <a class="btn-ghost" href="{{ releases_url | relative_url }}">{{ t.cta_releases }}</a>
           <a class="btn-ghost" href="{{ dl.ci_workflow_url }}">{{ t.cta_ci }}</a>
         </div>
         <p class="ghost cta-note">{{ t.cta_release_note }}</p>
@@ -171,7 +173,7 @@
         </div>
         <div class="cta-row">
           <a class="btn" href="{{ site.github_repo }}/tree/{{ site.github_branch }}">{{ t.cta_source }}</a>
-          <a class="btn-ghost" href="{{ dl.release_url }}">{{ t.cta_ci }}</a>
+          <a class="btn-ghost" href="{{ dl.ci_workflow_url }}">{{ t.cta_ci }}</a>
         </div>
       </div>
       <aside class="disclaimer">

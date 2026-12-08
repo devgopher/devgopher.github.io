@@ -1,4 +1,65 @@
-# Development builds / draft notes. Add new entries at the top.
+# Release notes. Add new entries at the top.
+- version: "0.2"
+  date: "2026-12-08"
+  channel: stable
+  github_url: https://github.com/TorgLink/TorgLink/releases/tag/v0.2
+  binaries_url: https://github.com/TorgLink/TorgLink/actions/runs/48023698155#artifacts
+  title:
+    en: Second published release
+    ru: Второй опубликованный релиз
+    de: Zweite veröffentlichte Version
+    fr: Deuxième version publiée
+    es: Segundo lanzamiento publicado
+    zh: 第二个正式发布版本
+  notes:
+    en: |
+      - LoRa/Meshtastic transport alongside UDP, BLE, and the server path.
+      - Bot messaging: command list, server bot versions in contacts, local bot blacklist.
+      - Share your own profile as a .tlp file.
+      - ML-KEM (post-quantum) key exchange option; identity v2 wiring.
+      - WinForms interface localization and fixes; MAUI chat auto-scroll.
+      - Voice message and camera photo fixes in Windows MAUI.
+      - Binaries for Windows, Android, and the web client are attached to the release.
+    ru: |
+      - Транспорт LoRa/Meshtastic в дополнение к UDP, BLE и пути через сервер.
+      - Сообщения ботам: список команд, версии серверных ботов в контактах, локальный чёрный список ботов.
+      - Передача своего профиля файлом .tlp.
+      - Опция постквантового обмена ключами ML-KEM; подключение identity v2.
+      - Локализация и исправления интерфейса WinForms; автопрокрутка чата в MAUI.
+      - Исправления голосовых сообщений и фото с камеры в MAUI на Windows.
+      - Файлы для Windows, Android и веб-клиента прикреплены к релизу.
+    de: |
+      - LoRa/Meshtastic-Transport zusätzlich zu UDP, BLE und dem Serverpfad.
+      - Bot-Messaging: Befehlsliste, Server-Bot-Versionen in den Kontakten, lokale Bot-Sperrliste.
+      - Eigenes Profil als .tlp-Datei teilen.
+      - Option für Post-Quantum-Schlüsselaustausch mit ML-KEM; Anbindung an Identity v2.
+      - Lokalisierung und Korrekturen der WinForms-Oberfläche; Auto-Scroll im MAUI-Chat.
+      - Korrekturen für Sprachnachrichten und Kamerafotos in MAUI unter Windows.
+      - Dateien für Windows, Android und den Web-Client sind an das Release angehängt.
+    fr: |
+      - Transport LoRa/Meshtastic en plus d’UDP, BLE et du passage par le serveur.
+      - Messagerie avec les bots : liste de commandes, versions des bots serveur dans les contacts, liste locale de bots bloqués.
+      - Partage de votre propre profil sous forme de fichier .tlp.
+      - Option d’échange de clés post-quantique ML-KEM ; branchement de l’identité v2.
+      - Localisation et corrections de l’interface WinForms ; défilement automatique du chat MAUI.
+      - Corrections des messages vocaux et des photos d’appareil photo dans MAUI sous Windows.
+      - Les fichiers pour Windows, Android et le client web sont joints à la version.
+    es: |
+      - Transporte LoRa/Meshtastic además de UDP, BLE y la ruta por servidor.
+      - Mensajería con bots: lista de comandos, versiones de bots del servidor en los contactos, lista local de bots bloqueados.
+      - Compartir tu propio perfil como archivo .tlp.
+      - Opción de intercambio de claves postcuántico ML-KEM; conexión de la identidad v2.
+      - Localización y correcciones de la interfaz WinForms; desplazamiento automático del chat en MAUI.
+      - Correcciones de mensajes de voz y fotos de cámara en MAUI para Windows.
+      - Los archivos para Windows, Android y el cliente web están adjuntos al lanzamiento.
+    zh: |
+      - 在 UDP、BLE 与服务器路径之外新增 LoRa/Meshtastic 传输。
+      - 机器人消息：命令列表、联系人中的服务器机器人版本、本地机器人黑名单。
+      - 以 .tlp 文件分享自己的资料。
+      - 可选的 ML-KEM 后量子密钥交换；接入 identity v2。
+      - WinForms 界面本地化与修复；MAUI 聊天自动滚动。
+      - 修复 Windows MAUI 的语音消息与相机照片问题。
+      - Windows、Android 与网页客户端的文件已附在发布页。
 - version: "ShortP2P 0.1"
   date: "2026-09-28"
   channel: draft

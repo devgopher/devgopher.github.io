@@ -15,26 +15,27 @@ en:
   docs_contents: Contents
   server_meta_title: TorgLink — server (draft 0.1)
   server_meta_description: "A store-and-forward server for finding clients and delivering encrypted messages reliably. Messages are stored exclusively in encrypted form and are permanently deleted after they are received."
-  releases_meta_title: TorgLink — builds (draft 0.1)
-  releases_meta_description: "Release notes for TorgLink draft builds. Branch 0.1 is research and demonstration code, not a shipping announcement."
+  releases_meta_title: TorgLink — builds (release 0.2)
+  releases_meta_description: "Release notes for published TorgLink releases and draft builds. Research and demonstration code, not a shipping announcement."
   releases_kicker: Changelog
   releases_title: Builds
-  releases_lead: Development builds and draft notes for branch 0.1. Nothing here is a production release.
+  releases_lead: Published releases and draft notes. Nothing here is a production release.
   releases_empty: No published builds yet. Track the source branch for ongoing work.
   releases_view: View on GitHub
-  quickstart_meta_title: TorgLink — quick start (draft 0.1)
-  quickstart_meta_description: "Install the TorgLink client and, optionally, a ShortP2P server from draft 0.1 artifacts. Not a production release."
+  releases_binaries: Binaries
+  quickstart_meta_title: TorgLink — quick start (release 0.2)
+  quickstart_meta_description: "Install the TorgLink client and, optionally, a ShortP2P server from release 0.2 files. Not a production release."
   quickstart_kicker: Setup
   quickstart_title: Quick Start
-  quickstart_lead: "Short steps to install the TorgLink client and, if you want, a self-hosted ShortP2P server. Draft 0.1 builds — not a production release."
+  quickstart_lead: "Short steps to install the TorgLink client and, if you want, a self-hosted ShortP2P server. Release 0.2 builds — not a production release."
   quickstart_client_kicker: Client
   quickstart_client_title: Install client
-  quickstart_client_lead: "Published 0.1 client packages: Windows installers and an Android package from the rolling ci-builds prerelease."
+  quickstart_client_lead: "Published release 0.2 client packages: Windows installers and Android packages attached to the v0.2 GitHub release."
   quickstart_client_steps:
-    - Open the TorgLink Release 0.1 artifacts.
-    - Download the Windows installer or the Android ZIP that matches your platform.
-    - Run the Windows setup, or unpack the Android ZIP and install the APK.
-  quickstart_client_open: Open TorgLink 0.1 artifacts
+    - Open the TorgLink v0.2 release on GitHub.
+    - Download the Windows installer or the Android package that matches your platform.
+    - Run the Windows setup, or install the Android APK.
+  quickstart_client_open: Open the TorgLink 0.2 release
   quickstart_server_kicker: Server
   quickstart_server_title: Install server
   quickstart_server_lead: "Optional store-and-forward server. You host it yourself on Windows or Linux. Messages stay encrypted and are deleted after the recipient receives them."
@@ -87,8 +88,9 @@ en:
   known_issues_remedies: Remedies
   downloads_kicker: Builds
   downloads_title: Unstable CI builds
+  downloads_title_releases: Release 0.2 downloads
   downloads_lead: "Four targets from the public TorgLink CI workflow. Open the latest successful run, open Artifacts, then download the ZIP named below."
-  downloads_lead_releases: "Rolling CI builds from TorgLink — not production. Download the Windows installer or Android package for your platform."
+  downloads_lead_releases: "Published release 0.2 binaries — research and demo quality, not production. Download the Windows installer or Android package for your platform."
   downloads_step_open: Open the latest successful CI run (public; no login needed to view).
   downloads_step_artifacts: Scroll to Artifacts on that run page.
   downloads_step_named: Download the ZIP whose name matches your platform.
@@ -96,17 +98,18 @@ en:
   downloads_artifact: Artifact
   downloads_file: File
   downloads_note: "The repository is public, so run pages are visible without signing in. Downloading an Actions artifact ZIP still requires any GitHub account (GitHub limitation). Artifacts expire after about 90 days. Anonymous direct downloads will use the rolling ci-builds prerelease once CI publishes it."
-  downloads_note_releases: "Direct downloads from the rolling ci-builds GitHub prerelease. No sign-in required. Replaced on each successful CI push to main or dev/**."
+  downloads_note_releases: "Direct downloads from the files attached to the v0.2 GitHub release. No sign-in required. Older releases remain available on GitHub."
   downloads_workflow: All CI workflow runs
-  downloads_release_page: ci-builds prerelease on GitHub
+  downloads_release_page: v0.2 release on GitHub
   channel_draft: Draft
   channel_stable: Stable
   hero_kicker: Horizontal connections matters!
   hero_title: Reliability, resilience, security.
   hero_lead: "TorgLink is a messenger that combines client–server and mesh approaches: you can switch between them or use them together. You can run several servers, deployed on Windows or Linux. The messenger itself is cross-platform: Windows, Linux, Android, and iOS."
   cta_source: View the code
-  cta_release: Release 0.1
-  cta_release_note: TorgLink · first published release
+  cta_release: Release 0.2
+  cta_releases: Older releases
+  cta_release_note: TorgLink · latest release
   cta_branch: "Branch dev/0.1"
   cta_ci: Unstable CI builds
   cta_ci_note: Not a production release
@@ -249,26 +252,27 @@ ru:
   docs_contents: Содержание
   server_meta_title: TorgLink — сервер (черновик 0.1)
   server_meta_description: "Store-and-forward сервер для поиска клиентов и надёжной передачи зашифрованных сообщений. Сообщения хранятся исключительно в зашифрованном виде и удаляются после получения безвозвратно."
-  releases_meta_title: TorgLink — сборки (черновик 0.1)
-  releases_meta_description: "Заметки о выпусках черновых сборок TorgLink. Ветка 0.1 — исследовательский и демонстрационный код, не анонс релиза."
+  releases_meta_title: TorgLink — сборки (релиз 0.2)
+  releases_meta_description: "Заметки об опубликованных релизах и черновых сборках TorgLink. Исследовательский и демонстрационный код, не анонс готового продукта."
   releases_kicker: Журнал изменений
   releases_title: Сборки
-  releases_lead: Черновые сборки и заметки для ветки 0.1. Здесь нет продакшен-релизов.
+  releases_lead: Опубликованные релизы и черновые заметки. Здесь нет продакшен-релизов.
   releases_empty: Опубликованных сборок пока нет. Следите за исходной веткой.
   releases_view: Смотреть на GitHub
-  quickstart_meta_title: TorgLink — быстрый старт (черновик 0.1)
-  quickstart_meta_description: "Установка клиента TorgLink и, при необходимости, сервера ShortP2P из артефактов черновика 0.1. Не продакшен-релиз."
+  releases_binaries: Бинарные файлы
+  quickstart_meta_title: TorgLink — быстрый старт (релиз 0.2)
+  quickstart_meta_description: "Установка клиента TorgLink и, при необходимости, сервера ShortP2P из файлов релиза 0.2. Не продакшен-релиз."
   quickstart_kicker: Установка
   quickstart_title: Быстрый старт
-  quickstart_lead: "Краткие шаги: установить клиент TorgLink и, если нужно, свой сервер ShortP2P. Сборки черновика 0.1 — не продакшен."
+  quickstart_lead: "Краткие шаги: установить клиент TorgLink и, если нужно, свой сервер ShortP2P. Сборки релиза 0.2 — не продакшен."
   quickstart_client_kicker: Клиент
   quickstart_client_title: Установка клиента
-  quickstart_client_lead: "Опубликованные пакеты клиента 0.1: установщики Windows и пакет Android из rolling-пререлиза ci-builds."
+  quickstart_client_lead: "Пакеты клиента из релиза 0.2: установщики Windows и пакеты Android прикреплены к релизу v0.2 на GitHub."
   quickstart_client_steps:
-    - Откройте артефакты релиза TorgLink 0.1.
-    - Скачайте установщик Windows или ZIP Android под вашу платформу.
-    - Запустите установщик Windows либо распакуйте ZIP Android и установите APK.
-  quickstart_client_open: Открыть артефакты TorgLink 0.1
+    - Откройте релиз TorgLink v0.2 на GitHub.
+    - Скачайте установщик Windows или пакет Android под вашу платформу.
+    - Запустите установщик Windows либо установите APK на Android.
+  quickstart_client_open: Открыть релиз TorgLink 0.2
   quickstart_server_kicker: Сервер
   quickstart_server_title: Установка сервера
   quickstart_server_lead: "Необязательный store-and-forward сервер. Вы разворачиваете его сами на Windows или Linux. Сообщения хранятся только как шифротекст и удаляются после получения."
@@ -321,8 +325,9 @@ ru:
   known_issues_remedies: Способы лечения
   downloads_kicker: Сборки
   downloads_title: Нестабильные сборки CI
+  downloads_title_releases: Загрузки релиза 0.2
   downloads_lead: "Четыре цели из публичного workflow CI репозитория TorgLink. Откройте последний успешный прогон, раздел Artifacts, затем скачайте ZIP с именем ниже."
-  downloads_lead_releases: "Промежуточные сборки CI из TorgLink — не для продакшена. Скачайте установщик Windows или пакет Android под вашу платформу."
+  downloads_lead_releases: "Сборки опубликованного релиза 0.2 — исследовательское и демонстрационное качество, не для продакшена. Скачайте установщик Windows или пакет Android под вашу платформу."
   downloads_step_open: Откройте последний успешный прогон CI (страница публична, вход не нужен).
   downloads_step_artifacts: Найдите на странице прогона раздел Artifacts.
   downloads_step_named: Скачайте ZIP, имя которого совпадает с вашей платформой.
@@ -330,17 +335,18 @@ ru:
   downloads_artifact: Артефакт
   downloads_file: Файл
   downloads_note: "Репозиторий публичный — страницы прогонов видны без входа. Скачивание ZIP артефакта Actions по-прежнему требует любой аккаунт GitHub (ограничение GitHub). Артефакты истекают примерно через 90 дней. Анонимные прямые ссылки появятся в rolling-пререлизе ci-builds, когда CI его опубликует."
-  downloads_note_releases: "Прямые загрузки из rolling GitHub-пререлиза ci-builds. Вход не нужен. Обновляется при каждом успешном push CI в main или dev/**."
+  downloads_note_releases: "Прямые загрузки из файлов, прикреплённых к релизу v0.2 на GitHub. Вход не нужен. Прошлые релизы остаются доступны на GitHub."
   downloads_workflow: Все прогоны CI
-  downloads_release_page: Пререлиз ci-builds на GitHub
+  downloads_release_page: Релиз v0.2 на GitHub
   channel_draft: Черновик
   channel_stable: Стабильный
   hero_kicker: Горизонтальные связи — решают!
   hero_title: Надежность, устойчивость, безопасность.
   hero_lead: "TorgLink — мессенджер, сочетающий работу через сервер и ячеистую сеть: можно переключаться между ними и сочетать их. Серверов может быть несколько; их можно развернуть на устройствах под управлением Windows или Linux. Приложение доступно на Windows, Linux, Android и iOS."
   cta_source: Смотреть код
-  cta_release: Релиз 0.1
-  cta_release_note: TorgLink · первый опубликованный релиз
+  cta_release: Релиз 0.2
+  cta_releases: Прошлые релизы
+  cta_release_note: TorgLink · последний релиз
   cta_branch: "Ветка dev/0.1"
   cta_ci: Нестабильные сборки CI
   cta_ci_note: Не продакшен-релиз
@@ -483,26 +489,27 @@ es:
   docs_contents: Contenido
   server_meta_title: TorgLink — servidor (borrador 0.1)
   server_meta_description: "Un servidor store-and-forward para encontrar clientes y entregar mensajes cifrados de forma fiable. Los mensajes se guardan exclusivamente cifrados y se borran de forma permanente e irreversible tras su recepción."
-  releases_meta_title: TorgLink — compilaciones (borrador 0.1)
-  releases_meta_description: "Notas de versiones de los borradores de TorgLink. La rama 0.1 es código de investigación y demostración, no un anuncio de lanzamiento."
+  releases_meta_title: TorgLink — compilaciones (lanzamiento 0.2)
+  releases_meta_description: "Notas de versiones de los lanzamientos publicados y borradores de TorgLink. Código de investigación y demostración, no un anuncio de lanzamiento."
   releases_kicker: Registro de cambios
   releases_title: Compilaciones
-  releases_lead: Compilaciones de desarrollo y notas borrador para la rama 0.1. Nada de esto es un lanzamiento de producción.
+  releases_lead: Lanzamientos publicados y notas borrador. Nada de esto es un lanzamiento de producción.
   releases_empty: Aún no hay compilaciones publicadas. Sigue la rama de código fuente.
   releases_view: Ver en GitHub
-  quickstart_meta_title: TorgLink — inicio rápido (borrador 0.1)
-  quickstart_meta_description: "Instala el cliente TorgLink y, si quieres, un servidor ShortP2P desde los artefactos del borrador 0.1. No es un lanzamiento de producción."
+  releases_binaries: Binarios
+  quickstart_meta_title: TorgLink — inicio rápido (lanzamiento 0.2)
+  quickstart_meta_description: "Instala el cliente TorgLink y, si quieres, un servidor ShortP2P desde los archivos del lanzamiento 0.2. No es un lanzamiento de producción."
   quickstart_kicker: Instalación
   quickstart_title: Inicio rápido
-  quickstart_lead: "Pasos breves para instalar el cliente TorgLink y, si quieres, un servidor ShortP2P autohospedado. Builds del borrador 0.1 — no es un lanzamiento de producción."
+  quickstart_lead: "Pasos breves para instalar el cliente TorgLink y, si quieres, un servidor ShortP2P autohospedado. Builds del lanzamiento 0.2 — no es un lanzamiento de producción."
   quickstart_client_kicker: Cliente
   quickstart_client_title: Instalar el cliente
-  quickstart_client_lead: "Paquetes de cliente 0.1 publicados: instaladores de Windows y un paquete Android del prerelease rolling ci-builds."
+  quickstart_client_lead: "Paquetes de cliente del lanzamiento 0.2: instaladores de Windows y paquetes Android adjuntos al lanzamiento v0.2 en GitHub."
   quickstart_client_steps:
-    - Abre los artefactos del lanzamiento TorgLink 0.1.
-    - Descarga el instalador de Windows o el ZIP de Android de tu plataforma.
-    - Ejecuta el instalador de Windows, o descomprime el ZIP de Android e instala el APK.
-  quickstart_client_open: Abrir los artefactos de TorgLink 0.1
+    - Abre el lanzamiento de TorgLink v0.2 en GitHub.
+    - Descarga el instalador de Windows o el paquete Android de tu plataforma.
+    - Ejecuta el instalador de Windows, o instala el APK en Android.
+  quickstart_client_open: Abrir el lanzamiento de TorgLink 0.2
   quickstart_server_kicker: Servidor
   quickstart_server_title: Instalar el servidor
   quickstart_server_lead: "Servidor store-and-forward opcional. Lo hospedas tú en Windows o Linux. Los mensajes siguen cifrados y se borran cuando el destinatario los recibe."
@@ -555,8 +562,9 @@ es:
   known_issues_remedies: Soluciones
   downloads_kicker: Builds
   downloads_title: Builds CI inestables
+  downloads_title_releases: Descargas del lanzamiento 0.2
   downloads_lead: "Cuatro objetivos del workflow CI público de TorgLink. Abre la última ejecución correcta, abre Artifacts y descarga el ZIP con el nombre de abajo."
-  downloads_lead_releases: "Builds CI continuos de TorgLink — no son de producción. Descarga el instalador de Windows o el paquete Android de tu plataforma."
+  downloads_lead_releases: "Archivos del lanzamiento publicado 0.2 — calidad de investigación y demostración, no de producción. Descarga el instalador de Windows o el paquete Android de tu plataforma."
   downloads_step_open: Abre la última ejecución CI correcta (pública; no hace falta iniciar sesión para verla).
   downloads_step_artifacts: Ve a la sección Artifacts de esa ejecución.
   downloads_step_named: Descarga el ZIP cuyo nombre coincida con tu plataforma.
@@ -564,17 +572,18 @@ es:
   downloads_artifact: Artefacto
   downloads_file: Archivo
   downloads_note: "El repositorio es público: las páginas de ejecución se ven sin iniciar sesión. Descargar un ZIP de artefacto de Actions sigue exigiendo cualquier cuenta de GitHub (limitación de GitHub). Los artefactos caducan en unos 90 días. Las descargas anónimas directas usarán el prerelease rolling ci-builds cuando CI lo publique."
-  downloads_note_releases: "Descargas directas del prerelease rolling ci-builds en GitHub. No hace falta iniciar sesión. Se reemplaza en cada push CI correcto a main o dev/**."
+  downloads_note_releases: "Descargas directas de los archivos adjuntos al lanzamiento v0.2 en GitHub. No hace falta iniciar sesión. Los lanzamientos anteriores siguen disponibles en GitHub."
   downloads_workflow: Todas las ejecuciones de CI
-  downloads_release_page: Prerelease ci-builds en GitHub
+  downloads_release_page: Lanzamiento v0.2 en GitHub
   channel_draft: Borrador
   channel_stable: Estable
   hero_kicker: ¡Las conexiones horizontales lo resuelven!
   hero_title: Fiabilidad, resiliencia, seguridad.
   hero_lead: "TorgLink es un mensajero que combina el enfoque cliente-servidor y el mesh: puedes pasar de uno a otro o combinarlos. Puede haber varios servidores, desplegados en Windows o Linux. El propio mensajero es multiplataforma: Windows, Linux, Android e iOS."
   cta_source: Ver el código
-  cta_release: Lanzamiento 0.1
-  cta_release_note: TorgLink · primer lanzamiento publicado
+  cta_release: Lanzamiento 0.2
+  cta_releases: Versiones anteriores
+  cta_release_note: TorgLink · último lanzamiento
   cta_branch: "Rama dev/0.1"
   cta_ci: Builds CI inestables
   cta_ci_note: No es un lanzamiento de producción
@@ -717,26 +726,27 @@ zh:
   docs_contents: 目录
   server_meta_title: TorgLink — 服务器（草案 0.1）
   server_meta_description: "Store-and-forward 服务器，用于查找客户端并可靠投递加密消息。消息仅以密文形式存储，对方收到后即被永久、不可恢复地删除。"
-  releases_meta_title: TorgLink — 构建（草案 0.1）
-  releases_meta_description: "TorgLink 草案构建的发布说明。0.1 分支为研究与演示代码，不是正式发版公告。"
+  releases_meta_title: TorgLink — 构建（发布 0.2）
+  releases_meta_description: "TorgLink 已发布版本与草案构建的发布说明。研究与演示代码，不是正式发版公告。"
   releases_kicker: 更新日志
   releases_title: 构建
-  releases_lead: 面向 0.1 分支的开发构建与草案说明。此处没有生产环境发布。
+  releases_lead: 已发布版本与草案说明。此处没有生产环境发布。
   releases_empty: 尚无已发布构建。请关注源码分支的进展。
   releases_view: 在 GitHub 上查看
-  quickstart_meta_title: TorgLink — 快速开始（草案 0.1）
-  quickstart_meta_description: "从草案 0.1 产物安装 TorgLink 客户端，以及可选的 ShortP2P 服务器。非正式发布。"
+  releases_binaries: 二进制文件
+  quickstart_meta_title: TorgLink — 快速开始（发布 0.2）
+  quickstart_meta_description: "从发布 0.2 的文件安装 TorgLink 客户端，以及可选的 ShortP2P 服务器。非正式发布。"
   quickstart_kicker: 安装
   quickstart_title: 快速开始
-  quickstart_lead: "简要步骤：安装 TorgLink 客户端，如需要再自行托管 ShortP2P 服务器。草案 0.1 构建 — 非正式发布。"
+  quickstart_lead: "简要步骤：安装 TorgLink 客户端，如需要再自行托管 ShortP2P 服务器。发布 0.2 构建 — 非正式发布。"
   quickstart_client_kicker: 客户端
   quickstart_client_title: 安装客户端
-  quickstart_client_lead: "已发布的 0.1 客户端包：来自滚动预发布 ci-builds 的 Windows 安装包与 Android 软件包。"
+  quickstart_client_lead: "发布 0.2 的客户端包：附在 GitHub v0.2 发布页的 Windows 安装包与 Android 软件包。"
   quickstart_client_steps:
-    - 打开 TorgLink 0.1 发布产物。
-    - 下载对应平台的 Windows 安装包或 Android ZIP。
-    - 运行 Windows 安装程序，或解压 Android ZIP 并安装 APK。
-  quickstart_client_open: 打开 TorgLink 0.1 产物
+    - 打开 GitHub 上的 TorgLink v0.2 发布页。
+    - 下载对应平台的 Windows 安装包或 Android 软件包。
+    - 运行 Windows 安装程序，或在 Android 上安装 APK。
+  quickstart_client_open: 打开 TorgLink 0.2 发布页
   quickstart_server_kicker: 服务器
   quickstart_server_title: 安装服务器
   quickstart_server_lead: "可选的 store-and-forward 服务器。由你在 Windows 或 Linux 上自行托管。消息保持加密，接收方收到后即删除。"
@@ -789,8 +799,9 @@ zh:
   known_issues_remedies: 处理方法
   downloads_kicker: 构建
   downloads_title: 不稳定 CI 构建
+  downloads_title_releases: 发布 0.2 下载
   downloads_lead: "来自公开的 TorgLink CI 工作流的四个目标。打开最近一次成功的运行，进入 Artifacts，然后下载下方名称对应的 ZIP。"
-  downloads_lead_releases: "来自 TorgLink 的滚动 CI 构建 — 非正式发布。请下载对应平台的 Windows 安装包或 Android 软件包。"
+  downloads_lead_releases: "已发布 0.2 的文件 — 研究与演示质量，非生产用途。请下载对应平台的 Windows 安装包或 Android 软件包。"
   downloads_step_open: 打开最近一次成功的 CI 运行（公开页面，查看无需登录）。
   downloads_step_artifacts: 在该运行页面找到 Artifacts 区域。
   downloads_step_named: 下载与你的平台名称匹配的 ZIP。
@@ -798,9 +809,9 @@ zh:
   downloads_artifact: 产物
   downloads_file: 文件
   downloads_note: "仓库已公开，运行页面无需登录即可查看。下载 Actions 产物 ZIP 仍需要任意 GitHub 账号（GitHub 限制）。产物约 90 天后过期。CI 发布滚动预发布 ci-builds 后即可匿名直链下载。"
-  downloads_note_releases: "来自滚动 GitHub 预发布 ci-builds 的直链下载，无需登录。每次成功 push 到 main 或 dev/** 的 CI 都会更新。"
+  downloads_note_releases: "来自 GitHub v0.2 发布页附件的直链下载，无需登录。过往版本仍可在 GitHub 上获取。"
   downloads_workflow: 全部 CI 运行
-  downloads_release_page: GitHub 上的 ci-builds 预发布
+  downloads_release_page: GitHub 上的 v0.2 发布
   channel_draft: 草案
   channel_stable: 稳定
   translation_en: This Simplified Chinese page is a draft translation. It may contain inaccuracies. Prefer the English or Russian pages if anything is unclear.
@@ -809,8 +820,9 @@ zh:
   hero_title: 可靠、韧性、安全。
   hero_lead: "TorgLink 是一款结合客户端-服务器与网状（mesh）两种方式的即时通讯应用：可以在两者之间切换，也可以同时使用。服务器可以有多台，可部署在 Windows 或 Linux 设备上。应用本身跨平台：Windows、Linux、Android 和 iOS。"
   cta_source: 查看代码
-  cta_release: 发布 0.1
-  cta_release_note: TorgLink · 首次正式发布
+  cta_release: 发布 0.2
+  cta_releases: 历史版本
+  cta_release_note: TorgLink · 最新发布
   cta_branch: "分支 dev/0.1"
   cta_ci: 不稳定 CI 构建
   cta_ci_note: 非正式发布
@@ -953,26 +965,27 @@ de:
   docs_contents: Inhalt
   server_meta_title: TorgLink — Server (Entwurf 0.1)
   server_meta_description: "Ein Store-and-Forward-Server zum Finden von Clients und zur zuverlässigen Zustellung verschlüsselter Nachrichten. Nachrichten werden ausschließlich verschlüsselt gespeichert und nach dem Empfang unwiderruflich gelöscht."
-  releases_meta_title: TorgLink — Builds (Entwurf 0.1)
-  releases_meta_description: "Release Notes zu TorgLink-Entwurfsbuilds. Branch 0.1 ist Forschungs- und Demo-Code, keine Versandankündigung."
+  releases_meta_title: TorgLink — Builds (Release 0.2)
+  releases_meta_description: "Release Notes zu veröffentlichten Versionen und Entwurfsbuilds von TorgLink. Forschungs- und Demo-Code, keine Versandankündigung."
   releases_kicker: Changelog
   releases_title: Builds
-  releases_lead: Entwicklungsbuilds und Entwurfsnotizen für Branch 0.1. Hier gibt es keine Produktionsveröffentlichung.
+  releases_lead: Veröffentlichte Versionen und Entwurfsnotizen. Hier gibt es keine Produktionsveröffentlichung.
   releases_empty: Noch keine veröffentlichten Builds. Folgen Sie dem Quellcode-Branch.
   releases_view: Auf GitHub ansehen
-  quickstart_meta_title: TorgLink — Schnellstart (Entwurf 0.1)
-  quickstart_meta_description: "Installieren Sie den TorgLink-Client und optional einen ShortP2P-Server aus den Entwurf-0.1-Artefakten. Keine Produktionsversion."
+  releases_binaries: Binärdateien
+  quickstart_meta_title: TorgLink — Schnellstart (Release 0.2)
+  quickstart_meta_description: "Installieren Sie den TorgLink-Client und optional einen ShortP2P-Server aus den Dateien des Release 0.2. Keine Produktionsversion."
   quickstart_kicker: Einrichtung
   quickstart_title: Schnellstart
-  quickstart_lead: "Kurze Schritte, um den TorgLink-Client und optional einen selbst gehosteten ShortP2P-Server zu installieren. Entwurfsbuilds 0.1 — keine Produktionsversion."
+  quickstart_lead: "Kurze Schritte, um den TorgLink-Client und optional einen selbst gehosteten ShortP2P-Server zu installieren. Release-0.2-Builds — keine Produktionsversion."
   quickstart_client_kicker: Client
   quickstart_client_title: Client installieren
-  quickstart_client_lead: "Veröffentlichte 0.1-Client-Pakete: Windows-Installer und ein Android-Paket aus dem rolling-Prerelease ci-builds."
+  quickstart_client_lead: "Client-Pakete des Release 0.2: Windows-Installer und Android-Pakete, angehängt am v0.2-Release auf GitHub."
   quickstart_client_steps:
-    - Öffnen Sie die TorgLink-Release-0.1-Artefakte.
-    - Laden Sie den Windows-Installer oder die Android-ZIP für Ihre Plattform herunter.
-    - Führen Sie das Windows-Setup aus oder entpacken Sie die Android-ZIP und installieren Sie die APK.
-  quickstart_client_open: TorgLink-0.1-Artefakte öffnen
+    - Öffnen Sie das TorgLink-v0.2-Release auf GitHub.
+    - Laden Sie den Windows-Installer oder das Android-Paket für Ihre Plattform herunter.
+    - Führen Sie das Windows-Setup aus oder installieren Sie das APK auf Android.
+  quickstart_client_open: TorgLink-Release 0.2 öffnen
   quickstart_server_kicker: Server
   quickstart_server_title: Server installieren
   quickstart_server_lead: "Optionaler Store-and-Forward-Server. Sie betreiben ihn selbst unter Windows oder Linux. Nachrichten bleiben verschlüsselt und werden nach Empfang gelöscht."
@@ -1025,8 +1038,9 @@ de:
   known_issues_remedies: Abhilfe
   downloads_kicker: Builds
   downloads_title: Instabile CI-Builds
+  downloads_title_releases: Release-0.2-Downloads
   downloads_lead: "Vier Ziele aus dem öffentlichen TorgLink-CI-Workflow. Öffnen Sie den letzten erfolgreichen Lauf, dann Artifacts, und laden Sie die unten genannte ZIP herunter."
-  downloads_lead_releases: "Rolling CI-Builds aus TorgLink — keine Produktion. Laden Sie den Windows-Installer oder das Android-Paket für Ihre Plattform herunter."
+  downloads_lead_releases: "Binärdateien des veröffentlichten Release 0.2 — Forschungs- und Demo-Qualität, keine Produktion. Laden Sie den Windows-Installer oder das Android-Paket für Ihre Plattform herunter."
   downloads_step_open: Öffnen Sie den letzten erfolgreichen CI-Lauf (öffentlich; zum Ansehen keine Anmeldung nötig).
   downloads_step_artifacts: Scrollen Sie auf der Laufseite zu Artifacts.
   downloads_step_named: Laden Sie die ZIP herunter, deren Name zu Ihrer Plattform passt.
@@ -1034,17 +1048,18 @@ de:
   downloads_artifact: Artifact
   downloads_file: Datei
   downloads_note: "Das Repository ist öffentlich — Laufseiten sind ohne Anmeldung sichtbar. Das Herunterladen einer Actions-Artifact-ZIP erfordert weiterhin ein beliebiges GitHub-Konto (GitHub-Beschränkung). Artifacts laufen nach etwa 90 Tagen ab. Anonyme Direktdownloads kommen über das rolling-Prerelease ci-builds, sobald CI es veröffentlicht."
-  downloads_note_releases: "Direktdownloads vom rolling GitHub-Prerelease ci-builds. Keine Anmeldung nötig. Wird bei jedem erfolgreichen CI-Push nach main oder dev/** ersetzt."
+  downloads_note_releases: "Direktdownloads von den Dateien des v0.2-Releases auf GitHub. Keine Anmeldung nötig. Ältere Versionen bleiben auf GitHub verfügbar."
   downloads_workflow: Alle CI-Läufe
-  downloads_release_page: ci-builds-Prerelease auf GitHub
+  downloads_release_page: v0.2-Release auf GitHub
   channel_draft: Entwurf
   channel_stable: Stabil
   hero_kicker: Horizontale Verbindungen lösen es!
   hero_title: Zuverlässigkeit, Widerstandsfähigkeit, Sicherheit.
   hero_lead: "TorgLink ist ein Messenger, der Client-Server- und Mesh-Ansätze verbindet: Sie können zwischen ihnen wechseln oder beide zusammen nutzen. Es können mehrere Server laufen, bereitgestellt unter Windows oder Linux. Der Messenger selbst ist plattformübergreifend: Windows, Linux, Android und iOS."
   cta_source: Code ansehen
-  cta_release: Release 0.1
-  cta_release_note: TorgLink · erste veröffentlichte Version
+  cta_release: Release 0.2
+  cta_releases: Ältere Versionen
+  cta_release_note: TorgLink · neueste Version
   cta_branch: "Branch dev/0.1"
   cta_ci: Instabile CI-Builds
   cta_ci_note: Keine Produktionsversion
@@ -1187,26 +1202,27 @@ fr:
   docs_contents: Sommaire
   server_meta_title: TorgLink — serveur (brouillon 0.1)
   server_meta_description: "Un serveur store-and-forward pour trouver les clients et transmettre des messages chiffrés de façon fiable. Les messages sont stockés exclusivement sous forme chiffrée et sont définitivement, irréversiblement, supprimés après réception."
-  releases_meta_title: TorgLink — builds (brouillon 0.1)
-  releases_meta_description: "Notes de version des builds brouillon de TorgLink. La branche 0.1 est du code de recherche et de démonstration, pas une annonce de sortie."
+  releases_meta_title: TorgLink — builds (version 0.2)
+  releases_meta_description: "Notes de version des publications et builds brouillon de TorgLink. Code de recherche et de démonstration, pas une annonce de sortie."
   releases_kicker: Journal des changements
   releases_title: Builds
-  releases_lead: Builds de développement et notes brouillon pour la branche 0.1. Rien ici n’est une version de production.
+  releases_lead: Versions publiées et notes brouillon. Rien ici n’est une version de production.
   releases_empty: Aucun build publié pour l’instant. Suivez la branche source.
   releases_view: Voir sur GitHub
-  quickstart_meta_title: TorgLink — démarrage rapide (brouillon 0.1)
-  quickstart_meta_description: "Installez le client TorgLink et, éventuellement, un serveur ShortP2P à partir des artefacts du brouillon 0.1. Pas une version de production."
+  releases_binaries: Fichiers binaires
+  quickstart_meta_title: TorgLink — démarrage rapide (version 0.2)
+  quickstart_meta_description: "Installez le client TorgLink et, éventuellement, un serveur ShortP2P à partir des fichiers de la version 0.2. Pas une version de production."
   quickstart_kicker: Installation
   quickstart_title: Démarrage rapide
-  quickstart_lead: "Étapes courtes pour installer le client TorgLink et, si vous le souhaitez, un serveur ShortP2P auto-hébergé. Builds brouillon 0.1 — pas une version de production."
+  quickstart_lead: "Étapes courtes pour installer le client TorgLink et, si vous le souhaitez, un serveur ShortP2P auto-hébergé. Builds de la version 0.2 — pas une version de production."
   quickstart_client_kicker: Client
   quickstart_client_title: Installer le client
-  quickstart_client_lead: "Paquets client 0.1 publiés : installeurs Windows et un paquet Android depuis la prerelease rolling ci-builds."
+  quickstart_client_lead: "Paquets client de la version 0.2 : installeurs Windows et paquets Android joints à la version v0.2 sur GitHub."
   quickstart_client_steps:
-    - Ouvrez les artefacts de la version TorgLink 0.1.
-    - Téléchargez l’installeur Windows ou le ZIP Android correspondant à votre plateforme.
-    - Lancez l’installeur Windows, ou décompressez le ZIP Android et installez l’APK.
-  quickstart_client_open: Ouvrir les artefacts TorgLink 0.1
+    - Ouvrez la version TorgLink v0.2 sur GitHub.
+    - Téléchargez l’installeur Windows ou le paquet Android correspondant à votre plateforme.
+    - Lancez l’installeur Windows, ou installez l’APK sur Android.
+  quickstart_client_open: Ouvrir la version TorgLink 0.2
   quickstart_server_kicker: Serveur
   quickstart_server_title: Installer le serveur
   quickstart_server_lead: "Serveur store-and-forward optionnel. Vous l’hébergez vous-même sous Windows ou Linux. Les messages restent chiffrés et sont supprimés après réception."
@@ -1259,8 +1275,9 @@ fr:
   known_issues_remedies: Remèdes
   downloads_kicker: Builds
   downloads_title: Builds CI instables
+  downloads_title_releases: Téléchargements de la version 0.2
   downloads_lead: "Quatre cibles du workflow CI public de TorgLink. Ouvrez la dernière exécution réussie, la section Artifacts, puis téléchargez le ZIP nommé ci-dessous."
-  downloads_lead_releases: "Builds CI continus de TorgLink — pas pour la production. Téléchargez l’installeur Windows ou le paquet Android de votre plateforme."
+  downloads_lead_releases: "Fichiers de la version publiée 0.2 — qualité recherche et démo, pas de production. Téléchargez l’installeur Windows ou le paquet Android de votre plateforme."
   downloads_step_open: Ouvrez la dernière exécution CI réussie (publique ; pas besoin de compte pour la consulter).
   downloads_step_artifacts: Allez à la section Artifacts de cette exécution.
   downloads_step_named: Téléchargez le ZIP dont le nom correspond à votre plateforme.
@@ -1268,17 +1285,18 @@ fr:
   downloads_artifact: Artefact
   downloads_file: Fichier
   downloads_note: "Le dépôt est public : les pages d’exécution sont visibles sans connexion. Télécharger un ZIP d’artefact Actions exige toujours un compte GitHub (limitation GitHub). Les artefacts expirent au bout d’environ 90 jours. Les téléchargements anonymes directs passeront par la prerelease rolling ci-builds une fois publiée par le CI."
-  downloads_note_releases: "Téléchargements directs depuis la prerelease rolling ci-builds sur GitHub. Aucune connexion requise. Remplacée à chaque push CI réussi vers main ou dev/**."
+  downloads_note_releases: "Téléchargements directs depuis les fichiers joints à la version v0.2 sur GitHub. Aucune connexion requise. Les versions précédentes restent disponibles sur GitHub."
   downloads_workflow: Toutes les exécutions CI
-  downloads_release_page: Prerelease ci-builds sur GitHub
+  downloads_release_page: Version v0.2 sur GitHub
   channel_draft: Brouillon
   channel_stable: Stable
   hero_kicker: Les connexions horizontales font la différence !
   hero_title: Fiabilité, résilience, sécurité.
   hero_lead: "TorgLink est une messagerie qui combine les approches client-serveur et mesh : vous pouvez passer de l’une à l’autre ou les utiliser ensemble. Vous pouvez faire tourner plusieurs serveurs, déployés sous Windows ou Linux. Le client est multiplateforme : Windows, Linux, Android et iOS."
   cta_source: Voir le code
-  cta_release: Version 0.1
-  cta_release_note: TorgLink · première version publiée
+  cta_release: Version 0.2
+  cta_releases: Versions précédentes
+  cta_release_note: TorgLink · dernière version
   cta_branch: "Branche dev/0.1"
   cta_ci: Builds CI instables
   cta_ci_note: Pas une version de production
