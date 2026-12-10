@@ -1,4 +1,65 @@
 # ShortP2P server releases. Add new entries at the top.
+- version: "0.2"
+  date: "2026-12-08"
+  channel: stable
+  github_url: https://github.com/TorgLink/ShortP2P/releases/tag/v0.2
+  binaries_url: https://github.com/TorgLink/ShortP2P/actions/runs/48028521126#artifacts
+  title:
+    en: Second ShortP2P release
+    ru: Второй релиз ShortP2P
+    de: Zweites ShortP2P-Release
+    fr: Deuxième version ShortP2P
+    es: Segundo lanzamiento de ShortP2P
+    zh: ShortP2P 第二个发布
+  notes:
+    en: |
+      - Bot support: bot messaging, command lists, bot binaries in chunks, local blacklist and trust rating with antifraud.
+      - Injection protection (SQL, XSS, code) on the Messenger Server.
+      - Bot certificate fingerprint exchange and request validation.
+      - Documented API v1 versioning for bots.
+      - LoRa transport provider support.
+      - Session crypto rework: one-time RSA key exchange with AES-GCM sessions; optional ML-KEM (post-quantum) capability.
+      - Contact visibility control (hide from search).
+    ru: |
+      - Поддержка ботов: сообщения ботам, списки команд, передача бинарных файлов ботов по частям, локальный чёрный список и рейтинг доверия с антифродом.
+      - Защита от инъекций (SQL, XSS, код) на Messenger Server.
+      - Обмен отпечатками сертификатов ботов и проверка запросов.
+      - Задокументировано версионирование API v1 для ботов.
+      - Поддержка транспорта LoRa.
+      - Переработка криптографии сеансов: одноразовый обмен ключами RSA с сеансами AES-GCM; необязательная постквантовая возможность ML-KEM.
+      - Управление видимостью контакта (скрытие из поиска).
+    de: |
+      - Bot-Unterstützung: Bot-Messaging, Befehlslisten, Bot-Binärdateien in Blöcken, lokale Sperrliste und Vertrauensbewertung mit Antifraud.
+      - Schutz vor Injektionen (SQL, XSS, Code) auf dem Messenger Server.
+      - Austausch von Bot-Zertifikats-Fingerabdrücken und Anfrage-Validierung.
+      - Dokumentierte API-v1-Versionierung für Bots.
+      - Unterstützung für den LoRa-Transport.
+      - Überarbeitete Sitzungskrypto: einmaliger RSA-Schlüsselaustausch mit AES-GCM-Sitzungen; optionale Post-Quantum-Fähigkeit ML-KEM.
+      - Kontrolle der Kontakt-Sichtbarkeit (vor der Suche verstecken).
+    fr: |
+      - Prise en charge des bots : messagerie avec les bots, listes de commandes, fichiers binaires de bots par morceaux, liste locale de blocage et notation de confiance avec antifraude.
+      - Protection contre les injections (SQL, XSS, code) sur le Messenger Server.
+      - Échange d’empreintes de certificats de bots et validation des requêtes.
+      - Versionnement API v1 documenté pour les bots.
+      - Prise en charge du transport LoRa.
+      - Refonte de la crypto de session : échange de clés RSA à usage unique avec sessions AES-GCM ; capacité post-quantique ML-KEM en option.
+      - Contrôle de la visibilité des contacts (masquer de la recherche).
+    es: |
+      - Soporte de bots: mensajería con bots, listas de comandos, binarios de bots por bloques, lista local de bloqueo y valoración de confianza con antifraude.
+      - Protección contra inyecciones (SQL, XSS, código) en el Messenger Server.
+      - Intercambio de huellas de certificados de bots y validación de peticiones.
+      - Versionado de la API v1 documentado para bots.
+      - Soporte del transporte LoRa.
+      - Reestructuración de la criptografía de sesiones: intercambio de claves RSA de un solo uso con sesiones AES-GCM; capacidad postcuántica ML-KEM opcional.
+      - Control de visibilidad del contacto (ocultar de la búsqueda).
+    zh: |
+      - 机器人支持：机器人消息、命令列表、机器人二进制分块传输、本地黑名单与带反欺诈的信任评分。
+      - Messenger Server 的注入防护（SQL、XSS、代码）。
+      - 机器人证书指纹交换与请求校验。
+      - 为机器人文档化了 API v1 版本管理。
+      - 支持 LoRa 传输。
+      - 会话加密重构：一次性 RSA 密钥交换与 AES-GCM 会话；可选后量子能力 ML-KEM。
+      - 联系人可见性控制（从搜索中隐藏）。
 - version: "0.1"
   date: "2026-09-28"
   channel: draft

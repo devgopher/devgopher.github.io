@@ -17,9 +17,11 @@ release_tag: v0.2
 release_url: https://github.com/TorgLink/TorgLink/releases/tag/v0.2
 release_download_base: https://github.com/TorgLink/TorgLink/releases/download/v0.2
 # Server: ShortP2P download buttons open the Actions run artifacts section.
-# Unstable CI stays on the workflow list (server_actions_url).
-server_release_tag: "0.1"
-server_release_url: https://github.com/TorgLink/ShortP2P/actions/runs/36399809396#artifacts
+# The v0.2 release page has no attached assets; binaries are run artifacts
+# (downloading needs any GitHub login). Unstable CI stays on the workflow
+# list (server_actions_url).
+server_release_tag: "v0.2"
+server_release_url: https://github.com/TorgLink/ShortP2P/actions/runs/48028521126#artifacts
 server_dev_pinned_run_url: https://github.com/TorgLink/ShortP2P/actions/runs/45881658501
 server_actions_url: https://github.com/TorgLink/ShortP2P/actions
 test_server_promote_workflow_url: https://github.com/TorgLink/TorgLink/actions/workflows/test-server-promote.yml

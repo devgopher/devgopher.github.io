@@ -68,9 +68,14 @@
             <div class="release-notes">
               {{ note | markdownify }}
             </div>
-            {% if release.github_url %}
-              <a class="release-link" href="{{ release.github_url }}">{{ t.releases_view }}</a>
-            {% endif %}
+            <div class="release-links">
+              {% if release.github_url %}
+                <a class="release-link" href="{{ release.github_url }}">{{ t.releases_view }}</a>
+              {% endif %}
+              {% if release.binaries_url %}
+                <a class="release-link" href="{{ release.binaries_url }}">{{ t.releases_binaries }}</a>
+              {% endif %}
+            </div>
           </article>
         {% endfor %}
         </div>
