@@ -7,7 +7,6 @@
     {% assign community_url = '/torglink/ru/community/' %}
     {% assign known_issues_url = '/torglink/ru/known-issues/' %}
     {% assign releases_url = '/torglink/ru/releases/' %}
-    {% assign promo_url = '/torglink/ru/promo/' %}
   {% when 'de' %}
     {% assign home_url = '/torglink/de/' %}
     {% assign server_url = '/torglink/de/server/' %}
@@ -16,7 +15,6 @@
     {% assign community_url = '/torglink/de/community/' %}
     {% assign known_issues_url = '/torglink/de/known-issues/' %}
     {% assign releases_url = '/torglink/de/releases/' %}
-    {% assign promo_url = '/torglink/de/promo/' %}
   {% when 'fr' %}
     {% assign home_url = '/torglink/fr/' %}
     {% assign server_url = '/torglink/fr/server/' %}
@@ -25,7 +23,6 @@
     {% assign community_url = '/torglink/fr/community/' %}
     {% assign known_issues_url = '/torglink/fr/known-issues/' %}
     {% assign releases_url = '/torglink/fr/releases/' %}
-    {% assign promo_url = '/torglink/fr/promo/' %}
   {% when 'es' %}
     {% assign home_url = '/torglink/es/' %}
     {% assign server_url = '/torglink/es/server/' %}
@@ -34,7 +31,6 @@
     {% assign community_url = '/torglink/es/community/' %}
     {% assign known_issues_url = '/torglink/es/known-issues/' %}
     {% assign releases_url = '/torglink/es/releases/' %}
-    {% assign promo_url = '/torglink/es/promo/' %}
   {% when 'zh' %}
     {% assign home_url = '/torglink/zh/' %}
     {% assign server_url = '/torglink/zh/server/' %}
@@ -43,7 +39,6 @@
     {% assign community_url = '/torglink/zh/community/' %}
     {% assign known_issues_url = '/torglink/zh/known-issues/' %}
     {% assign releases_url = '/torglink/zh/releases/' %}
-    {% assign promo_url = '/torglink/zh/promo/' %}
   {% else %}
     {% assign home_url = '/torglink/' %}
     {% assign server_url = '/torglink/server/' %}
@@ -52,7 +47,6 @@
     {% assign community_url = '/torglink/community/' %}
     {% assign known_issues_url = '/torglink/known-issues/' %}
     {% assign releases_url = '/torglink/releases/' %}
-    {% assign promo_url = '/torglink/promo/' %}
 {% endcase %}
 {% if page.section == 'known-issues' %}
   {% assign en_alt = '/torglink/known-issues/' %}
@@ -102,13 +96,6 @@
   {% assign fr_alt = '/torglink/fr/protocol/' | append: protocol_rest %}
   {% assign es_alt = '/torglink/es/protocol/' | append: protocol_rest %}
   {% assign zh_alt = '/torglink/zh/protocol/' | append: protocol_rest %}
-{% elsif page.section == 'promo' %}
-  {% assign en_alt = '/torglink/promo/' %}
-  {% assign ru_alt = '/torglink/ru/promo/' %}
-  {% assign de_alt = '/torglink/de/promo/' %}
-  {% assign fr_alt = '/torglink/fr/promo/' %}
-  {% assign es_alt = '/torglink/es/promo/' %}
-  {% assign zh_alt = '/torglink/zh/promo/' %}
 {% else %}
   {% assign en_alt = '/torglink/' %}
   {% assign ru_alt = '/torglink/ru/' %}
