@@ -808,7 +808,7 @@ zh:
   channel_stable: 稳定
   translation_en: This Simplified Chinese page is a draft translation. It may contain inaccuracies. Prefer the English or Russian pages if anything is unclear.
   translation_zh: 本简体中文页面为草稿译文，可能存在不准确之处。如有疑问，请以英文或俄文页面为准。
-  hero_kicker: 横向连接，解决问题！
+  hero_kicker: 横向连接有帮助！
   hero_title: 可靠、韧性、安全。
   hero_lead: "TorgLink 是一款结合客户端-服务器与网状（mesh）两种方式的即时通讯应用：可以在两者之间切换，也可以同时使用。服务器可以有多台，可部署在 Windows 或 Linux 设备上。应用本身跨平台：Windows、Linux、Android 和 iOS。项目仍处于早期发展阶段。"
   cta_source: 查看代码
@@ -832,7 +832,7 @@ zh:
   philosophy_title: TorgLink 理念
   philosophy_theses:
     - n: "01"
-      title: 横向连接，解决问题。
+      title: 横向连接有帮助。
     - n: "02"
       title: 每个人都有通讯的权利。
     - n: "03"
