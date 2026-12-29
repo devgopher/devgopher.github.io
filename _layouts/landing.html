@@ -55,6 +55,19 @@
       </div>
     </section>
 
+    <section class="wrap section philosophy" aria-labelledby="philosophy-heading">
+      <p class="kicker">{{ t.philosophy_kicker }}</p>
+      <h2 id="philosophy-heading">{{ t.philosophy_title }}</h2>
+      <ol class="theses">
+        {% for item in t.philosophy_theses %}
+          <li class="thesis">
+            <div class="n">{{ item.n }}</div>
+            <h3>{{ item.title }}</h3>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+
     <section class="wrap section">
       <p class="kicker">{{ t.features_kicker }}</p>
       <h2>{{ t.features_title }}</h2>

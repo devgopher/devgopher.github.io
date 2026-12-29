@@ -124,6 +124,15 @@ en:
   mesh_peer: peer
   mesh_relay: relay
   mesh_server: server
+  philosophy_kicker: Philosophy
+  philosophy_title: TorgLink philosophy
+  philosophy_theses:
+    - n: "01"
+      title: Horizontal connections matters.
+    - n: "02"
+      title: Every person has the right to communication.
+    - n: "03"
+      title: Your privacy is in your hands.
   features_kicker: What it does
   features_title: Mesh (and/or) server
   features:
@@ -349,6 +358,15 @@ ru:
   mesh_peer: узел
   mesh_relay: ретрансляция
   mesh_server: сервер
+  philosophy_kicker: Философия
+  philosophy_title: Философия TorgLink
+  philosophy_theses:
+    - n: "01"
+      title: Горизонтальные связи — решают.
+    - n: "02"
+      title: У каждого человека есть право на коммуникации.
+    - n: "03"
+      title: Ваша приватность в Ваших руках.
   features_kicker: Что умеет
   features_title: Mesh (and/or) server
   features:
@@ -574,6 +592,15 @@ es:
   mesh_peer: par
   mesh_relay: relevo
   mesh_server: servidor
+  philosophy_kicker: Filosofía
+  philosophy_title: Filosofía de TorgLink
+  philosophy_theses:
+    - n: "01"
+      title: Las conexiones horizontales lo resuelven.
+    - n: "02"
+      title: Toda persona tiene derecho a la comunicación.
+    - n: "03"
+      title: Tu privacidad está en tus manos.
   features_kicker: Qué hace
   features_title: Mesh (and/or) server
   features:
@@ -801,6 +828,15 @@ zh:
   mesh_peer: 对端
   mesh_relay: 中继
   mesh_server: 服务器
+  philosophy_kicker: 理念
+  philosophy_title: TorgLink 理念
+  philosophy_theses:
+    - n: "01"
+      title: 横向连接，解决问题。
+    - n: "02"
+      title: 每个人都有通讯的权利。
+    - n: "03"
+      title: 你的隐私掌握在你自己手里。
   features_kicker: 它能做什么
   features_title: Mesh (and/or) server
   features:
@@ -1026,6 +1062,15 @@ de:
   mesh_peer: Peer
   mesh_relay: Relay
   mesh_server: Server
+  philosophy_kicker: Philosophie
+  philosophy_title: TorgLink-Philosophie
+  philosophy_theses:
+    - n: "01"
+      title: Horizontale Verbindungen entscheiden.
+    - n: "02"
+      title: Jeder Mensch hat das Recht auf Kommunikation.
+    - n: "03"
+      title: Ihre Privatsphäre liegt in Ihren Händen.
   features_kicker: Was es kann
   features_title: Mesh (and/or) server
   features:
@@ -1251,6 +1296,15 @@ fr:
   mesh_peer: pair
   mesh_relay: relais
   mesh_server: serveur
+  philosophy_kicker: Philosophie
+  philosophy_title: Philosophie de TorgLink
+  philosophy_theses:
+    - n: "01"
+      title: Les connexions horizontales font la différence.
+    - n: "02"
+      title: Chaque personne a le droit de communiquer.
+    - n: "03"
+      title: Votre vie privée est entre vos mains.
   features_kicker: Ce qu’elle fait
   features_title: Mesh (and/or) server
   features:

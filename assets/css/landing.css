@@ -465,6 +465,41 @@ h2 {
   max-width: 18ch;
 }
 
+.philosophy h2 {
+  max-width: 22ch;
+}
+
+.theses {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thesis {
+  padding: 20px 18px 22px;
+  border-top: 2px solid var(--ember);
+  background: linear-gradient(180deg, rgba(255, 106, 0, 0.08), transparent 48%);
+}
+
+.thesis .n {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ember);
+}
+
+.thesis h3 {
+  margin: 12px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1356,6 +1391,7 @@ a.plat:focus-visible {
   }
 
   .cards,
+  .theses,
   .steps,
   .plats {
     grid-template-columns: 1fr;
