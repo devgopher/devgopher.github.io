@@ -23,7 +23,7 @@ parts:
     id: "summary"
     title: "1. Zusammenfassung"
     markdown: |
-      Kritische Schwachstellen der Stufe „Remote-Code-Execution ohne Interaktion“ wurden im geprüften Code nicht gefunden. Es gibt jedoch mehrere Probleme, die die Kombination TorgLink/ShortP2P nicht als sicheren Messenger erscheinen lassen — selbst für sensible Korrespondenz:
+      Kritische Schwachstellen der Stufe „Remote-Code-Execution ohne Interaktion“ wurden im geprüften Code nicht gefunden. Es gibt jedoch mehrere Probleme, die für die weitere Entwicklung von Sicherheit und Anonymität der Kombination TorgLink/ShortP2P wichtig sind und Aufmerksamkeit erfordern:
 
       1. **Der Handshake authentifiziert den Initiator nicht.** Das Paket `0x01` ist auf den statischen X25519-Schlüssel des Empfängers verschlüsselt, aber nicht signiert. Der Empfänger akzeptiert es von jeder Unicast-Adresse und ersetzt die Sitzung. Das birgt das Risiko von Identitätstäuschung, Nachrichteninjektion, Sitzungsreset und DoS.
       2. **Der X25519-Schlüssel ist nicht an die Ed25519-Identität gebunden.** Die `NetworkId` wird nur aus Ed25519 berechnet; eine Signatur, die den Besitz von X25519 bestätigt, fehlt. Eine Einladung mit untergeschobenem X25519 besteht die `NetworkId`-Prüfung.
@@ -150,7 +150,11 @@ parts:
       - reale Produktions-Secrets und -Konfiguration;
       - unabhängige Audits/Sicherheitstests.
 
-      **Fazit:** ShortP2P ist ein interessanter Forschungsprototyp mit modernen Primitiven und einer tragfähigen Idee für ein lokales Mesh; sein aktuelles kryptografisches Modell bietet jedoch keine Authentifizierung des Absenders, keine Forward Secrecy und keinen Postquantenschutz. Für den Produktionseinsatz sind eine Überarbeitung von Handshake, Ratchet, Frame-Format und Serverbetrieb sowie ein externes Audit erforderlich.
+      **Fazit:** ShortP2P ist ein interessanter Forschungsprototyp mit modernen Primitiven und einer tragfähigen Idee für ein lokales Mesh; sein aktuelles kryptografisches Modell bietet jedoch keine Authentifizierung des Absenders, keine Forward Secrecy und keinen Postquantenschutz. Für den Übergang in die nächste Phase sind eine Überarbeitung von Handshake, Ratchet, Frame-Format und Serverbetrieb sowie ein externes Audit erforderlich.
+
+      Zugleich befinden sich TorgLink und ShortP2P in einer frühen Entwicklungsphase. Fragen zu Sicherheit und Anonymität sind offen und müssen weiter ausgearbeitet werden; das Projekt lädt Entwickler und Tester offen ein, der Community beizutreten: [TorgLink-Forum](https://torglink.xyz/), [Repository](https://github.com/TorgLink/TorgLink), Kontakte im README.
+
+      Das Ziel des Projekts ist es, die Forschungsphase zu verlassen und den Messenger breit einzusetzen.
   - type: section
     id: "sources"
     title: "Quellen"
@@ -447,7 +451,7 @@ findings:
       - Die festen Ports 17500/17501/17502/17890 erleichtern Erkennung und Blockierung.
       - Kein Tor/I2P/Onion; der Benutzer ist nicht anonym.
 
-      **Auswirkung:** lokale Identifikation, Korrelation, Blockierung; nicht geeignet für Szenarien, in denen die Verbindung selbst verborgen bleiben soll.
+      **Auswirkung:** lokale Identifikation, Korrelation, Blockierung; derzeit schränkt dies Szenarien ein, in denen die Verbindung selbst verborgen bleiben soll. Die Frage der Anonymität ist offen und erfordert weitere Ausarbeitung.
   - id: "S-15"
     anchor: "s-15"
     severity: "Niedrig/Mittel"

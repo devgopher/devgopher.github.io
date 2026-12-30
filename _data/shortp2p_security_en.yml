@@ -23,7 +23,7 @@ parts:
     id: "summary"
     title: "1. Executive Summary"
     markdown: |
-      No critical vulnerabilities at the level of "remote code execution without interaction" were found in the reviewed code. However, several issues prevent the TorgLink/ShortP2P stack from being considered a secure messenger, even for sensitive correspondence:
+      No critical vulnerabilities at the level of "remote code execution without interaction" were found in the reviewed code. However, several issues are important for the further development of security and anonymity in the TorgLink/ShortP2P stack and require attention:
 
       1. **The handshake does not authenticate the initiator.** Packet `0x01` is encrypted to the recipient's static X25519 key but is not signed. The responder accepts it from any unicast address and replaces the session. This is a risk of impersonation, message injection, session reset, and DoS.
       2. **The X25519 key is not bound to the Ed25519 identity.** `NetworkId` is derived from Ed25519 only; there is no signature proving ownership of X25519. An invite with a substituted X25519 key will pass the `NetworkId` check.
@@ -150,7 +150,11 @@ parts:
       - real production secrets and configuration;
       - independent audits/security tests.
 
-      **Summary:** ShortP2P is an interesting research prototype with modern primitives and a workable local mesh idea, but its current cryptographic model does not provide sender authentication, forward secrecy, or post-quantum protection. Production use requires reworking the handshake, ratchet, frame format, and server operations, as well as an external audit.
+      **Summary:** ShortP2P is an interesting research prototype with modern primitives and a workable local mesh idea, but its current cryptographic model does not provide sender authentication, forward secrecy, or post-quantum protection. Moving to the next stage will require reworking the handshake, ratchet, frame format, and server operations, as well as an external audit.
+
+      At the same time, TorgLink and ShortP2P are at an early stage of development. Security and anonymity questions remain open and require further work; the project openly invites developers and testers to join the community: [TorgLink forum](https://torglink.xyz/), [repository](https://github.com/TorgLink/TorgLink), contacts in the README.
+
+      The goal of the project is to leave the research phase and move to broad adoption of the messenger.
   - type: section
     id: "sources"
     title: "Sources"
@@ -447,7 +451,7 @@ findings:
       - Fixed ports 17500/17501/17502/17890 make discovery and blocking easier.
       - No Tor/I2P/onion; the user is not anonymous.
 
-      **Impact:** local identification, correlation, blocking; unsuitable for scenarios where the connection itself must be hidden.
+      **Impact:** local identification, correlation, blocking; this currently limits scenarios where the connection itself must be hidden. The question of anonymity remains open and requires further work.
   - id: "S-15"
     anchor: "s-15"
     severity: "Low/Medium"

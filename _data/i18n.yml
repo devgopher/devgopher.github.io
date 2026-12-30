@@ -236,7 +236,7 @@ en:
   source_title: TorgLink is the product. ShortP2P is the protocol.
   source_body: The MAUI app lives in TorgLink. Mesh, crypto, discovery, and the optional messenger server live in the ShortP2P tree.
   disclaimer_title: Early stage
-  disclaimer_body: The project is in an early stage of development.
+  disclaimer_body: "The project is in an early stage of development. Security and anonymity questions remain open and require further work; we openly invite developers and testers to join the community. The goal is to leave the research phase and move to broad adoption of the messenger."
   legal_title: Disclaimer (Limitation of Liability)
   legal_p1: This project was created for personal, non-commercial, and educational purposes as a demonstration of the technical capabilities of decentralized/hybrid networks and encryption.
   legal_p2: "The software (code) is distributed under an Open Source license \"as is\" (AS-IS), without warranties of any kind."
@@ -248,6 +248,7 @@ en:
     - Use of the code and the built applications is the sole responsibility of the end user — at their own risk.
   footer_product: TorgLink
   footer_protocol: Protocol ShortP2P
+  footer_note: "TorgLink is at an early stage of development. Security and anonymity questions remain open and require further work; we openly invite developers and testers to join the community. The goal is to leave the research phase and move to broad adoption of the messenger."
 
 ru:
   html_lang: ru
@@ -487,7 +488,7 @@ ru:
   source_title: TorgLink — продукт. ShortP2P — протокол.
   source_body: Клиент MAUI — в TorgLink. Ячеистая сеть, шифрование, обнаружение узлов и необязательный сервер — в дереве ShortP2P.
   disclaimer_title: Ранняя стадия
-  disclaimer_body: Проект находится в ранней стадии своего развития.
+  disclaimer_body: "Проект находится в ранней стадии своего развития. Вопросы безопасности и анонимности открыты и требуют дальнейшей проработки; мы открыто приглашаем разработчиков и тестировщиков в сообщество. Цель проекта — выйти из исследовательской фазы и перейти к массовому применению мессенджера."
   legal_title: Disclaimer (Ограничение ответственности)
   legal_p1: Данный проект создан в личных, некоммерческих и образовательных целях как демонстрация технических возможностей децентрализованных/смешанных сетей и шифрования.
   legal_p2: "Программное обеспечение (код) распространяется на условиях лицензии Open Source \"как есть\" (AS-IS) без каких-либо гарантий."
@@ -499,6 +500,7 @@ ru:
     - Использование кода и собранных приложений является исключительной ответственностью конечного пользователя — на свой страх и риск.
   footer_product: TorgLink
   footer_protocol: Протокол ShortP2P
+  footer_note: "TorgLink находится на ранней стадии развития. Вопросы безопасности и анонимности открыты и требуют дальнейшей проработки; мы открыто приглашаем разработчиков и тестировщиков в сообщество. Цель проекта — выйти из исследовательской фазы и перейти к массовому применению мессенджера."
 
 es:
   html_lang: es
@@ -738,7 +740,7 @@ es:
   source_title: TorgLink es el producto. ShortP2P es el protocolo.
   source_body: La app MAUI está en TorgLink. La malla, la criptografía, el discovery y el servidor opcional viven en el árbol ShortP2P.
   disclaimer_title: Etapa temprana
-  disclaimer_body: El proyecto se encuentra en una etapa temprana de su desarrollo.
+  disclaimer_body: "El proyecto se encuentra en una etapa temprana de su desarrollo. Las cuestiones de seguridad y anonimato siguen abiertas y requieren más trabajo; invitamos abiertamente a desarrolladores y probadores a unirse a la comunidad. El objetivo es salir de la fase de investigación y pasar a la adopción masiva del mensajero."
   legal_title: Descargo de responsabilidad (Limitación de responsabilidad)
   legal_p1: Este proyecto se ha creado con fines personales, no comerciales y educativos, como demostración de las capacidades técnicas de las redes descentralizadas/híbridas y el cifrado.
   legal_p2: "El software (código) se distribuye bajo una licencia Open Source \"tal cual\" (AS-IS), sin garantías de ningún tipo."
@@ -750,6 +752,7 @@ es:
     - El uso del código y de las aplicaciones compiladas es responsabilidad exclusiva del usuario final — bajo su propio riesgo.
   footer_product: TorgLink
   footer_protocol: Protocolo ShortP2P
+  footer_note: "TorgLink se encuentra en una etapa temprana de desarrollo. Las cuestiones de seguridad y anonimato siguen abiertas y requieren más trabajo; invitamos abiertamente a desarrolladores y probadores a unirse a la comunidad. El objetivo es salir de la fase de investigación y pasar a la adopción masiva del mensajero."
 
 zh:
   html_lang: zh-Hans
@@ -991,7 +994,7 @@ zh:
   source_title: TorgLink 是产品。ShortP2P 是协议。
   source_body: MAUI 应用位于 TorgLink。网状网络、加密、发现以及可选的消息服务器位于 ShortP2P 目录。
   disclaimer_title: 早期阶段
-  disclaimer_body: 项目仍处于早期发展阶段。
+  disclaimer_body: "项目仍处于早期发展阶段。安全与匿名方面的问题仍然开放，需要进一步研究；我们公开邀请开发者和测试者加入社区。项目目标是从研究阶段走向信使的大规模应用。"
   legal_title: 免责声明（责任限制）
   legal_p1: 本项目出于个人、非商业和教育目的而创建，旨在演示去中心化/混合网络与加密的技术能力。
   legal_p2: 本软件（代码）依据开源许可证按“原样”（AS-IS）分发，不提供任何形式的担保。
@@ -1003,6 +1006,7 @@ zh:
     - 代码及已构建应用程序的使用完全由最终用户自行承担责任——风险自负。
   footer_product: TorgLink
   footer_protocol: 协议 ShortP2P
+  footer_note: "TorgLink 仍处于早期发展阶段。安全与匿名方面的问题仍然开放，需要进一步研究；我们公开邀请开发者和测试者加入社区。项目目标是从研究阶段走向信使的大规模应用。"
 
 de:
   html_lang: de
@@ -1242,7 +1246,7 @@ de:
   source_title: TorgLink ist das Produkt. ShortP2P ist das Protokoll.
   source_body: Die MAUI-App liegt in TorgLink. Mesh, Krypto, Discovery und der optionale Messenger-Server liegen im ShortP2P-Baum.
   disclaimer_title: Frühe Phase
-  disclaimer_body: Das Projekt befindet sich in einer frühen Entwicklungsphase.
+  disclaimer_body: "Das Projekt befindet sich in einer frühen Entwicklungsphase. Fragen zu Sicherheit und Anonymität sind offen und müssen weiter ausgearbeitet werden; wir laden Entwickler und Tester offen ein, unserer Community beizutreten. Das Ziel ist es, die Forschungsphase zu verlassen und den Messenger breit einzusetzen."
   legal_title: Disclaimer (Haftungsausschluss)
   legal_p1: Dieses Projekt wurde zu persönlichen, nicht kommerziellen und Bildungszwecken erstellt — als Demonstration der technischen Möglichkeiten dezentraler/hybrider Netzwerke und Verschlüsselung.
   legal_p2: Die Software (Code) wird unter einer Open-Source-Lizenz „wie besehen“ (AS-IS) ohne jegliche Garantien verbreitet.
@@ -1254,6 +1258,7 @@ de:
     - Die Nutzung des Codes und der gebauten Anwendungen liegt in der alleinigen Verantwortung des Endnutzers — auf eigene Gefahr.
   footer_product: TorgLink
   footer_protocol: Protokoll ShortP2P
+  footer_note: "TorgLink befindet sich in einer frühen Entwicklungsphase. Fragen zu Sicherheit und Anonymität sind offen und müssen weiter ausgearbeitet werden; wir laden Entwickler und Tester offen ein, unserer Community beizutreten. Das Ziel ist es, die Forschungsphase zu verlassen und den Messenger breit einzusetzen."
 
 fr:
   html_lang: fr
@@ -1493,7 +1498,7 @@ fr:
   source_title: TorgLink est le produit. ShortP2P est le protocole.
   source_body: L’app MAUI vit dans TorgLink. Le mesh, la crypto, la découverte et le serveur de messagerie optionnel vivent dans l’arbre ShortP2P.
   disclaimer_title: Stade précoce
-  disclaimer_body: Le projet est à un stade précoce de son développement.
+  disclaimer_body: "Le projet est à un stade précoce de son développement. Les questions de sécurité et d'anonymat restent ouvertes et demandent un travail approfondi ; nous invitons ouvertement les développeurs et les testeurs à rejoindre notre communauté. L'objectif est de sortir de la phase de recherche et de passer à une adoption massive du messager."
   legal_title: Avertissement (Limitation de responsabilité)
   legal_p1: Ce projet a été créé à des fins personnelles, non commerciales et éducatives, comme démonstration des capacités techniques des réseaux décentralisés/hybrides et du chiffrement.
   legal_p2: Le logiciel (code) est distribué sous licence Open Source « tel quel » (AS-IS), sans aucune garantie.
@@ -1505,3 +1510,4 @@ fr:
     - L’utilisation du code et des applications compilées relève de la seule responsabilité de l’utilisateur final — à ses risques et périls.
   footer_product: TorgLink
   footer_protocol: Protocole ShortP2P
+  footer_note: "TorgLink est à un stade précoce de son développement. Les questions de sécurité et d'anonymat restent ouvertes et demandent un travail approfondi ; nous invitons ouvertement les développeurs et les testeurs à rejoindre notre communauté. L'objectif est de sortir de la phase de recherche et de passer à une adoption massive du messager."
