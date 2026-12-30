@@ -18,6 +18,9 @@
 {% elsif page.section == 'protocol' %}
   {% assign page_title = page.title | append: ' · TorgLink' %}
   {% assign page_description = t.meta_description %}
+{% elsif page.section == 'problems' %}
+  {% assign page_title = page.meta_title | default: page.title %}
+  {% assign page_description = page.meta_description | default: page.description | default: t.meta_description %}
 {% else %}
   {% assign page_title = t.meta_title %}
   {% assign page_description = t.meta_description %}

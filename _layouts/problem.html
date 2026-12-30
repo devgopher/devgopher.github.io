@@ -1,0 +1,72 @@
+{% assign t = site.data.i18n[page.lang] %}
+{% include lang-urls.html %}
+{% assign report = site.data[page.report] %}
+<!DOCTYPE html>
+<html lang="{{ t.html_lang }}">
+<head>
+  {% include site-head.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/problems.css' | relative_url }}">
+</head>
+<body class="problems-page problems-article-page" data-table-hint="{{ t.problems_table_hint | escape }}" data-table-label="{{ t.problems_table_label | escape }}">
+  {% include site-header.html %}
+  <main id="main">
+    <div class="wrap problems-article">
+      <nav class="problems-breadcrumb" aria-label="{{ t.problems_nav_label }}">
+        <a href="{{ problems_url | relative_url }}">{{ t.nav_known_issues }}</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ page.title }}</span>
+      </nav>
+      <article class="problems-body">
+        {% if report %}
+          <h1>{{ report.meta.title }}</h1>
+          <div class="problem-intro">
+            {{ report.intro | markdownify }}
+          </div>
+          <nav class="problem-toc" aria-label="{{ t.problems_toc_title }}">
+            <p><strong>{{ t.problems_toc_title }}</strong></p>
+            <ul>
+              {% for part in report.parts %}
+                <li>
+                  <a href="#{{ part.id }}">{{ part.title }}</a>
+                  {% if part.type == 'findings' %}
+                    <ul>
+                      {% for finding in report.findings %}
+                        <li><a href="#{{ finding.anchor }}">{{ finding.id }}. {{ finding.title }}</a></li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </nav>
+          {% for part in report.parts %}
+            {% if part.type == 'section' %}
+              <section class="report-section" id="{{ part.id }}">
+                <h2>{{ part.title }}</h2>
+                {{ part.markdown | markdownify }}
+              </section>
+            {% elsif part.type == 'findings' %}
+              <section class="report-section" id="{{ part.id }}">
+                <h2>{{ part.title }}</h2>
+                {% for finding in report.findings %}
+                  <section class="report-finding" id="{{ finding.anchor }}">
+                    <h3>{{ finding.id }}. {{ finding.title }}</h3>
+                    {{ finding.body | markdownify }}
+                  </section>
+                {% endfor %}
+              </section>
+            {% endif %}
+          {% endfor %}
+        {% else %}
+          {{ content }}
+        {% endif %}
+      </article>
+      <nav class="problems-back" aria-label="{{ t.problems_nav_label }}">
+        <a href="{{ problems_url | relative_url }}">{{ t.problems_back }}</a>
+      </nav>
+    </div>
+  </main>
+  {% include site-footer.html %}
+  <script src="{{ '/assets/js/problems.js' | relative_url }}" defer></script>
+</body>
+</html>

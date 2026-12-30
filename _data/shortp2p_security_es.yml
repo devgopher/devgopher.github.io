@@ -1,0 +1,470 @@
+# Structured content of the ShortP2P security report.
+# Rendered both as the full article and as searchable cards on the section index.
+meta:
+  title: "Seguridad de ShortP2P y TorgLink"
+  kicker: "Informe de seguridad"
+  summary: "Revisión estática del código del protocolo ShortP2P en el commit 58a7b41: 16 hallazgos, de los cuales 5 son de gravedad alta. ShortP2P es el protocolo de mensajería de TorgLink; los hallazgos afectan también al conjunto TorgLink/ShortP2P. No se encontraron vulnerabilidades críticas de ejecución remota de código, pero el handshake no autentica al iniciador, X25519 no está vinculado a Ed25519, no hay forward secrecy y ML-KEM solo está conectado como etiqueta."
+  date: "2026-12-30"
+  date_display: "30.12.2026"
+  commit: "58a7b41"
+  commit_date: "27.11.2026"
+  findings: 16
+  high_count: 5
+intro: |
+  Informe de revisión estática del código del protocolo ShortP2P en el commit [`58a7b41`](https://github.com/TorgLink/ShortP2P/tree/58a7b411fa70a655cb4dd68e9b30763eac6ba111) (27.11.2026). ShortP2P es el protocolo de mensajería de TorgLink; TorgLink fija este commit como submódulo, por lo que los hallazgos afectan también al conjunto TorgLink/ShortP2P. Fecha: 30.12.2026.
+
+  Metodología: lectura del código fuente, la documentación y la configuración; no se realizaron pruebas dinámicas ni explotación. Niveles de confianza: **confirmado en el código** — visible en el código fuente; **requiere PoC** — inferencia a partir del código, pero sin verificación en banco de pruebas; **diseño/proceso** — decisión de arquitectura, no un error de implementación.
+
+  Escala de gravedad: **alta** — riesgo directo de compromiso, suplantación o indisponibilidad sostenida que debe cerrarse antes de su uso; **media** — riesgo sustancial en determinadas condiciones o incumplimiento de la protección declarada; **baja** — impacto limitado o limitación de arquitectura.
+
+  Material relacionado en el sitio: [descripción del protocolo ShortP2P](/torglink/es/protocol/). El informe corresponde al commit `58a7b41` y puede diferir de una descripción más reciente del protocolo.
+parts:
+  - type: section
+    id: "summary"
+    title: "1. Resumen"
+    markdown: |
+      En el código revisado no se encontraron vulnerabilidades críticas del nivel «ejecución remota de código sin interacción». Sin embargo, hay varios problemas que impiden considerar el conjunto TorgLink/ShortP2P un mensajero seguro, incluso para correspondencia sensible:
+
+      1. **El handshake no autentica al iniciador.** El paquete `0x01` está cifrado con el X25519 estático del destinatario, pero no está firmado. El seguidor lo acepta de cualquier dirección unicast y sustituye la sesión. Esto supone riesgo de suplantación, inyección de mensajes, reset de sesión y DoS.
+      2. **La clave X25519 no está vinculada a la identidad Ed25519.** `NetworkId` se calcula solo a partir de Ed25519; no hay ninguna firma que acredite la posesión de X25519. Una invitación con un X25519 sustituido superará la verificación de `NetworkId`.
+      3. **No hay forward secrecy ni resistencia post-compromiso.** La clave de sesión se envuelve con un X25519 estático; no hay ratchet. El compromiso de la clave de larga duración más un handshake grabado revela la sesión.
+      4. **ML-KEM no está conectado a las claves de tráfico.** En el commit hay intercambio de flags y una etiqueta «quantum», pero el cifrado sigue basándose en X25519 → AES-128-CBC/HMAC. En el código esto se indica explícitamente como `legacy-until-phase-B`.
+      5. **Existe un DoS demostrable a través de los chunks.** `totalChunks` del chunk descifrado no se limita antes de asignar el array `new byte[totalChunks][]`; un solo mensaje puede provocar una gran asignación o un fallo.
+      6. **Puntos débiles en la parte del servidor y en la explotación:** clave JWT y contraseña de BD por defecto en `appsettings.json`, ausencia de rate limiting común en login/register, pinning TOFU del certificado al añadir el servidor por primera vez, y metadatos y forwards de perfil sin E2E.
+      7. **La verificación de claves es débil:** 4 emojis (32 bits) de una sola clave, no de una pareja.
+      8. **La documentación no coincide con el código:** el README/PDF describen RSA-1024, AES-CBC y tamaños antiguos; esto crea el riesgo de implementaciones incompatibles e inseguras.
+
+      Lo que está bien hecho:
+
+      - se utilizan primitivas modernas Ed25519/X25519, AES-GCM, AES-CBC + HMAC-SHA256, HKDF-SHA256, PBKDF2;
+      - el IV para AES-CBC es aleatorio en cada paquete; el HMAC se verifica antes de descifrar y la comparación es en tiempo constante;
+      - el servidor almacena los cuerpos de los mensajes como base64 opaco y no los descifra;
+      - PBKDF2: 120 000 iteraciones SHA-256, sal aleatoria de 32 bytes;
+      - el pinning TLS tras la primera confianza funciona y marca el servidor como untrusted si no coinciden;
+      - TOFU y la confirmación explícita del cambio de clave son medidas razonables para un mensajero local, pero insuficientes sin autenticación del handshake.
+  - type: section
+    id: "threat-model"
+    title: "2. Modelo de amenazas"
+    markdown: |
+      ### Activos
+
+      - contenido de mensajes y adjuntos;
+      - claves de larga duración Ed25519/X25519 y la base de datos local SQLite;
+      - metadatos: quién, con quién, cuándo, tamaño, IP/puerto, `NetworkId`;
+      - disponibilidad del chat y del servidor;
+      - cuentas del servidor, JWT, base de datos de usuarios y mensajes.
+
+      ### Posibles adversarios
+
+      - **Observador en la LAN:** ve presence/broadcast, IP, puertos, y puede enviar sus propios datagramas.
+      - **Atacante de red activo:** puede sustituir/inyectar paquetes UDP, interceptar invite/QR en el canal.
+      - **Interlocutor malicioso:** tiene una sesión legítima y puede enviar tramas cifradas arbitrarias.
+      - **Retransmisor malicioso:** ve la ruta y puede descartar/retrasar tráfico.
+      - **Servidor malicioso/comprometido:** ve metadatos, puede no entregar mensajes o sustituir datos.
+      - **Atacante local:** acceso al dispositivo, a los archivos y a la memoria del proceso.
+      - **Administrador del servidor:** tiene acceso a la BD y a la configuración.
+
+      ### Qué queda fuera del modelo
+
+      - Protección frente al compromiso del sistema operativo y al malware en el dispositivo.
+      - Protección frente al análisis de tráfico a nivel de proveedor/Estado.
+      - Anonimato de los usuarios: ShortP2P no lo promete.
+      - Protección postcuántica: en el commit no existe.
+  - type: section
+    id: "summary-table"
+    title: "3. Tabla resumen"
+    markdown: |
+      | ID | Gravedad | Confianza | Problema | Impacto principal |
+      |---|---|---|---|---|
+      | S-01 | Alta | confirmado en el código | Handshake `0x01` sin autenticación del iniciador | Suplantación, inyección, reset de sesión, DoS |
+      | S-02 | Alta | confirmado en el código | X25519 no está vinculado mediante firma a Ed25519/`NetworkId` | Sustitución de la clave de cifrado con el mismo `NetworkId` |
+      | S-03 | Alta | confirmado en el código | No hay forward secrecy ni ratchet | Revelación de una sesión grabada al comprometerse la clave estática |
+      | S-04 | Media | confirmado en el código | ML-KEM solo como flag/etiqueta | Falsa sensación de protección postcuántica; las claves de tráfico son legacy |
+      | S-05 | Media | confirmado en el código | Safety number: 4 emojis, 32 bits, no es de pareja | Control manual débil de las claves |
+      | S-06 | Alta | confirmado en el código | `totalChunks` sin límite y crecimiento de `_pending` | DoS de memoria/CPU por parte de un par o un atacante activo |
+      | S-07 | Media | confirmado en el código | Sin AAD/contexto; ventana de repetición débil | Repeticiones, cross-context, vinculación ambigua |
+      | S-08 | Media | diseño/proceso | Criptografía casera sin auditoría | Clases de ataque desconocidas; sin garantías formales |
+      | S-09 | Media | confirmado en el código/documentación | El servidor ve metadatos; perfil mediante forward v1 sin E2E | Fuga del grafo social y del perfil |
+      | S-10 | Media | confirmado en el código | El primer certificado del servidor se acepta por TOFU | MITM al añadir el servidor por primera vez |
+      | S-11 | Alta con despliegue predeterminado | confirmado en la configuración | Clave JWT y contraseña de BD por defecto en `appsettings.json` | Falsificación de JWT, acceso a la BD ante un despliegue incorrecto |
+      | S-12 | Media | requiere verificación | Sin rate limiting común/protección contra fuerza bruta en login/register | Fuerza bruta, DoS, spam |
+      | S-13 | Media | confirmado | La documentación va por detrás del código | Implementaciones incompatibles/inseguras |
+      | S-14 | Baja/Media | diseño | Presence/discovery revelan nick, `NetworkId`, IP; no hay anonimato | Identificación y correlación en la red local |
+      | S-15 | Baja/Media | confirmado en la documentación | La migración desde el antiguo RSA elimina los chats locales | Pérdida de datos al actualizar |
+      | S-16 | Baja | diseño | Reputación de servidores: heurística sin pruebas criptográficas | Inflado/manipulación de la elección de servidor |
+
+      La gravedad indica el daño potencial en un uso típico, no la probabilidad de explotación. Para S-01/S-02 se necesita acceso de red activo o un participante malicioso; para S-06 basta una sesión legítima.
+  - type: findings
+    id: "details"
+    title: "4. Detalles de los hallazgos"
+  - type: section
+    id: "priorities"
+    title: "5. Prioridades de corrección"
+    markdown: |
+      ### Antes de cualquier uso fuera del laboratorio
+
+      1. Autenticación del handshake y vinculación de X25519 con Ed25519 (S-01, S-02).
+      2. Limitación de `totalChunks` y de la memoria de reensamblaje (S-06).
+      3. Eliminar/corregir los secretos JWT/BD por defecto; revisar la configuración de producción (S-11).
+      4. Eliminar la etiqueta ML-KEM o conectar el híbrido a las claves (S-04).
+      5. No considerar confiable el pin TLS del primer contacto sin confirmación (S-10).
+
+      ### Antes de trabajar con datos sensibles
+
+      6. Ratchet/forward secrecy (S-03).
+      7. AEAD con AAD, sequence numbers, ventana de repetición persistente (S-07).
+      8. Safety number largo vinculado a la pareja (S-05).
+      9. Cifrado de los forwards de perfil, minimización de metadatos/registros (S-09).
+      10. Rate limiting/protección del login; HSTS (S-12).
+
+      ### Para un producto maduro
+
+      11. Auditoría externa de criptografía y protocolo; vectores de prueba; fuzzing (S-08, S-06).
+      12. Sincronizar la documentación y el código (S-13).
+      13. Modelo de anonimato explícito o renuncia a él (S-14).
+      14. Plan de migración de datos y claves (S-15).
+      15. Modelo transparente de reputación de servidores (S-16).
+  - type: section
+    id: "verification"
+    title: "6. Qué se ha verificado y qué no"
+    markdown: |
+      **Verificado en el código/configuración:**
+
+      - ausencia de firma y de NetworkId en `0x01`;
+      - ausencia de verificación del remitente en `ProcessHandshakePacketAsync`/`HandleResponderHandshakeAsync`;
+      - ausencia de llamadas a ML-KEM Encapsulate/Decapsulate en el código de sesión;
+      - `totalChunks` sin límite superior y asignación `new byte[totalChunks][]`;
+      - ausencia de AAD/sequence en la capa P2P; caché de replay en memoria;
+      - SafetyNumber: 4 emojis, 32 bits;
+      - clave JWT y contraseña de BD por defecto en `appsettings.json`;
+      - bootstrap TLS sin verificación de cadena; auto-`Trusted=true` en `AddServerAsync`;
+      - formato de los sobres v1/v2 del servidor; ausencia de E2E en profile forward v1 (según `protocol.md`);
+      - discrepancias entre la documentación y el código.
+
+      **No verificado dinámicamente:**
+
+      - explotación real de S-01/S-02 (se necesita un banco de pruebas y una PoC);
+      - umbral de OOM para S-06 en una plataforma concreta;
+      - comportamiento del pinning TLS en un despliegue real;
+      - existencia de rate limiting en el reverse proxy/WAF;
+      - secretos y configuración reales de producción;
+      - auditorías/pruebas de seguridad independientes.
+
+      **Conclusión:** ShortP2P es un prototipo de investigación interesante, con primitivas modernas y una idea funcional de mesh local, pero su modelo criptográfico actual no ofrece autenticación del remitente, forward secrecy ni protección postcuántica. Para su uso en producción es necesario revisar el handshake, el ratchet, el formato de las tramas y la explotación del servidor, además de realizar una auditoría externa.
+  - type: section
+    id: "sources"
+    title: "Fuentes"
+    markdown: |
+      - [Repositorio ShortP2P, commit 58a7b41](https://github.com/TorgLink/ShortP2P/tree/58a7b411fa70a655cb4dd68e9b30763eac6ba111)
+      - [Repositorio TorgLink, commit bd61624](https://github.com/TorgLink/TorgLink/tree/bd61624c8ebc9b875a6aefe903e32a9b0e072273) y [Versión 0.2: Meshtastic y bots](https://torglink.xyz/t/release-0-2-meshtastic-bots/16)
+      - [P2PHandshake.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/ShortP2P.Crypto/P2PHandshake.cs), [P2PSession.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/ShortP2P.Crypto/P2PSession.cs)
+      - [IdentityKeySerializer.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/ShortP2P.Crypto/IdentityKeySerializer.cs), [SafetyNumber.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/ShortP2P.Crypto/SafetyNumber.cs)
+      - [MlKemCrypto.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/ShortP2P.Crypto/MlKemCrypto.cs), [ChatP2pSession.MlKem.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/ShortP2P.Client/Services/ChatP2pSession.MlKem.cs)
+      - [ChatP2pSession.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/ShortP2P.Client/Services/ChatP2pSession.cs), [MessengerService.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/ShortP2P.Messenger/MessengerService.cs)
+      - [ChunkCodec.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/ShortP2P.Messenger/ChunkCodec.cs)
+      - [MessengerServerPayloadCodec.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/ShortP2P.Client/Services/MessengerServers/MessengerServerPayloadCodec.cs), [MessengerServerConnection.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/ShortP2P.Client/Services/MessengerServers/MessengerServerConnection.cs)
+      - [MessengerServerManager.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/ShortP2P.Client/Services/MessengerServers/MessengerServerManager.cs)
+      - [appsettings.json](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/Server/ShortP2P.MessengerServer.Api/appsettings.json), [AuthOptions.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/Server/ShortP2P.MessengerServer.Auth/Options/AuthOptions.cs)
+      - [Program.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/Server/ShortP2P.MessengerServer.Api/Program.cs), [AuthController.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/Server/ShortP2P.MessengerServer.Api/Controllers/AuthController.cs)
+      - [protocol.md](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/protocol.md), [README del servidor](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/Server/README.md)
+findings:
+  - id: "S-01"
+    anchor: "s-01"
+    severity: "Alta"
+    confidence: "confirmado en el código"
+    level: "high"
+    title: "Handshake sin autenticación del iniciador"
+    body: |
+      **Dónde:** `ShortP2P.Crypto/P2PHandshake.cs`, `src/ShortP2P.Client/Services/ChatP2pSession.cs` (`ProcessHandshakePacketAsync`, `HandleResponderHandshakeAsync`).
+
+      **Qué ocurre:**
+
+      - `P2PHandshake` forma el paquete `ver || eph_pub || nonce || ciphertext || tag` (109 bytes).
+      - La clave de envoltura se deriva de ECDH(clave efímera del iniciador, X25519 estático del destinatario).
+      - El paquete no contiene firma Ed25519, ni el `NetworkId` del remitente, ni vinculación con el par esperado.
+      - `ProcessHandshakePacketAsync` solo comprueba la longitud y `PreferEndpoint(remoteAddress)`; `HandleResponderHandshakeAsync` no contrasta `NetworkId`/dirección del remitente, sino que llama directamente a `ClearCryptoSession()` y crea una nueva sesión.
+
+      **Impacto:**
+
+      - Cualquiera que conozca la clave pública X25519 del seguidor (está en invite/QR/`ChatRequest`) puede enviar un `0x01` válido al puerto de datos.
+      - La sesión con un par legítimo se descarta; se crea una sesión con las claves del atacante.
+      - El atacante puede enviar tramas cifradas que se procesarán como mensajes de este chat; es posible la inyección/suplantación.
+      - Es posible un DoS: los handshakes repetidos rompen la comunicación.
+
+      **Confianza:** confirmado en el código; la explotación requiere una PoC y acceso a la red.
+
+      **Corrección:**
+
+      - Firmar la transcripción del handshake con la clave Ed25519 del iniciador: `NetworkId || eph_pub || recipient_static_pub || session_material` (o una transcripción equivalente).
+      - Verificar la firma antes de descifrar/crear la sesión; rechazar `0x01` de un `NetworkId`/dirección inesperados.
+      - Usar una construcción probada (Noise IK/XX, TLS 1.3 PSK, X3DH al estilo Signal) en lugar de una envoltura casera.
+      - Añadir pruebas: handshake falso, repetición, reset de sesión, NetworkId incorrecto.
+  - id: "S-02"
+    anchor: "s-02"
+    severity: "Alta"
+    confidence: "confirmado en el código"
+    level: "high"
+    title: "X25519 no está vinculado a la identidad Ed25519"
+    body: |
+      **Dónde:** `IdentityKeySerializer.cs`, `IdentityKeyDerivation.cs`, `P2PHandshake.cs`.
+
+      `NetworkId = SHA-256(Ed25519 public)[0..12]`. En el JSON de identidad están `ed` y `x`. Ni en el JSON ni en el handshake hay una firma Ed25519 sobre la clave X25519.
+
+      **Impacto:**
+
+      - Un atacante puede formar un JSON con la clave Ed25519 de la víctima (u otra Ed25519 conocida) y su propio X25519; `NetworkId` superará la verificación.
+      - Al añadir ese contacto, el handshake se cifrará con el X25519 del atacante; la firma Ed25519 no se verifica en ningún punto.
+      - Incluso con un QR/TOFU honesto, esto debilita el modelo: Ed25519 no autentica realmente el canal.
+
+      **Corrección:**
+
+      - Firmar la clave X25519 con la clave Ed25519 al generar la identidad; verificar la firma al importar/añadir el contacto.
+      - En el handshake, firmar la transcripción con la clave Ed25519 (véase S-01).
+      - Verificar que `NetworkId` y X25519 pertenecen a la misma identidad.
+  - id: "S-03"
+    anchor: "s-03"
+    severity: "Alta"
+    confidence: "confirmado en el código"
+    level: "high"
+    title: "No hay forward secrecy ni resistencia post-compromiso"
+    body: |
+      **Dónde:** `P2PHandshake.cs`, `P2PSession.cs`, `ChatP2pSession.cs`; `MessengerServerPayloadCodec.cs` para el v2 del servidor.
+
+      **Qué ocurre:**
+
+      - La clave de sesión (16 + 32 bytes) es aleatoria, pero se envuelve mediante ECDH con el X25519 **estático** del destinatario.
+      - Tras el handshake las claves no cambian; `P2PSession` contiene claves AES/HMAC fijas.
+      - No hay ratchet (Double Ratchet/Noise); no hay rotación periódica.
+      - v2 del servidor: la clave AES-256 de sesión se envuelve mediante `IdentitySealedBox` (X25519 efímero + X25519 estático del destinatario).
+
+      **Impacto:**
+
+      - Compromiso de la clave privada X25519 de larga duración + handshake/establish grabado → recuperación de la clave de sesión y descifrado de toda la sesión.
+      - El compromiso del dispositivo no se limita a los mensajes pasados.
+      - No hay post-compromise security: tras una fuga de clave, la sesión no «se recupera» automáticamente.
+
+      **Corrección:**
+
+      - Double Ratchet o Noise con claves efímeras y autenticación; para grupos, MLS.
+      - Rotación de claves, eliminación de claves antiguas, limitación del tiempo de vida de la sesión.
+      - Por separado: la ruta del servidor no debe compartir la clave estática con la ruta P2P sin un análisis.
+  - id: "S-04"
+    anchor: "s-04"
+    severity: "Media"
+    confidence: "confirmado en el código"
+    level: "medium"
+    title: "ML-KEM no está conectado a las claves de tráfico"
+    body: |
+      **Dónde:** `MlKemCrypto.cs`, `ChatP2pSession.MlKem.cs`, `P2PCrypto.cs`.
+
+      **Qué hay:**
+
+      - primitivas ML-KEM-512/768/1024 (Bouncy Castle);
+      - flag `EnableMlKem` (por defecto `true`);
+      - intercambio `0x05`/`0x0B` y campos `PeerAdvertisesMlKem`, `MlKemSessionVerified`;
+      - etiqueta de UI «quantum».
+
+      **Qué no hay:**
+
+      - llamadas a `Encapsulate`/`Decapsulate` desde `ChatP2pSession`; la búsqueda en el código solo las muestra en `MlKemCrypto` y en la descripción de parámetros;
+      - derivación de las claves de tráfico a partir del shared secret de ML-KEM;
+      - uso de ML-KEM en la ruta del servidor;
+      - gestión del tamaño del ciphertext de ML-KEM-768 (1088 bytes), que no cabe en el paquete de 1024 bytes.
+
+      En el código: `sessionKeyDerivation=legacy-until-phase-B`, «Session AES from ML-KEM is Phase B». Con el flag mutuo se establece `IsMlKemSession = true`, pero el cifrado sigue siendo el anterior. La versión 0.2 de TorgLink (10.12.2026), por su parte, presenta ML-KEM como «post-quantum encryption» y muestra una «quantum-strength mark»; el commit de ShortP2P fijado en TorgLink no contiene esa derivación de claves.
+
+      **Impacto:** el usuario y el registro (log) ven «ML-KEM/quantum», aunque no existe protección frente a un adversario cuántico. No es una «vulnerabilidad del cifrado», sino un desajuste entre la declaración y la implementación, y el riesgo de tomar decisiones erróneas.
+
+      **Corrección:** o bien eliminar la etiqueta/registro «quantum» hasta conectarlo, o bien implementar el híbrido X25519 + ML-KEM en el handshake y en el establecimiento (establish) del servidor, con un nuevo formato de trama/fragmentación y vectores de prueba.
+  - id: "S-05"
+    anchor: "s-05"
+    severity: "Media"
+    confidence: "confirmado en el código"
+    level: "medium"
+    title: "Verificación débil de claves (safety number)"
+    body: |
+      **Dónde:** `SafetyNumber.cs`.
+
+      - 4 emojis de los primeros 4 bytes de `SHA-256(Ed25519 || X25519)`.
+      - 32 bits; es la huella de un solo usuario, no de una pareja; la transcripción del handshake no se incluye.
+
+      **Impacto:** la sustitución de una clave puede pasar desapercibida en la comprobación manual; 32 bits permiten un ataque de fuerza bruta o una coincidencia casual. A modo de comparación, Signal utiliza un safety number largo vinculado a la pareja.
+
+      **Corrección:** código largo vinculado a la pareja (por ejemplo, 60 dígitos), que incluya ambas claves y la transcripción; verificación por QR; no confiar en 4 emojis como autenticación fuerte.
+  - id: "S-06"
+    anchor: "s-06"
+    severity: "Alta"
+    confidence: "confirmado en el código"
+    level: "high"
+    title: "DoS mediante <code>totalChunks</code> y recopilación ilimitada"
+    body: |
+      **Dónde:** `src/ShortP2P.Messenger/MessengerService.cs` (`Reassembly`), `ChunkCodec.cs`.
+
+      **Qué ocurre:**
+
+      - `TryParseChunk` lee `totalChunks` como `int32` y solo comprueba `totalChunks > 0` y `chunkIndex < totalChunks`.
+      - En el primer chunk se crea `new Reassembly(totalChunks, ...)`; el constructor asigna `new byte[totalChunks][]`.
+      - `MaxBinaryMessageBytes` solo se comprueba después del reensamblaje completo; hasta entonces, el array se asigna según el número declarado de chunks.
+      - `_pending` no tiene un límite global por número de mensajes/memoria; cada `messageId` crea un reensamblaje independiente.
+      - `TrackDeliverOnce` solo limita los ID ya entregados (en memoria, 8192), pero no el tamaño de los reensamblajes incompletos.
+
+      **Impacto:** un interlocutor o un atacante activo con una sesión válida (véase S-01) puede enviar un solo chunk con un `totalChunks` enorme, provocando una asignación grande y un fallo/OOM; múltiples `messageId` agravan el efecto. Esto se confirma en el código; el umbral concreto depende de la memoria del proceso y de los límites de .NET.
+
+      **Corrección:**
+
+      - Antes de crear `Reassembly`, comprobar `totalChunks <= MaxBinaryMessageBytes / minChunkPayload + margen`.
+      - Introducir un presupuesto global de memoria/número de reensamblajes incompletos; LRU/timeout; descartar lo excedente.
+      - No asignar el array según `totalChunks` de antemano; usar un diccionario/lista o un búfer limitado.
+      - Añadir una prueba con `totalChunks = int.MaxValue`.
+  - id: "S-07"
+    anchor: "s-07"
+    severity: "Media"
+    confidence: "confirmado en el código"
+    level: "medium"
+    title: "Sin AAD/contexto ni ventana de repeticiones robusta"
+    body: |
+      **Dónde:** `P2PSession.cs`, `MessengerService.cs`, `ChunkCodec.cs`.
+
+      - `P2PSession` autentica `IV || ciphertext`; `NetworkId`, ID de chat, tipo y versión de trama no forman parte del MAC/AAD.
+      - En `MessengerService` la reentrega se suprime con `_deliveredMessageIds` en memoria (hasta 8192, luego se limpia). Tras un reinicio/desbordamiento, la ventana no se conserva.
+      - `messageId` está dentro del chunk cifrado; no hay sequence number/tiempo externos.
+
+      **Impacto:** las repeticiones dentro de una sesión no siempre pueden rechazarse; tras un reinicio/desbordamiento, son posibles; la reutilización de una clave en otro contexto no está vinculada criptográficamente. Es necesario comprobar la deduplicación en la capa superior (`ChatRepository`).
+
+      **Corrección:** AEAD con AAD (`chatId`, `sender`, `version`, `messageId`), sequence numbers, ventana de repeticiones persistente, limitación del tiempo de vida de la sesión.
+  - id: "S-08"
+    anchor: "s-08"
+    severity: "Media"
+    confidence: "diseño/proceso"
+    level: "medium"
+    title: "Criptografía casera sin auditoría"
+    body: |
+      **Dónde:** `ShortP2P.Crypto`, `ChatP2pSession`.
+
+      Composición X25519 + HKDF + AES-GCM, AES-CBC + HMAC, formatos propios. Las primitivas son estándar, pero el protocolo no ha pasado una auditoría externa/verificación formal; no hay vectores de prueba en un estándar independiente.
+
+      **Impacto:** clases de ataque desconocidas, errores al modificar el protocolo; ausencia de garantías para los usuarios.
+
+      **Corrección:** usar protocolos probados (Noise, Double Ratchet, MLS), realizar una auditoría externa, publicar vectores de prueba, fuzzing de los analizadores.
+  - id: "S-09"
+    anchor: "s-09"
+    severity: "Media"
+    confidence: "confirmado en el código/documentación"
+    level: "medium"
+    title: "Ruta del servidor: metadatos y perfil sin E2E"
+    body: |
+      **Dónde:** `MessengerServerPayloadCodec.cs`, `protocol.md` §8.4, README del servidor.
+
+      - El servidor ve `srcNetworkId`, `tgtNetworkId`, hora, tamaño, ID, online; esto es necesario para el enrutamiento, pero son metadatos.
+      - Los cuerpos de los mensajes son opacos; eso está bien.
+      - `/api/v1/forward` para AboutMe/avatar en v1 no tiene E2E: solo TLS. El servidor ve el perfil.
+      - En los logs de Debug pueden registrarse los cuerpos completos (según `protocol.md`); en los logs de producción, solo los ID según la documentación.
+      - Vinculación de la cuenta del servidor a `NetworkId` y contraseña; el servidor puede no entregar un mensaje o bloquear la cuenta.
+
+      **Impacto:** fuga del grafo social, del perfil y del tiempo de actividad; punto centralizado de fallo y observación.
+
+      **Corrección:** E2E para los forwards de perfil; minimizar campos; no registrar cuerpos; política de retención; opción «solo mesh»; transparencia para el usuario.
+  - id: "S-10"
+    anchor: "s-10"
+    severity: "Media"
+    confidence: "confirmado en el código"
+    level: "medium"
+    title: "Pinning TLS: el primer contacto es TOFU"
+    body: |
+      **Dónde:** `MessengerServerConnection.cs`, `MessengerServerManager.cs` (`AddServerAsync`).
+
+      - `CreateBootstrap` crea un cliente con `Trusted = false` y un pin vacío.
+      - `ValidateCertificate` con `requirePin=false` devuelve `true` para cualquier certificado, incluidos los autofirmados/inválidos.
+      - `AddServerAsync` obtiene `/certificate`, guarda la huella, establece `Trusted = true` y registra la cuenta.
+      - Después, el pinning funciona: si no coincide → `Trusted = false`, la sesión se corta.
+
+      **Impacto:** un MITM al añadir el servidor por primera vez puede fijar su certificado y obtener la contraseña/cuenta/JWT; los chats E2E seguirán protegidos (si la criptografía no está rota), pero los metadatos/perfil/cuenta no. Es un riesgo TOFU estándar, pero debe mostrarse claramente al usuario.
+
+      **Corrección:** mostrar la huella al añadir el servidor por primera vez y exigir confirmación; verificar la cadena/nombre de host para los certificados normales; permitir autofirmados solo por elección explícita; no marcar automáticamente `Trusted=true` sin confirmación.
+  - id: "S-11"
+    anchor: "s-11"
+    severity: "Alta con despliegue predeterminado"
+    confidence: "confirmado en la configuración"
+    level: "high"
+    title: "Secretos JWT y de BD por defecto"
+    body: |
+      **Dónde:** `src/Server/ShortP2P.MessengerServer.Api/appsettings.json`, `appsettings.Development.json`, `AuthOptions.cs`.
+
+      - En `appsettings.json` se define el `Auth:SigningKey` por defecto (`ShortP2P-Dev-Signing-Key-Change-Me-32+`), que también es el valor por defecto en `AuthOptions`.
+      - En `Persistence:ConnectionString` — `Password=12345678`.
+      - JWT: HMAC-SHA256, validez de 8 horas, sin refresh/revocación en el código revisado.
+
+      **Impacto:** si el despliegue de producción no sobrescribe los valores, conociendo la clave por defecto se puede falsificar un JWT (claims `network_id`, `device_id`) y obtener acceso a la API/chats; la contraseña de BD por defecto es un riesgo directo si PostgreSQL es accesible. Incluso sobrescribiendo la clave, no hay revocación del token antes de que venza a las 8 horas.
+
+      **Corrección:** abortar el arranque si la clave/contraseña son las de por defecto o son cortas; proporcionar secretos solo a través del entorno/secret store; rotación; TTL corto + refresh + revocación; cuenta de BD independiente con privilegios mínimos; monitorización.
+  - id: "S-12"
+    anchor: "s-12"
+    severity: "Media"
+    confidence: "requiere verificación"
+    level: "medium"
+    title: "Sin rate limiting común ni protección contra fuerza bruta"
+    body: |
+      **Dónde:** `Program.cs`, controladores de auth; `appsettings.json` solo contiene `BotRateLimit`.
+
+      En la API revisada no se observa un rate limiting común ni protección contra fuerza bruta para `/auth/login` y `/auth/register`; `BotRateLimit` se refiere a los bots. En `Program.cs` no hay HSTS (sí `UseHttpsRedirection`), ni una limitación explícita del tamaño del cuerpo para todos los endpoints, aparte de `MaxRequestBodySize` de Kestrel y la configuración de blobs.
+
+      **Impacto:** fuerza bruta de contraseñas, registro masivo, spam, DoS en login/envío. Es necesario verificar si existen limitaciones en el reverse proxy/WAF.
+
+      **Corrección:** rate limiting por IP/cuenta, lockout/backoff, CAPTCHA en el registro si es necesario, HSTS, límites de peticiones y de cuerpo, monitorización de anomalías.
+  - id: "S-13"
+    anchor: "s-13"
+    severity: "Media"
+    confidence: "confirmado"
+    level: "medium"
+    title: "La documentación no coincide con el código"
+    body: |
+      **Dónde:** README, `ShortP2P.Crypto/README.md`, PDFs, `protocol.md` frente al código.
+
+      | Tema | Documento | Código |
+      |---|---|---|
+      | Identidad | RSA-1024 (README/PDF) | Ed25519 + X25519 |
+      | Handshake | RSA-OAEP SHA-1, 128 bytes (PDF) | X25519 + HKDF + AES-GCM, 109 bytes |
+      | Tamaño del paquete P2P | 128 bytes (README/protocol.md); PDF 1024 | 1024 bytes |
+      | Plaintext | 95 bytes (protocol.md) | 991 bytes; payload del chunk 967 |
+      | NetworkId | 16 bytes (protocol.md) | 12 bytes |
+      | Sobre del servidor | RSA-OAEP (PDF) | X25519 sealed box; v2 AES-256-GCM |
+      | ChatWire | 3 tipos (protocol.md) | 11 tipos (`0x01`–`0x0B`) |
+      | ML-KEM | no está en el PDF | flags/etiqueta, claves legacy |
+
+      **Impacto:** una implementación de terceros basada en la documentación será incompatible o insegura; el usuario/auditor puede estar evaluando un protocolo distinto.
+
+      **Corrección:** una única fuente de verdad con versión/fecha; sección separada «obsoleto»; vectores de prueba; comprobación en CI de la correspondencia entre ejemplos y código.
+  - id: "S-14"
+    anchor: "s-14"
+    severity: "Baja/Media"
+    confidence: "diseño"
+    level: "low"
+    title: "Metadatos de discovery y falta de anonimato"
+    body: |
+      - El broadcast de presence revela el nick, `NetworkId` (12 bytes), IP, puerto y el conjunto de capacidades.
+      - El anuncio BLE revela un ID de 12 bytes.
+      - Los retransmisores ven la ruta.
+      - Los puertos fijos 17500/17501/17502/17890 facilitan la detección y el bloqueo.
+      - No hay Tor/I2P/onion; el usuario no es anónimo.
+
+      **Impacto:** identificación local, correlación, bloqueo; no es adecuado para escenarios en los que la propia conexión debe permanecer oculta.
+  - id: "S-15"
+    anchor: "s-15"
+    severity: "Baja/Media"
+    confidence: "confirmado en la documentación"
+    level: "low"
+    title: "La migración desde el antiguo RSA elimina los chats locales"
+    body: |
+      **Dónde:** `protocol.md` §1.
+
+      Al iniciar sesión se generan claves nuevas y un nuevo `NetworkId`, y se eliminan los chats locales. Esto puede suponer una pérdida inesperada del historial al actualizar; se necesita una migración/exportación explícita.
+  - id: "S-16"
+    anchor: "s-16"
+    severity: "Baja"
+    confidence: "diseño"
+    level: "low"
+    title: "Reputación de servidores: una heurística"
+    body: |
+      **Dónde:** `ShortP2P.TrustSystem`, `MessengerServerManager`.
+
+      Calificación 0.8 por defecto, denuncias de los usuarios, umbrales/recuperación; se almacena localmente/en memoria/LiteDB. No hay pruebas criptográficas ni consenso global; es posible el inflado/manipulación. No es una vulnerabilidad, sino una limitación del modelo de confianza; conviene documentarla explícitamente.

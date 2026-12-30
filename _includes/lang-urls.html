@@ -3,49 +3,55 @@
     {% assign home_url = '/torglink/ru/' %}
     {% assign server_url = '/torglink/ru/server/' %}
     {% assign protocol_url = '/torglink/ru/protocol/' %}
+    {% assign problems_url = '/torglink/ru/problems/' %}
     {% assign quickstart_url = '/torglink/ru/quickstart/' %}
     {% assign community_url = '/torglink/ru/community/' %}
-    {% assign known_issues_url = '/torglink/ru/known-issues/' %}
+    {% assign known_issues_url = '/torglink/ru/problems/' %}
     {% assign releases_url = '/torglink/ru/releases/' %}
   {% when 'de' %}
     {% assign home_url = '/torglink/de/' %}
     {% assign server_url = '/torglink/de/server/' %}
     {% assign protocol_url = '/torglink/de/protocol/' %}
+    {% assign problems_url = '/torglink/de/problems/' %}
     {% assign quickstart_url = '/torglink/de/quickstart/' %}
     {% assign community_url = '/torglink/de/community/' %}
-    {% assign known_issues_url = '/torglink/de/known-issues/' %}
+    {% assign known_issues_url = '/torglink/de/problems/' %}
     {% assign releases_url = '/torglink/de/releases/' %}
   {% when 'fr' %}
     {% assign home_url = '/torglink/fr/' %}
     {% assign server_url = '/torglink/fr/server/' %}
     {% assign protocol_url = '/torglink/fr/protocol/' %}
+    {% assign problems_url = '/torglink/fr/problems/' %}
     {% assign quickstart_url = '/torglink/fr/quickstart/' %}
     {% assign community_url = '/torglink/fr/community/' %}
-    {% assign known_issues_url = '/torglink/fr/known-issues/' %}
+    {% assign known_issues_url = '/torglink/fr/problems/' %}
     {% assign releases_url = '/torglink/fr/releases/' %}
   {% when 'es' %}
     {% assign home_url = '/torglink/es/' %}
     {% assign server_url = '/torglink/es/server/' %}
     {% assign protocol_url = '/torglink/es/protocol/' %}
+    {% assign problems_url = '/torglink/es/problems/' %}
     {% assign quickstart_url = '/torglink/es/quickstart/' %}
     {% assign community_url = '/torglink/es/community/' %}
-    {% assign known_issues_url = '/torglink/es/known-issues/' %}
+    {% assign known_issues_url = '/torglink/es/problems/' %}
     {% assign releases_url = '/torglink/es/releases/' %}
   {% when 'zh' %}
     {% assign home_url = '/torglink/zh/' %}
     {% assign server_url = '/torglink/zh/server/' %}
     {% assign protocol_url = '/torglink/zh/protocol/' %}
+    {% assign problems_url = '/torglink/zh/problems/' %}
     {% assign quickstart_url = '/torglink/zh/quickstart/' %}
     {% assign community_url = '/torglink/zh/community/' %}
-    {% assign known_issues_url = '/torglink/zh/known-issues/' %}
+    {% assign known_issues_url = '/torglink/zh/problems/' %}
     {% assign releases_url = '/torglink/zh/releases/' %}
   {% else %}
     {% assign home_url = '/torglink/' %}
     {% assign server_url = '/torglink/server/' %}
     {% assign protocol_url = '/torglink/protocol/' %}
+    {% assign problems_url = '/torglink/problems/' %}
     {% assign quickstart_url = '/torglink/quickstart/' %}
     {% assign community_url = '/torglink/community/' %}
-    {% assign known_issues_url = '/torglink/known-issues/' %}
+    {% assign known_issues_url = '/torglink/problems/' %}
     {% assign releases_url = '/torglink/releases/' %}
 {% endcase %}
 {% if page.section == 'known-issues' %}
@@ -96,6 +102,19 @@
   {% assign fr_alt = '/torglink/fr/protocol/' | append: protocol_rest %}
   {% assign es_alt = '/torglink/es/protocol/' | append: protocol_rest %}
   {% assign zh_alt = '/torglink/zh/protocol/' | append: protocol_rest %}
+{% elsif page.section == 'problems' %}
+  {% assign url_parts = page.url | split: '/problems/' %}
+  {% if url_parts.size > 1 %}
+    {% assign problems_rest = url_parts[1] %}
+  {% else %}
+    {% assign problems_rest = '' %}
+  {% endif %}
+  {% assign en_alt = '/torglink/problems/' | append: problems_rest %}
+  {% assign ru_alt = '/torglink/ru/problems/' | append: problems_rest %}
+  {% assign de_alt = '/torglink/de/problems/' | append: problems_rest %}
+  {% assign fr_alt = '/torglink/fr/problems/' | append: problems_rest %}
+  {% assign es_alt = '/torglink/es/problems/' | append: problems_rest %}
+  {% assign zh_alt = '/torglink/zh/problems/' | append: problems_rest %}
 {% else %}
   {% assign en_alt = '/torglink/' %}
   {% assign ru_alt = '/torglink/ru/' %}

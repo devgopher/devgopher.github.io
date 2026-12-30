@@ -1,0 +1,65 @@
+{% assign t = site.data.i18n[page.lang] %}
+{% include lang-urls.html %}
+{% assign report_key = 'shortp2p_security_' | append: page.lang %}
+{% assign report = site.data[report_key] %}
+{% unless report %}
+  {% assign report_key = 'shortp2p_security_ru' %}
+  {% assign report = site.data[report_key] %}
+{% endunless %}
+{% assign report_page = site.pages | where: "report", report_key | first %}
+{% assign report_card_count = report.parts.size | plus: report.findings.size %}
+<!DOCTYPE html>
+<html lang="{{ t.html_lang }}">
+<head>
+  {% include site-head.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/problems.css' | relative_url }}">
+</head>
+<body class="problems-page" data-table-hint="{{ t.problems_table_hint | escape }}" data-table-label="{{ t.problems_table_label | escape }}">
+  {% include site-header.html %}
+  <main id="main">
+    <section class="wrap section problems-hero">
+      <p class="kicker">{{ page.kicker }}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="lead">{{ page.lead }}</p>
+    </section>
+
+    <section class="wrap section issues-list" id="known-issues" data-issues-filter aria-label="{{ t.known_issues_title }}">
+      <p class="kicker">{{ t.known_issues_kicker }}</p>
+      <h2>{{ t.known_issues_title }}</h2>
+      <p class="issues-intro">{{ t.known_issues_lead }}</p>
+      {% include known-issues-list.html %}
+    </section>
+
+    <section class="wrap section problems-list report-hub" id="security" aria-label="{{ report.meta.title }}">
+      <p class="kicker">{{ t.problems_report_kicker }}</p>
+      <h2>{{ report.meta.title }}</h2>
+      <p class="section-lead">{{ t.problems_report_lead }}</p>
+      <p class="report-meta-line report-hub-meta">{{ t.problems_commit }} <code>{{ report.meta.commit }}</code> · {{ report.meta.commit_date }}{% if report_page %} · <a href="{{ report_page.url | relative_url }}">{{ t.problems_full_report }}</a>{% endif %}</p>
+
+      <div class="issues-search report-search">
+        <label class="issues-search-label" for="security-search">{{ t.problems_search_label }}</label>
+        <input id="security-search" type="search" autocomplete="off" spellcheck="false" placeholder="{{ t.problems_search_placeholder }}">
+      </div>
+      <p class="report-status" data-report-count aria-live="polite">{{ t.problems_status_total | replace: "%total%", report_card_count }}</p>
+
+      {% include report-cards.html report=report %}
+
+      {% if report_page %}
+      <p class="report-full-link">
+        <a href="{{ report_page.url | relative_url }}">{{ t.problems_open_full }} →</a>
+      </p>
+      {% endif %}
+    </section>
+
+    {% if content != "" %}
+    <section class="wrap section problems-about">
+      {{ content }}
+    </section>
+    {% endif %}
+  </main>
+  {% include site-footer.html %}
+  <script src="{{ '/assets/js/known-issues.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/report-filter.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/problems.js' | relative_url }}" defer></script>
+</body>
+</html>

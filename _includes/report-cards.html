@@ -1,0 +1,50 @@
+{% assign report = include.report %}
+{% assign t = site.data.i18n[page.lang] %}
+<div class="report-list" data-report-filter data-status-total="{{ t.problems_status_total | escape }}" data-status-found="{{ t.problems_status_found | escape }}">
+  {% for part in report.parts %}
+    {% if part.type == 'section' %}
+      {% capture report_search %}{{ part.title }} {{ part.markdown }}{% endcapture %}
+      <details class="report-item" id="{{ part.id }}" data-search="{{ report_search | strip_html | downcase | escape }}">
+        <summary>
+          <span class="report-item-title">{{ part.title }}</span>
+          <span class="report-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="report-item-panel problems-body">
+          {{ part.markdown | markdownify }}
+        </div>
+      </details>
+    {% elsif part.type == 'findings' %}
+      <div class="report-group-heading">
+        <h3>{{ part.title }}</h3>
+      </div>
+      {% for finding in report.findings %}
+        {% capture finding_search %}{{ finding.id }} {{ finding.title }} {{ finding.severity }} {{ finding.confidence }} {{ finding.body }}{% endcapture %}
+        <details class="report-item report-finding report-finding--{{ finding.level }}" id="{{ finding.anchor }}" data-search="{{ finding_search | strip_html | downcase | escape }}">
+          <summary>
+            <span class="report-finding-heading">
+              <span class="report-finding-id">{{ finding.id }}</span>
+              <span class="report-item-title">{{ finding.title }}</span>
+              <span class="report-badge report-badge--{{ finding.level }}">{{ finding.severity }}</span>
+            </span>
+            <span class="report-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="report-item-panel problems-body">
+            <p class="report-meta-line"><strong>{{ t.problems_confidence }}:</strong> {{ finding.confidence }}</p>
+            {{ finding.body | markdownify }}
+          </div>
+        </details>
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+  {% capture method_search %}{{ report.intro }}{% endcapture %}
+  <details class="report-item report-method" id="method" data-search="{{ method_search | strip_html | downcase | escape }}">
+    <summary>
+      <span class="report-item-title">{{ t.problems_method_title }}</span>
+      <span class="report-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="report-item-panel problems-body">
+      {{ report.intro | markdownify }}
+    </div>
+  </details>
+  <p class="issues-empty report-empty" hidden>{{ t.problems_empty }}</p>
+</div>

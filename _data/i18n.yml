@@ -8,7 +8,7 @@ en:
   nav_server: Server
   nav_releases: Builds
   nav_quickstart: Quick Start
-  nav_known_issues: Known Issues
+  nav_known_issues: "Questions & Problems"
   nav_source: Source
   nav_protocol: Protocol description
   nav_community: Community
@@ -87,6 +87,23 @@ en:
   known_issues_search_placeholder: Search by title or description
   known_issues_empty: No issues match this search.
   known_issues_remedies: Remedies
+  problems_report_kicker: Research
+  problems_report_lead: "Static code review of the ShortP2P protocol: 16 findings, 5 of them high severity. Search by title, description, impact, or recommendation."
+  problems_search_label: Search security materials
+  problems_search_placeholder: "e.g. handshake, DoS, JWT"
+  problems_status_total: "Total materials: %total%"
+  problems_status_found: "Found: %shown% of %total%"
+  problems_method_title: About the methodology and severity scale
+  problems_confidence: Confidence
+  problems_empty: No matches. Try another query.
+  problems_full_report: full report
+  problems_commit: Commit
+  problems_open_full: Open the full report
+  problems_toc_title: Contents
+  problems_back: "← All materials in this section"
+  problems_nav_label: Section navigation
+  problems_table_hint: "Scroll the table horizontally →"
+  problems_table_label: "Table, scroll horizontally"
   downloads_kicker: Builds
   downloads_title: Unstable CI builds
   downloads_title_releases: Release 0.2 downloads
@@ -242,7 +259,7 @@ ru:
   nav_server: Сервер
   nav_releases: Сборки
   nav_quickstart: Быстрый старт
-  nav_known_issues: Известные проблемы
+  nav_known_issues: Вопросы и проблемы
   nav_source: Исходный код
   nav_protocol: Описание протокола
   nav_community: Сообщество
@@ -321,6 +338,23 @@ ru:
   known_issues_search_placeholder: Поиск по названию или описанию
   known_issues_empty: Ничего не найдено.
   known_issues_remedies: Способы лечения
+  problems_report_kicker: Исследования
+  problems_report_lead: "Статический обзор кода протокола ShortP2P: 16 находок, из них 5 высокой серьёзности. Ищите по названию, описанию, влиянию и рекомендациям."
+  problems_search_label: Поиск по материалам безопасности
+  problems_search_placeholder: "Например: handshake, DoS, JWT"
+  problems_status_total: "Всего материалов: %total%"
+  problems_status_found: "Найдено: %shown% из %total%"
+  problems_method_title: О методике и шкале серьёзности
+  problems_confidence: Уверенность
+  problems_empty: Ничего не найдено. Попробуйте другой запрос.
+  problems_full_report: полный отчёт
+  problems_commit: Коммит
+  problems_open_full: Открыть отчёт целиком
+  problems_toc_title: Содержание
+  problems_back: "← Все материалы раздела"
+  problems_nav_label: Навигация по разделу
+  problems_table_hint: "Таблица прокручивается по горизонтали →"
+  problems_table_label: "Таблица, прокручивается по горизонтали"
   downloads_kicker: Сборки
   downloads_title: Нестабильные сборки CI
   downloads_title_releases: Загрузки релиза 0.2
@@ -476,7 +510,7 @@ es:
   nav_server: Servidor
   nav_releases: Compilaciones
   nav_quickstart: Inicio rápido
-  nav_known_issues: Problemas conocidos
+  nav_known_issues: Preguntas y problemas
   nav_source: Código
   nav_protocol: Descripción del protocolo
   nav_community: Comunidad
@@ -555,6 +589,23 @@ es:
   known_issues_search_placeholder: Buscar por título o descripción
   known_issues_empty: Ningún problema coincide con esta búsqueda.
   known_issues_remedies: Soluciones
+  problems_report_kicker: Investigación
+  problems_report_lead: "Revisión estática del código del protocolo ShortP2P: 16 hallazgos, 5 de ellos de gravedad alta. Busca por título, descripción, impacto o recomendación."
+  problems_search_label: Buscar en los materiales de seguridad
+  problems_search_placeholder: "p. ej. handshake, DoS, JWT"
+  problems_status_total: "Materiales totales: %total%"
+  problems_status_found: "Encontrados: %shown% de %total%"
+  problems_method_title: Metodología y escala de gravedad
+  problems_confidence: Confianza
+  problems_empty: No hay resultados. Prueba otra búsqueda.
+  problems_full_report: informe completo
+  problems_commit: Commit
+  problems_open_full: Abrir el informe completo
+  problems_toc_title: Contenido
+  problems_back: "← Todos los materiales de la sección"
+  problems_nav_label: Navegación de la sección
+  problems_table_hint: "Desplaza la tabla horizontalmente →"
+  problems_table_label: "Tabla, desplazamiento horizontal"
   downloads_kicker: Builds
   downloads_title: Builds CI inestables
   downloads_title_releases: Descargas del lanzamiento 0.2
@@ -710,7 +761,7 @@ zh:
   nav_server: 服务器
   nav_releases: 构建
   nav_quickstart: 快速开始
-  nav_known_issues: 已知问题
+  nav_known_issues: 问题与解答
   nav_source: 源代码
   nav_protocol: 协议说明
   nav_community: 社区
@@ -789,6 +840,23 @@ zh:
   known_issues_search_placeholder: 按标题或正文搜索
   known_issues_empty: 没有匹配的问题。
   known_issues_remedies: 处理方法
+  problems_report_kicker: 研究
+  problems_report_lead: "对 ShortP2P 协议代码的静态审查：16 项发现，其中 5 项为高严重程度。可按标题、描述、影响或建议搜索。"
+  problems_search_label: 搜索安全材料
+  problems_search_placeholder: "例如：handshake、DoS、JWT"
+  problems_status_total: "材料总数：%total%"
+  problems_status_found: "找到 %shown% / %total% 项"
+  problems_method_title: 关于方法与严重程度分级
+  problems_confidence: 置信度
+  problems_empty: 未找到结果，请尝试其他关键词。
+  problems_full_report: 完整报告
+  problems_commit: 提交
+  problems_open_full: 打开完整报告
+  problems_toc_title: 目录
+  problems_back: "← 返回本节全部材料"
+  problems_nav_label: 本节导航
+  problems_table_hint: "表格可横向滚动 →"
+  problems_table_label: "表格，可横向滚动"
   downloads_kicker: 构建
   downloads_title: 不稳定 CI 构建
   downloads_title_releases: 发布 0.2 下载
@@ -946,7 +1014,7 @@ de:
   nav_server: Server
   nav_releases: Builds
   nav_quickstart: Schnellstart
-  nav_known_issues: Bekannte Probleme
+  nav_known_issues: Fragen und Probleme
   nav_source: Quellcode
   nav_protocol: Protokollbeschreibung
   nav_community: Community
@@ -1025,6 +1093,23 @@ de:
   known_issues_search_placeholder: Suche nach Titel oder Beschreibung
   known_issues_empty: Keine Treffer für diese Suche.
   known_issues_remedies: Abhilfe
+  problems_report_kicker: Forschung
+  problems_report_lead: "Statische Code-Prüfung des ShortP2P-Protokolls: 16 Befunde, davon 5 mit hoher Schwere. Suchen Sie nach Titel, Beschreibung, Auswirkung oder Empfehlung."
+  problems_search_label: Sicherheitsmaterialien durchsuchen
+  problems_search_placeholder: "z. B. Handshake, DoS, JWT"
+  problems_status_total: "Materialien insgesamt: %total%"
+  problems_status_found: "Gefunden: %shown% von %total%"
+  problems_method_title: Methodik und Schweregradskala
+  problems_confidence: Vertrauen
+  problems_empty: Keine Treffer. Versuchen Sie eine andere Suche.
+  problems_full_report: vollständiger Bericht
+  problems_commit: Commit
+  problems_open_full: Vollständigen Bericht öffnen
+  problems_toc_title: Inhalt
+  problems_back: "← Alle Materialien dieses Abschnitts"
+  problems_nav_label: Bereichsnavigation
+  problems_table_hint: "Tabelle horizontal scrollen →"
+  problems_table_label: "Tabelle, horizontal scrollbar"
   downloads_kicker: Builds
   downloads_title: Instabile CI-Builds
   downloads_title_releases: Release-0.2-Downloads
@@ -1180,7 +1265,7 @@ fr:
   nav_server: Serveur
   nav_releases: Builds
   nav_quickstart: Démarrage rapide
-  nav_known_issues: Problèmes connus
+  nav_known_issues: Questions et problèmes
   nav_source: Code source
   nav_protocol: Description du protocole
   nav_community: Communauté
@@ -1259,6 +1344,23 @@ fr:
   known_issues_search_placeholder: Recherche par titre ou description
   known_issues_empty: Aucun problème ne correspond à cette recherche.
   known_issues_remedies: Remèdes
+  problems_report_kicker: Recherche
+  problems_report_lead: "Revue statique du code du protocole ShortP2P : 16 constats, dont 5 de gravité élevée. Recherchez par titre, description, impact ou recommandation."
+  problems_search_label: Rechercher dans les documents de sécurité
+  problems_search_placeholder: "p. ex. handshake, DoS, JWT"
+  problems_status_total: "Documents au total : %total%"
+  problems_status_found: "Trouvés : %shown% sur %total%"
+  problems_method_title: Méthodologie et échelle de gravité
+  problems_confidence: Confiance
+  problems_empty: Aucun résultat. Essayez une autre recherche.
+  problems_full_report: rapport complet
+  problems_commit: Commit
+  problems_open_full: Ouvrir le rapport complet
+  problems_toc_title: Sommaire
+  problems_back: "← Tous les documents de la section"
+  problems_nav_label: Navigation de la section
+  problems_table_hint: "Faire défiler le tableau horizontalement →"
+  problems_table_label: "Tableau, défilement horizontal"
   downloads_kicker: Builds
   downloads_title: Builds CI instables
   downloads_title_releases: Téléchargements de la version 0.2

@@ -1,0 +1,470 @@
+# Structured content of the ShortP2P security report.
+# Rendered both as the full article and as searchable cards on the section index.
+meta:
+  title: "ShortP2P 与 TorgLink 的安全性"
+  kicker: "安全报告"
+  summary: "对 ShortP2P 协议在提交 58a7b41 上的静态代码审查：共 16 项发现，其中 5 项为高严重级别。ShortP2P 是 TorgLink 的即时通讯协议；这些发现也涉及 TorgLink/ShortP2P 组合。未发现远程代码执行级别的严重漏洞，但握手未认证发起方，X25519 未与 Ed25519 绑定，没有前向保密，而 ML-KEM 只作为标记接入。"
+  date: "2026-12-30"
+  date_display: "30.12.2026"
+  commit: "58a7b41"
+  commit_date: "27.11.2026"
+  findings: 16
+  high_count: 5
+intro: |
+  对 ShortP2P 协议在提交 [`58a7b41`](https://github.com/TorgLink/ShortP2P/tree/58a7b411fa70a655cb4dd68e9b30763eac6ba111)（27.11.2026）上的静态代码审查报告。ShortP2P 是 TorgLink 的即时通讯协议；TorgLink 将该提交固定为子模块，因此这些发现也涉及 TorgLink/ShortP2P 组合。日期：30.12.2026。
+
+  方法：阅读源代码、文档与配置；未进行动态测试与漏洞利用。置信度等级：**代码已确认** —— 可在源代码中看到；**需要 PoC** —— 由代码推断，但未在测试环境中验证；**设计/流程** —— 属于架构决策，而非实现错误。
+
+  严重程度分级：**高** —— 存在直接导致失陷、替换或持续不可用的风险，必须在使用前修复；**中** —— 在特定条件下存在重大风险，或与宣称的保护不符；**低** —— 影响有限，或属于架构限制。
+
+  站内相关材料：[ShortP2P 协议说明](/torglink/zh/protocol/)。本报告基于提交 `58a7b41`，可能与更新后的协议说明存在差异。
+parts:
+  - type: section
+    id: "summary"
+    title: "1. 摘要"
+    markdown: |
+      在已审查的代码中，未发现「无需交互的远程代码执行」级别的严重漏洞。但存在若干问题，使得 TorgLink/ShortP2P 组合即便用于敏感通信也无法被视为安全的即时通讯工具：
+
+      1. **握手未认证发起方。** `0x01` 报文用接收方的静态 X25519 密钥加密，但没有签名。订阅者会接受来自任意 unicast 地址的该报文并替换会话。这带来身份冒充、消息注入、会话重置和 DoS 风险。
+      2. **X25519 密钥未与 Ed25519 身份绑定。** `NetworkId` 仅由 Ed25519 计算；没有证明 X25519 密钥归属的签名。携带被替换 X25519 密钥的邀请仍能通过 `NetworkId` 校验。
+      3. **没有前向保密，也不具备妥协后安全性。** 会话密钥用静态 X25519 密钥封装；没有棘轮机制。长期密钥泄露加上录制的握手，即可解密会话。
+      4. **ML-KEM 未接入流量密钥。** 该提交中有标志位交换和「quantum」标记，但加密仍使用 X25519 → AES-128-CBC/HMAC。代码中直接将其标记为 `legacy-until-phase-B`。
+      5. **存在已确认的分块 DoS。** 解密后分块中的 `totalChunks` 在分配数组 `new byte[totalChunks][]` 之前未做限制；单个消息即可触发大额内存分配/崩溃。
+      6. **服务器端与运维方面的薄弱环节：** `appsettings.json` 中的默认 JWT 密钥和数据库密码，login/register 缺少统一的速率限制，首次添加服务器时证书采用 TOFU 固定，元数据与资料转发没有 E2E。
+      7. **密钥校验薄弱：** 仅基于单个密钥（而非密钥对）生成 4 个 emoji（32 位）。
+      8. **文档与代码不一致：** README/PDF 描述的是 RSA-1024、AES-CBC 及旧尺寸；这会造成不兼容或不安全实现的风险。
+
+      做得好的方面：
+
+      - 使用了现代密码学原语：Ed25519/X25519、AES-GCM、AES-CBC + HMAC-SHA256、HKDF-SHA256、PBKDF2；
+      - AES-CBC 的 IV 每个报文随机生成；HMAC 在解密前校验，比较采用恒定时间；
+      - 服务器将消息体保存为不透明的 base64 数据，且不进行解密；
+      - PBKDF2：120 000 次 SHA-256 迭代，32 字节随机盐；
+      - TLS 固定（pinning）在首次信任之后生效，证书不匹配时会将服务器置为 untrusted；
+      - TOFU 与显式的密钥变更确认对本地即时通讯来说是合理措施，但在缺少握手认证的情况下仍不充分。
+  - type: section
+    id: "threat-model"
+    title: "2. 威胁模型"
+    markdown: |
+      ### 资产
+
+      - 消息与附件的内容；
+      - 长期 Ed25519/X25519 密钥和本地 SQLite 数据库；
+      - 元数据：谁与谁、何时、大小、IP/端口、`NetworkId`；
+      - 聊天与服务器的可用性；
+      - 服务器账号、JWT、用户与消息数据库。
+
+      ### 潜在对手
+
+      - **局域网观察者：** 能看到 presence/广播、IP、端口，并可发送自己的数据报。
+      - **主动网络攻击者：** 可以替换/注入 UDP 报文，截获频道中的邀请/二维码。
+      - **恶意聊天对象：** 拥有合法会话，可以发送任意加密帧。
+      - **恶意中继节点：** 能看到路径，并可丢弃/延迟流量。
+      - **恶意/被攻陷的服务器：** 能看到元数据，可以不返回消息、替换数据。
+      - **本地攻击者：** 可访问设备、文件、进程内存。
+      - **服务器管理员：** 可访问数据库和配置。
+
+      ### 不在威胁模型内
+
+      - 对操作系统失陷及设备上恶意软件的防护。
+      - 对服务商/国家级流量分析的防护。
+      - 用户匿名性：ShortP2P 并不承诺提供。
+      - 后量子防护：该提交中没有。
+  - type: section
+    id: "summary-table"
+    title: "3. 汇总表"
+    markdown: |
+      | ID | 严重程度 | 置信度 | 问题 | 主要影响 |
+      |---|---|---|---|---|
+      | S-01 | 高 | 代码已确认 | 握手 `0x01` 未认证发起方 | 身份冒充、注入、会话重置、DoS |
+      | S-02 | 高 | 代码已确认 | X25519 未通过签名与 Ed25519/`NetworkId` 绑定 | 在 `NetworkId` 相同时替换加密密钥 |
+      | S-03 | 高 | 代码已确认 | 缺少前向保密与棘轮机制 | 静态密钥泄露时已录制会话被解密 |
+      | S-04 | 中 | 代码已确认 | ML-KEM 仅作为标志位/标记 | 产生后量子防护的错觉；流量密钥仍是 legacy |
+      | S-05 | 中 | 代码已确认 | 安全号码：4 个 emoji、32 位、非密钥对 | 手动校验密钥的能力薄弱 |
+      | S-06 | 高 | 代码已确认 | 未限制 `totalChunks` 与 `_pending` 增长 | 对等端或主动攻击者可造成内存/CPU DoS |
+      | S-07 | 中 | 代码已确认 | 缺少 AAD/上下文；重放窗口薄弱 | 重放、跨上下文、绑定不明确 |
+      | S-08 | 中 | 设计/流程 | 未经审计的自研密码学 | 未知攻击类型；缺乏形式化保证 |
+      | S-09 | 中 | 代码/文档已确认 | 服务器能看到元数据；资料通过 forward v1 传输且无 E2E | 社交关系图与资料泄露 |
+      | S-10 | 中 | 代码已确认 | 服务器首次证书按 TOFU 接受 | 首次添加服务器时可能遭 MITM |
+      | S-11 | 默认部署下为高 | 配置已确认 | `appsettings.json` 中的默认 JWT 密钥和数据库密码 | 伪造 JWT、部署不当时数据库被访问 |
+      | S-12 | 中 | 需要验证 | login/register 缺少统一速率限制/防暴力破解 | 暴力破解、DoS、垃圾信息 |
+      | S-13 | 中 | 已确认 | 文档落后于代码 | 不兼容/不安全的实现 |
+      | S-14 | 低/中 | 设计 | presence/发现过程泄露昵称、`NetworkId`、IP；没有匿名性 | 本地识别与关联 |
+      | S-15 | 低/中 | 文档已确认 | 从旧 RSA 迁移会删除本地聊天 | 升级时数据丢失 |
+      | S-16 | 低 | 设计 | 服务器信誉是缺乏密码学证明的启发式判断 | 刷分/操纵服务器选择 |
+
+      严重程度表示典型使用场景下的潜在危害，而非被利用的概率。S-01/S-02 需要主动网络访问或恶意参与者；S-06 只需一个合法会话即可触发。
+  - type: findings
+    id: "details"
+    title: "4. 发现项详情"
+  - type: section
+    id: "priorities"
+    title: "5. 修复优先级"
+    markdown: |
+      ### 在实验室之外的任何使用之前
+
+      1. 握手认证，并将 X25519 与 Ed25519 绑定（S-01、S-02）。
+      2. 限制 `totalChunks` 与重组时的内存占用（S-06）。
+      3. 移除/修正 JWT/数据库的默认密钥；检查生产环境配置（S-11）。
+      4. 移除 ML-KEM 标记，或将混合方案接入密钥（S-04）。
+      5. 不要将首次接触的 TLS 固定视为可信，除非经过确认（S-10）。
+
+      ### 在用于敏感数据之前
+
+      6. 棘轮/前向保密（S-03）。
+      7. 带 AAD 的 AEAD、序列号、持久化重放窗口（S-07）。
+      8. 较长的、绑定密钥对的安全号码（S-05）。
+      9. 对资料转发加密，最小化元数据/日志（S-09）。
+      10. 速率限制/登录保护；HSTS（S-12）。
+
+      ### 面向成熟产品
+
+      11. 对密码学与协议进行外部审计；测试向量；模糊测试（fuzzing）（S-08、S-06）。
+      12. 同步文档与代码（S-13）。
+      13. 明确匿名性模型，或明确声明不提供匿名性（S-14）。
+      14. 数据与密钥迁移方案（S-15）。
+      15. 透明的服务器信誉模型（S-16）。
+  - type: section
+    id: "verification"
+    title: "6. 已检查与未检查的内容"
+    markdown: |
+      **已按代码/配置检查：**
+
+      - `0x01` 中没有签名和 NetworkId；
+      - `ProcessHandshakePacketAsync`/`HandleResponderHandshakeAsync` 中没有发送方校验；
+      - 会话代码中没有 ML-KEM Encapsulate/Decapsulate 调用；
+      - `totalChunks` 没有上限，且分配 `new byte[totalChunks][]`；
+      - P2P 层没有 AAD/sequence；重放缓存仅在内存中；
+      - SafetyNumber：4 个 emoji，32 位；
+      - `appsettings.json` 中的默认 JWT 密钥和数据库密码；
+      - 引导 TLS 不校验证书链；`AddServerAsync` 自动设置 `Trusted=true`；
+      - 服务器信封格式 v1/v2；profile forward v1 中没有 E2E（据 `protocol.md`）；
+      - 文档与代码的差异。
+
+      **未进行动态验证：**
+
+      - S-01/S-02 的实际利用（需要测试环境和 PoC）；
+      - S-06 在特定平台上的 OOM 阈值；
+      - TLS 固定在实际部署中的行为；
+      - 反向代理/WAF 上是否存在速率限制；
+      - 真实的生产环境密钥与配置；
+      - 独立审计/安全测试。
+
+      **结论：** ShortP2P 是一个有趣的研究原型，具备现代密码学原语和可用的本地 mesh 思路，但其当前密码学模型无法提供发送方认证、前向保密和后量子防护。若要用于生产环境，必须重新审视握手、棘轮、帧格式与服务器运维，并进行外部审计。
+  - type: section
+    id: "sources"
+    title: "来源"
+    markdown: |
+      - [ShortP2P 仓库，提交 58a7b41](https://github.com/TorgLink/ShortP2P/tree/58a7b411fa70a655cb4dd68e9b30763eac6ba111)
+      - [TorgLink 仓库，提交 bd61624](https://github.com/TorgLink/TorgLink/tree/bd61624c8ebc9b875a6aefe903e32a9b0e072273) 与 [Release 0.2: Meshtastic & bots](https://torglink.xyz/t/release-0-2-meshtastic-bots/16)
+      - [P2PHandshake.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/ShortP2P.Crypto/P2PHandshake.cs), [P2PSession.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/ShortP2P.Crypto/P2PSession.cs)
+      - [IdentityKeySerializer.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/ShortP2P.Crypto/IdentityKeySerializer.cs), [SafetyNumber.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/ShortP2P.Crypto/SafetyNumber.cs)
+      - [MlKemCrypto.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/ShortP2P.Crypto/MlKemCrypto.cs), [ChatP2pSession.MlKem.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/ShortP2P.Client/Services/ChatP2pSession.MlKem.cs)
+      - [ChatP2pSession.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/ShortP2P.Client/Services/ChatP2pSession.cs), [MessengerService.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/ShortP2P.Messenger/MessengerService.cs)
+      - [ChunkCodec.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/ShortP2P.Messenger/ChunkCodec.cs)
+      - [MessengerServerPayloadCodec.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/ShortP2P.Client/Services/MessengerServers/MessengerServerPayloadCodec.cs), [MessengerServerConnection.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/ShortP2P.Client/Services/MessengerServers/MessengerServerConnection.cs)
+      - [MessengerServerManager.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/ShortP2P.Client/Services/MessengerServers/MessengerServerManager.cs)
+      - [appsettings.json](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/Server/ShortP2P.MessengerServer.Api/appsettings.json), [AuthOptions.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/Server/ShortP2P.MessengerServer.Auth/Options/AuthOptions.cs)
+      - [Program.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/Server/ShortP2P.MessengerServer.Api/Program.cs), [AuthController.cs](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/Server/ShortP2P.MessengerServer.Api/Controllers/AuthController.cs)
+      - [protocol.md](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/protocol.md), [Server README](https://github.com/TorgLink/ShortP2P/blob/58a7b411fa70a655cb4dd68e9b30763eac6ba111/src/Server/README.md)
+findings:
+  - id: "S-01"
+    anchor: "s-01"
+    severity: "高"
+    confidence: "代码已确认"
+    level: "high"
+    title: "握手未认证发起方"
+    body: |
+      **位置：** `ShortP2P.Crypto/P2PHandshake.cs`、`src/ShortP2P.Client/Services/ChatP2pSession.cs`（`ProcessHandshakePacketAsync`、`HandleResponderHandshakeAsync`）。
+
+      **发生了什么：**
+
+      - `P2PHandshake` 构造报文 `ver || eph_pub || nonce || ciphertext || tag`（109 字节）。
+      - 封装密钥由 ECDH（发起方临时密钥，接收方静态 X25519 密钥）派生。
+      - 报文里没有 Ed25519 签名，没有发送方的 `NetworkId`，也没有与预期对等端的绑定。
+      - `ProcessHandshakePacketAsync` 只检查长度和 `PreferEndpoint(remoteAddress)`；`HandleResponderHandshakeAsync` 不核对发送方的 `NetworkId`/地址，而是直接调用 `ClearCryptoSession()` 并创建新会话。
+
+      **影响：**
+
+      - 任何知道订阅者公开 X25519 密钥的人（该密钥出现在邀请/二维码/`ChatRequest` 中）都可以向数据端口发送有效的 `0x01`。
+      - 与合法对等端的会话会被重置；取而代之的是使用攻击者密钥建立的会话。
+      - 攻击者可以发送加密帧，这些帧会被当作该聊天的消息处理；可能造成注入/身份冒充。
+      - 可能造成 DoS：反复握手会破坏连接。
+
+      **置信度：** 代码已确认；实际利用需要 PoC 和网络访问。
+
+      **修复：**
+
+      - 用发起方的 Ed25519 密钥对握手转录签名：`NetworkId || eph_pub || recipient_static_pub || session_material`（或类似的 transcript）。
+      - 在解密/创建会话之前校验签名；拒绝来自意外 `NetworkId`/地址的 `0x01`。
+      - 使用经过验证的构造（Noise IK/XX、TLS 1.3 PSK、Signal 风格的 X3DH）替代自研封装。
+      - 补充测试：伪造握手、重放、会话重置、错误 NetworkId。
+  - id: "S-02"
+    anchor: "s-02"
+    severity: "高"
+    confidence: "代码已确认"
+    level: "high"
+    title: "X25519 未与 Ed25519 身份绑定"
+    body: |
+      **位置：** `IdentityKeySerializer.cs`、`IdentityKeyDerivation.cs`、`P2PHandshake.cs`。
+
+      `NetworkId = SHA-256(Ed25519 public)[0..12]`。JSON identity 中包含 `ed` 和 `x`。JSON 与握手中都没有对 X25519 密钥的 Ed25519 签名。
+
+      **影响：**
+
+      - 攻击者可以构造一个 JSON：使用受害者的 Ed25519 密钥（或其他已知的 Ed25519 密钥）配上自己的 X25519 密钥；`NetworkId` 校验会通过。
+      - 添加此类联系人时，握手会用攻击者的 X25519 密钥加密；Ed25519 签名在任何地方都不会被校验。
+      - 即使二维码/TOFU 是诚实的，这也会削弱模型：Ed25519 实际上并未对信道做认证。
+
+      **修复：**
+
+      - 生成 identity 时用 Ed25519 密钥对 X25519 密钥签名；在导入/添加联系人时校验该签名。
+      - 在握手中用 Ed25519 密钥对转录签名（见 S-01）。
+      - 校验 `NetworkId` 与 X25519 密钥属于同一 identity。
+  - id: "S-03"
+    anchor: "s-03"
+    severity: "高"
+    confidence: "代码已确认"
+    level: "high"
+    title: "缺少前向保密与妥协后安全性"
+    body: |
+      **位置：** `P2PHandshake.cs`、`P2PSession.cs`、`ChatP2pSession.cs`；服务器 v2 对应 `MessengerServerPayloadCodec.cs`。
+
+      **发生了什么：**
+
+      - 会话密钥（16 + 32 字节）是随机的，但通过接收方**静态** X25519 密钥的 ECDH 封装。
+      - 握手之后密钥不再更换；`P2PSession` 使用固定的 AES/HMAC 密钥。
+      - 没有棘轮（Double Ratchet/Noise）；也没有定期轮换。
+      - 服务器 v2：会话 AES-256 密钥通过 `IdentitySealedBox`（临时 X25519 + 接收方静态 X25519）封装。
+
+      **影响：**
+
+      - 长期 X25519 私钥泄露 + 录制的握手/establish → 可恢复会话密钥并解密整个会话。
+      - 设备失陷的影响不限于过去的消息。
+      - 不具备妥协后安全性：密钥泄露后，会话不会自动「恢复健康」。
+
+      **修复：**
+
+      - 使用带临时密钥和认证的 Double Ratchet 或 Noise；群组场景使用 MLS。
+      - 密钥轮换、删除旧密钥、限制会话生命周期。
+      - 另外：服务器路径不应在未经分析的情况下与 P2P 路径共用静态密钥。
+  - id: "S-04"
+    anchor: "s-04"
+    severity: "中"
+    confidence: "代码已确认"
+    level: "medium"
+    title: "ML-KEM 未接入流量密钥"
+    body: |
+      **位置：** `MlKemCrypto.cs`、`ChatP2pSession.MlKem.cs`、`P2PCrypto.cs`。
+
+      **已有的内容：**
+
+      - ML-KEM-512/768/1024 原语（Bouncy Castle）；
+      - 标志 `EnableMlKem`（默认 `true`）；
+      - `0x05`/`0x0B` 交换以及 `PeerAdvertisesMlKem`、`MlKemSessionVerified` 字段；
+      - UI 标记「quantum」。
+
+      **缺失的内容：**
+
+      - 从 `ChatP2pSession` 调用 `Encapsulate`/`Decapsulate`；代码搜索显示它们仅出现在 `MlKemCrypto` 和参数说明中；
+      - 从 ML-KEM shared secret 派生流量密钥；
+      - 在服务器路径中使用 ML-KEM；
+      - 处理 ML-KEM-768 ciphertext 的大小（1088 字节），它放不进 1024 字节的报文。
+
+      代码中：`sessionKeyDerivation=legacy-until-phase-B`，以及「Session AES from ML-KEM is Phase B」。双方标志位一致时会设置 `IsMlKemSession = true`，但加密方式保持不变。TorgLink 0.2（10.12.2026）的发布说明却将 ML-KEM 宣称为「post-quantum encryption」，并显示「quantum-strength mark」；固定到 TorgLink 的 ShortP2P 提交中并不包含这样的密钥派生。
+
+      **影响：** 用户和日志看到的是「ML-KEM/quantum」，但实际并不存在对量子对手的防护。这不是「加密算法漏洞」，而是实现与声明不符，并可能导致错误决策。
+
+      **修复：** 要么在接入之前移除「quantum」标记/日志，要么在握手和服务器 establish 中实现 X25519 + ML-KEM 混合方案，并配以新的帧格式/分片以及测试向量。
+  - id: "S-05"
+    anchor: "s-05"
+    severity: "中"
+    confidence: "代码已确认"
+    level: "medium"
+    title: "密钥校验薄弱（安全号码）"
+    body: |
+      **位置：** `SafetyNumber.cs`。
+
+      - 取 `SHA-256(Ed25519 || X25519)` 前 4 个字节生成 4 个 emoji。
+      - 32 位；是单个用户的指纹，而非密钥对的指纹；握手转录不参与计算。
+
+      **影响：** 手动比对时可能无法发现密钥被替换；32 位允许被枚举/偶然碰撞。作为对比，Signal 使用的是较长的、绑定密钥对的安全号码。
+
+      **修复：** 较长的、绑定密钥对的代码（例如 60 位数字），纳入双方密钥与握手转录；二维码验证；不要将 4 个 emoji 当作强认证。
+  - id: "S-06"
+    anchor: "s-06"
+    severity: "高"
+    confidence: "代码已确认"
+    level: "high"
+    title: "通过 <code>totalChunks</code> 与无限重组造成的 DoS"
+    body: |
+      **位置：** `src/ShortP2P.Messenger/MessengerService.cs`（`Reassembly`）、`ChunkCodec.cs`。
+
+      **发生了什么：**
+
+      - `TryParseChunk` 按 `int32` 读取 `totalChunks`，只检查 `totalChunks > 0` 和 `chunkIndex < totalChunks`。
+      - 收到第一个分块时创建 `new Reassembly(totalChunks, ...)`；构造函数分配 `new byte[totalChunks][]`。
+      - `MaxBinaryMessageBytes` 只在完整重组之后才检查；在此之前，数组已按声明的分块数完成分配。
+      - `_pending` 对消息数量/内存没有统一上限；每个 `messageId` 都会创建独立的组装。
+      - `TrackDeliverOnce` 只限制已投递的 ID（内存中，8192 个），而不限制未完成组装的大小。
+
+      **影响：** 聊天对象或拥有合法会话的主动攻击者（见 S-01）可以发送一个携带超大 `totalChunks` 的分块，触发大额内存分配并导致崩溃/OOM；多个 `messageId` 会放大效果。这一点已由代码确认；具体阈值取决于进程内存和 .NET 的限制。
+
+      **修复：**
+
+      - 在创建 `Reassembly` 之前检查 `totalChunks <= MaxBinaryMessageBytes / minChunkPayload + 余量`。
+      - 引入未完成组装的内存/数量总预算；LRU/超时；丢弃超限项。
+      - 不要预先按 `totalChunks` 分配数组；改用字典/列表或受限缓冲区。
+      - 增加 `totalChunks = int.MaxValue` 的测试。
+  - id: "S-07"
+    anchor: "s-07"
+    severity: "中"
+    confidence: "代码已确认"
+    level: "medium"
+    title: "缺少 AAD/上下文，重放窗口不持久"
+    body: |
+      **位置：** `P2PSession.cs`、`MessengerService.cs`、`ChunkCodec.cs`。
+
+      - `P2PSession` 认证的是 `IV || ciphertext`；`NetworkId`、聊天 ID、类型、帧版本都不在 MAC/AAD 之内。
+      - 在 `MessengerService` 中，重复投递由内存中的 `_deliveredMessageIds` 抑制（最多 8192 个，之后清空）。重启/溢出后窗口不会保留。
+      - `messageId` 位于加密分块内部；没有外部序列号/时间戳。
+
+      **影响：** 会话内的重放不一定总能被拒绝；重启/溢出之后则可能被接受；密钥在其他上下文中的复用没有密码学绑定。需要检查上层（`ChatRepository`）是否有去重。
+
+      **修复：** 带 AAD 的 AEAD（`chatId`、`sender`、`version`、`messageId`）、序列号、持久化重放窗口、限制会话生命周期。
+  - id: "S-08"
+    anchor: "s-08"
+    severity: "中"
+    confidence: "设计/流程"
+    level: "medium"
+    title: "未经审计的自研密码学"
+    body: |
+      **位置：** `ShortP2P.Crypto`、`ChatP2pSession`。
+
+      X25519 + HKDF + AES-GCM、AES-CBC + HMAC 的组合，以及自有格式。原语是标准化的，但协议未经过外部审计/形式化验证；也没有独立标准中的测试向量。
+
+      **影响：** 未知的攻击类型、协议变更引入的错误；对用户缺乏保证。
+
+      **修复：** 使用经过验证的协议（Noise、Double Ratchet、MLS），进行外部审计，发布测试向量，对解析器做模糊测试。
+  - id: "S-09"
+    anchor: "s-09"
+    severity: "中"
+    confidence: "代码/文档已确认"
+    level: "medium"
+    title: "服务器路径：元数据与资料未做端到端加密"
+    body: |
+      **位置：** `MessengerServerPayloadCodec.cs`、`protocol.md` §8.4、服务器 README。
+
+      - 服务器能看到 `srcNetworkId`、`tgtNetworkId`、时间、大小、ID、online；这些是路由所必需的，但它们属于元数据。
+      - 消息体是不透明的；这一点很好。
+      - `/api/v1/forward` 在 v1 中传输 AboutMe/头像没有 E2E：只有 TLS。服务器能看到资料。
+      - 按 `protocol.md`，Debug 日志可能记录完整消息体；按文档，生产日志只记录 ID。
+      - 服务器账号与 `NetworkId` 和密码绑定；服务器可以拒绝投递消息/封禁账号。
+
+      **影响：** 社交关系图、资料、活跃时间泄露；形成集中的故障点与观测点。
+
+      **修复：** 为资料转发启用 E2E；最小化字段；不记录消息体；制定保留策略；提供「仅 mesh」选项；对用户保持透明。
+  - id: "S-10"
+    anchor: "s-10"
+    severity: "中"
+    confidence: "代码已确认"
+    level: "medium"
+    title: "TLS 固定：首次接触为 TOFU"
+    body: |
+      **位置：** `MessengerServerConnection.cs`、`MessengerServerManager.cs`（`AddServerAsync`）。
+
+      - `CreateBootstrap` 创建客户端时 `Trusted = false`，且固定为空。
+      - `ValidateCertificate` 在 `requirePin=false` 时对任意证书返回 `true`，包括自签名/无效证书。
+      - `AddServerAsync` 请求 `/certificate`，保存 fingerprint，设置 `Trusted = true` 并注册账号。
+      - 之后固定生效：不匹配 → `Trusted = false`，会话中断。
+
+      **影响：** 首次添加服务器时的 MITM 可以固定自己的证书，并获取密码/账号/JWT；E2E 聊天仍受保护（前提是密码学未被攻破），但元数据/资料/账号则不然。这是标准的 TOFU 风险，但必须明确展示给用户。
+
+      **修复：** 首次添加时显示 fingerprint 并要求确认；对普通证书校验证书链/主机名；仅允许用户显式选择才接受自签名证书；不要在未经确认的情况下自动设置 `Trusted=true`。
+  - id: "S-11"
+    anchor: "s-11"
+    severity: "默认部署下为高"
+    confidence: "配置已确认"
+    level: "high"
+    title: "JWT 与数据库的默认密钥"
+    body: |
+      **位置：** `src/Server/ShortP2P.MessengerServer.Api/appsettings.json`、`appsettings.Development.json`、`AuthOptions.cs`。
+
+      - `appsettings.json` 中设置了默认的 `Auth:SigningKey`（`ShortP2P-Dev-Signing-Key-Change-Me-32+`），`AuthOptions` 中的默认值也是它。
+      - `Persistence:ConnectionString` 中为 `Password=12345678`。
+      - JWT：HMAC-SHA256，有效期 8 小时；已审查的代码中没有 refresh/revocation。
+
+      **影响：** 如果生产部署没有覆盖这些值，知道默认密钥的人就可以伪造 JWT（`network_id`、`device_id` 声明）并访问 API/聊天；默认数据库密码在 PostgreSQL 可达时构成直接风险。即使覆盖了密钥，在 8 小时到期前也无法吊销令牌。
+
+      **修复：** 若密钥/密码为默认值或过短则拒绝启动；仅通过环境变量/secret store 提供密钥；轮换；较短的 TTL + refresh + 吊销；使用最小权限的独立数据库账号；监控。
+  - id: "S-12"
+    anchor: "s-12"
+    severity: "中"
+    confidence: "需要验证"
+    level: "medium"
+    title: "缺少统一的速率限制与防暴力破解"
+    body: |
+      **位置：** `Program.cs`、auth 控制器；`appsettings.json` 只包含 `BotRateLimit`。
+
+      在已审查的 API 中，`/auth/login` 与 `/auth/register` 没有统一的速率限制/防暴力破解；`BotRateLimit` 针对的是机器人。`Program.cs` 中没有 HSTS（只有 `UseHttpsRedirection`），除了 Kestrel `MaxRequestBodySize` 和 blob 设置之外，没有对所有端点显式限制请求体大小。
+
+      **影响：** 密码暴力破解、批量注册、垃圾信息、对登录/发送的 DoS。需要确认反向代理/WAF 上是否存在限制。
+
+      **修复：** 按 IP/账号限流、锁定/退避、必要时注册加 CAPTCHA、HSTS、请求与消息体大小限制、异常监控。
+  - id: "S-13"
+    anchor: "s-13"
+    severity: "中"
+    confidence: "已确认"
+    level: "medium"
+    title: "文档与代码不一致"
+    body: |
+      **位置：** README、`ShortP2P.Crypto/README.md`、PDF、`protocol.md` 与代码。
+
+      | 主题 | 文档 | 代码 |
+      |---|---|---|
+      | Identity | RSA-1024（README/PDF） | Ed25519 + X25519 |
+      | 握手 | RSA-OAEP SHA-1，128 字节（PDF） | X25519 + HKDF + AES-GCM，109 字节 |
+      | P2P 报文大小 | 128 字节（README/protocol.md）；PDF 为 1024 | 1024 字节 |
+      | Plaintext | 95 字节（protocol.md） | 991 字节；分块 payload 967 |
+      | NetworkId | 16 字节（protocol.md） | 12 字节 |
+      | 服务器信封 | RSA-OAEP（PDF） | X25519 sealed box；v2 为 AES-256-GCM |
+      | ChatWire | 3 种类型（protocol.md） | 11 种类型（`0x01`–`0x0B`） |
+      | ML-KEM | PDF 中没有 | 标志位/标记，密钥为 legacy |
+
+      **影响：** 依照文档实现的第三方实现将不兼容或不安全；用户/审计者可能评估的是另一个协议。
+
+      **修复：** 建立带版本/日期标注的唯一事实来源；单独设置「已废弃」章节；提供测试向量；在 CI 中检查示例与代码的一致性。
+  - id: "S-14"
+    anchor: "s-14"
+    severity: "低/中"
+    confidence: "设计"
+    level: "low"
+    title: "发现过程泄露元数据且缺乏匿名性"
+    body: |
+      - Presence 广播会泄露昵称、`NetworkId`（12 字节）、IP、端口、能力集。
+      - BLE 广播会泄露 12 字节 ID。
+      - 中继节点能看到路径。
+      - 固定端口 17500/17501/17502/17890 便于发现和封锁。
+      - 没有 Tor/I2P/onion；用户不具备匿名性。
+
+      **影响：** 本地识别、关联、封锁；不适合那些连通信行为本身都必须隐藏的场景。
+  - id: "S-15"
+    anchor: "s-15"
+    severity: "低/中"
+    confidence: "文档已确认"
+    level: "low"
+    title: "从旧 RSA 迁移会删除本地聊天"
+    body: |
+      **位置：** `protocol.md` §1。
+
+      登录时会生成新的密钥和新的 `NetworkId`，本地聊天会被删除。升级时这可能导致历史记录意外丢失；需要显式迁移/导出功能。
+  - id: "S-16"
+    anchor: "s-16"
+    severity: "低"
+    confidence: "设计"
+    level: "low"
+    title: "服务器信誉仅为启发式判断"
+    body: |
+      **位置：** `ShortP2P.TrustSystem`、`MessengerServerManager`。
+
+      默认评分 0.8、用户投诉、阈值/恢复机制；数据保存在本地/内存/LiteDB 中。没有密码学证明，也没有全局共识；存在刷分/操纵的可能。这不是漏洞，而是信任模型的局限；值得明确写入文档。
